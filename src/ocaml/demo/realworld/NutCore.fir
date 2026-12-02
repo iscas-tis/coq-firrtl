@@ -1640,7 +1640,7 @@ circuit NutCore :
     {
       flush <= UInt<1>("h1") @[StopWatch.scala 27:24]
     }
-    inst btb aof SRAMTemplate @[BPU.scala 211:19]
+    inst btb of SRAMTemplate @[BPU.scala 211:19]
     btb.clock <= clock
     btb.reset_wky <= reset_wky
     btb.io.r.req.valid <= io.in.pc.valid @[BPU.scala 212:22]
@@ -1861,7 +1861,7 @@ circuit NutCore :
     node pcUpdate = or(io.redirect.valid, _pcUpdate_T) @[IFU.scala 271:36]
     node _snpc_T = add(pc, UInt<3>("h4")) @[IFU.scala 272:17]
     node snpc = tail(_snpc_T, 1) @[IFU.scala 272:17]
-    inst bpu aof BPU_embedded @[IFU.scala 274:19]
+    inst bpu of BPU_embedded @[IFU.scala 274:19]
     bpu.clock <= clock
     bpu.reset_wky <= reset_wky
     node _npc_T = mux(bpu.io.out.valid, bpu.io.out.target, snpc) @[IFU.scala 278:59]
@@ -4569,10 +4569,10 @@ circuit NutCore :
     input reset_wky: Reset
     output io : { flip in : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : { instr : UInt<64>, pc : UInt<32>, pnpc : UInt<32>, redirect : { target : UInt<32>, rtype : UInt<1>, valid : UInt<1>}, exceptionVec : UInt<1>[16], intrVec : UInt<1>[12], brIdx : UInt<4>, isRVC : UInt<1>, crossPageIPFFix : UInt<1>, runahead_checkpoint_id : UInt<64>, isBranch : UInt<1>}}[2], out : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : { cf : { instr : UInt<64>, pc : UInt<32>, pnpc : UInt<32>, redirect : { target : UInt<32>, rtype : UInt<1>, valid : UInt<1>}, exceptionVec : UInt<1>[16], intrVec : UInt<1>[12], brIdx : UInt<4>, isRVC : UInt<1>, crossPageIPFFix : UInt<1>, runahead_checkpoint_id : UInt<64>, isBranch : UInt<1>}, ctrl : { src1Type : UInt<1>, src2Type : UInt<1>, fuType : UInt<3>, fuOpType : UInt<7>, rfSrc1 : UInt<5>, rfSrc2 : UInt<5>, rfWen : UInt<1>, rfDest : UInt<5>, isNutCoreTrap : UInt<1>, isSrc1Forward : UInt<1>, isSrc2Forward : UInt<1>, noSpecExec : UInt<1>, isBlocked : UInt<1>}, data : { src1 : UInt<32>, src2 : UInt<32>, imm : UInt<32>}}}[2]}
 
-    inst decoder1 aof Decoder @[IDU.scala 206:25]
+    inst decoder1 of Decoder @[IDU.scala 206:25]
     decoder1.clock <= clock
     decoder1.reset_wky <= reset_wky
-    inst decoder2 aof Decoder_1 @[IDU.scala 207:25]
+    inst decoder2 of Decoder_1 @[IDU.scala 207:25]
     decoder2.clock <= clock
     decoder2.reset_wky <= reset_wky
     decoder1.io.in <= io.in[0] @[IDU.scala 208:12]
@@ -4593,10 +4593,10 @@ circuit NutCore :
     input reset_wky: Reset
     output io : { imem : { req : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : { addr : UInt<32>, size : UInt<3>, cmd : UInt<4>, wmask : UInt<4>, wdata : UInt<32>, user : UInt<73>}}, flip resp : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : { cmd : UInt<4>, rdata : UInt<64>, user : UInt<73>}}}, out : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : { cf : { instr : UInt<64>, pc : UInt<32>, pnpc : UInt<32>, redirect : { target : UInt<32>, rtype : UInt<1>, valid : UInt<1>}, exceptionVec : UInt<1>[16], intrVec : UInt<1>[12], brIdx : UInt<4>, isRVC : UInt<1>, crossPageIPFFix : UInt<1>, runahead_checkpoint_id : UInt<64>, isBranch : UInt<1>}, ctrl : { src1Type : UInt<1>, src2Type : UInt<1>, fuType : UInt<3>, fuOpType : UInt<7>, rfSrc1 : UInt<5>, rfSrc2 : UInt<5>, rfWen : UInt<1>, rfDest : UInt<5>, isNutCoreTrap : UInt<1>, isSrc1Forward : UInt<1>, isSrc2Forward : UInt<1>, noSpecExec : UInt<1>, isBlocked : UInt<1>}, data : { src1 : UInt<32>, src2 : UInt<32>, imm : UInt<32>}}}[2], flushVec : UInt<4>, flip redirect : { target : UInt<32>, rtype : UInt<1>, valid : UInt<1>}, bpFlush : UInt<1>, flip ipf : UInt<1>}
 
-    inst ifu aof IFU_embedded @[Frontend.scala 77:20]
+    inst ifu of IFU_embedded @[Frontend.scala 77:20]
     ifu.clock <= clock
     ifu.reset_wky <= reset_wky
-    inst idu aof IDU @[Frontend.scala 78:20]
+    inst idu of IDU @[Frontend.scala 78:20]
     idu.clock <= clock
     idu.reset_wky <= reset_wky
     node _T = and(idu.io.out[0].ready, idu.io.out[0].valid) @[Decoupled.scala 51:35]
@@ -6015,7 +6015,7 @@ circuit NutCore :
     input reset_wky: Reset
     output io : { flip in : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : { src1 : UInt<32>, src2 : UInt<32>, func : UInt<7>}}, out : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<32>}, flip wdata : UInt<32>, flip instr : UInt<32>, dmem : { req : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : { addr : UInt<32>, size : UInt<3>, cmd : UInt<4>, wmask : UInt<4>, wdata : UInt<32>}}, flip resp : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : { cmd : UInt<4>, rdata : UInt<64>}}}, isMMIO : UInt<1>, dtlbPF : UInt<1>, loadAddrMisaligned : UInt<1>, storeAddrMisaligned : UInt<1>}
 
-    inst lsExecUnit aof LSExecUnit @[UnpipelinedLSU.scala 47:28]
+    inst lsExecUnit of LSExecUnit @[UnpipelinedLSU.scala 47:28]
     lsExecUnit.clock <= clock
     lsExecUnit.reset_wky <= reset_wky
     lsExecUnit.io.instr is invalid @[UnpipelinedLSU.scala 48:25]
@@ -6070,7 +6070,7 @@ circuit NutCore :
       reset => (UInt<1>("h0"), atomMemReg) @[UnpipelinedLSU.scala 96:25]
     reg atomRegReg : UInt<32>, clock with :
       reset => (UInt<1>("h0"), atomRegReg) @[UnpipelinedLSU.scala 97:25]
-    inst atomALU aof AtomALU @[UnpipelinedLSU.scala 98:25]
+    inst atomALU of AtomALU @[UnpipelinedLSU.scala 98:25]
     atomALU.clock <= clock
     atomALU.reset_wky <= reset_wky
     atomALU.io.src1 <= atomMemReg @[UnpipelinedLSU.scala 99:21]
@@ -6795,10 +6795,10 @@ circuit NutCore :
     node _isDivSign_T_2 = eq(_isDivSign_T_1, UInt<1>("h0")) @[MDU.scala 42:42]
     node isDivSign = and(_isDivSign_T, _isDivSign_T_2) @[MDU.scala 42:39]
     node isW = bits(io.in.bits_wky.func, 3, 3) @[MDU.scala 43:25]
-    inst mul_wky aof Multiplier @[MDU.scala 151:19]
+    inst mul_wky of Multiplier @[MDU.scala 151:19]
     mul_wky.clock <= clock
     mul_wky.reset_wky <= reset_wky
-    inst div_wky aof Divider @[MDU.scala 152:19]
+    inst div_wky of Divider @[MDU.scala 152:19]
     div_wky.clock <= clock
     div_wky.reset_wky <= reset_wky
     mul_wky.io.sign <= isDivSign @[MDU.scala 154:12]
@@ -9671,7 +9671,7 @@ circuit NutCore :
     node _fuValids_4_T_2 = eq(io.flush, UInt<1>("h0")) @[EXU.scala 44:84]
     node _fuValids_4_T_3 = and(_fuValids_4_T_1, _fuValids_4_T_2) @[EXU.scala 44:81]
     fuValids[4] <= _fuValids_4_T_3 @[EXU.scala 44:46]
-    inst alu aof ALU @[EXU.scala 46:19]
+    inst alu of ALU @[EXU.scala 46:19]
     alu.clock <= clock
     alu.reset_wky <= reset_wky
     alu.io.in.valid <= fuValids[UInt<1>("h0")] @[ALU.scala 80:16]
@@ -9719,7 +9719,7 @@ circuit NutCore :
     alu.io.cfIn.instr <= io.in.bits_wky.cf.instr @[EXU.scala 48:15]
     alu.io.offset <= io.in.bits_wky.data.imm @[EXU.scala 49:17]
     alu.io.out.ready <= UInt<1>("h1") @[EXU.scala 50:20]
-    inst lsu aof UnpipelinedLSU @[EXU.scala 54:19]
+    inst lsu of UnpipelinedLSU @[EXU.scala 54:19]
     lsu.clock <= clock
     lsu.reset_wky <= reset_wky
     wire lsuTlbPF : UInt<1> @[EXU.scala 55:26]
@@ -9802,7 +9802,7 @@ circuit NutCore :
       _io_out_bits_mem_rvfi_WIRE.addr <= UInt<32>("h0") @[EXU.scala 88:43]
       io.out.bits_wky.mem_rvfi <= _io_out_bits_mem_rvfi_WIRE @[EXU.scala 88:28]
     }
-    inst mdu aof MDU @[EXU.scala 92:19]
+    inst mdu of MDU @[EXU.scala 92:19]
     mdu.clock <= clock
     mdu.reset_wky <= reset_wky
     mdu.io.in.valid <= fuValids[UInt<2>("h2")] @[MDU.scala 140:16]
@@ -9810,7 +9810,7 @@ circuit NutCore :
     mdu.io.in.bits_wky.src2 <= src2 @[MDU.scala 142:15]
     mdu.io.in.bits_wky.func <= io.in.bits_wky.ctrl.fuOpType @[MDU.scala 143:15]
     mdu.io.out.ready <= UInt<1>("h1") @[EXU.scala 94:20]
-    inst csr aof CSR @[EXU.scala 97:19]
+    inst csr of CSR @[EXU.scala 97:19]
     csr.clock <= clock
     csr.reset_wky <= reset_wky
     csr.io.in.valid <= fuValids[UInt<2>("h3")] @[CSR.scala 197:16]
@@ -9867,7 +9867,7 @@ circuit NutCore :
     csr.io.out.ready <= UInt<1>("h1") @[EXU.scala 106:20]
     csr.io.imemMMU <= io.memMMU.imem @[EXU.scala 108:18]
     csr.io.dmemMMU <= io.memMMU.dmem @[EXU.scala 109:18]
-    inst mou aof MOU @[EXU.scala 111:19]
+    inst mou of MOU @[EXU.scala 111:19]
     mou.clock <= clock
     mou.reset_wky <= reset_wky
     mou.io.in.valid <= fuValids[UInt<3>("h4")] @[MOU.scala 42:16]
@@ -12828,7 +12828,7 @@ circuit NutCore :
     state_state.internal <= state_state_internal_internal @[RiscvCore.scala 82:20]
     reg state : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, clock with :
       reset => (reset_wky, state_state) @[RiscvCore.scala 172:22]
-    inst trans aof RiscvTrans @[RiscvCore.scala 173:21]
+    inst trans of RiscvTrans @[RiscvCore.scala 173:21]
     trans.clock <= clock
     trans.reset_wky <= reset_wky
     trans.io.inst_wky <= io.inst_wky @[RiscvCore.scala 175:18]
@@ -12919,7 +12919,7 @@ circuit NutCore :
     input reset_wky: Reset
     output io : { flip instCommit : { valid : UInt<1>, inst_wky : UInt<32>, pc : UInt<32>}, flip result : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, flip mem : { read : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}, write : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}}, flip event : { valid : UInt<1>, intrNO : UInt<32>, cause : UInt<32>, exceptionPC : UInt<32>, exceptionInst : UInt<32>}}
 
-    inst specCore aof RiscvCore @[Checker.scala 47:24]
+    inst specCore of RiscvCore @[Checker.scala 47:24]
     specCore.clock <= clock
     specCore.reset_wky <= reset_wky
     specCore.io.valid <= io.instCommit.valid @[Checker.scala 48:21]
@@ -13544,7 +13544,7 @@ circuit NutCore :
     node _T_114 = or(_T_113, _T_107) @[AssumeHelper.scala 30:53]
     node _T_115 = or(_T_91, _T_114) @[WBU.scala 107:104]
     node _T_116 = or(_T_5, _T_115) @[WBU.scala 107:22]
-    inst checker aof CheckerWithResult @[WBU.scala 112:27]
+    inst checker of CheckerWithResult @[WBU.scala 112:27]
     checker.clock <= clock
     checker.reset_wky <= reset_wky
     checker.io.instCommit.valid <= io.in.valid @[WBU.scala 114:35]
@@ -13784,13 +13784,13 @@ circuit NutCore :
     input reset_wky: Reset
     output io : { flip in : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : { cf : { instr : UInt<64>, pc : UInt<32>, pnpc : UInt<32>, redirect : { target : UInt<32>, rtype : UInt<1>, valid : UInt<1>}, exceptionVec : UInt<1>[16], intrVec : UInt<1>[12], brIdx : UInt<4>, isRVC : UInt<1>, crossPageIPFFix : UInt<1>, runahead_checkpoint_id : UInt<64>, isBranch : UInt<1>}, ctrl : { src1Type : UInt<1>, src2Type : UInt<1>, fuType : UInt<3>, fuOpType : UInt<7>, rfSrc1 : UInt<5>, rfSrc2 : UInt<5>, rfWen : UInt<1>, rfDest : UInt<5>, isNutCoreTrap : UInt<1>, isSrc1Forward : UInt<1>, isSrc2Forward : UInt<1>, noSpecExec : UInt<1>, isBlocked : UInt<1>}, data : { src1 : UInt<32>, src2 : UInt<32>, imm : UInt<32>}}}[2], flip flush : UInt<2>, dmem : { req : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : { addr : UInt<32>, size : UInt<3>, cmd : UInt<4>, wmask : UInt<4>, wdata : UInt<32>}}, flip resp : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : { cmd : UInt<4>, rdata : UInt<64>}}}, flip memMMU : { imem : { flip priviledgeMode : UInt<2>, flip status_sum : UInt<1>, flip status_mxr : UInt<1>, loadPF : UInt<1>, storePF : UInt<1>, addr : UInt<32>}, dmem : { flip priviledgeMode : UInt<2>, flip status_sum : UInt<1>, flip status_mxr : UInt<1>, loadPF : UInt<1>, storePF : UInt<1>, addr : UInt<32>}}, redirect : { target : UInt<32>, rtype : UInt<1>, valid : UInt<1>}}
 
-    inst isu aof ISU @[Backend.scala 680:20]
+    inst isu of ISU @[Backend.scala 680:20]
     isu.clock <= clock
     isu.reset_wky <= reset_wky
-    inst exu aof EXU @[Backend.scala 681:20]
+    inst exu of EXU @[Backend.scala 681:20]
     exu.clock <= clock
     exu.reset_wky <= reset_wky
-    inst wbu aof WBU @[Backend.scala 682:20]
+    inst wbu of WBU @[Backend.scala 682:20]
     wbu.clock <= clock
     wbu.reset_wky <= reset_wky
     node _T = and(exu.io.out.ready, exu.io.out.valid) @[Decoupled.scala 51:35]
@@ -14036,7 +14036,7 @@ circuit NutCore :
 
     reg state : UInt<2>, clock with :
       reset => (reset_wky, UInt<2>("h0")) @[Crossbar.scala 90:22]
-    inst inputArb aof LockingArbiter @[Crossbar.scala 93:24]
+    inst inputArb of LockingArbiter @[Crossbar.scala 93:24]
     inputArb.clock <= clock
     inputArb.reset_wky <= reset_wky
     inputArb.io.in[0] <= io.in[0].req @[Crossbar.scala 94:68]
@@ -14186,7 +14186,7 @@ circuit NutCore :
 
     reg state : UInt<2>, clock with :
       reset => (reset_wky, UInt<2>("h0")) @[Crossbar.scala 90:22]
-    inst inputArb aof LockingArbiter_1 @[Crossbar.scala 93:24]
+    inst inputArb of LockingArbiter_1 @[Crossbar.scala 93:24]
     inputArb.clock <= clock
     inputArb.reset_wky <= reset_wky
     inputArb.io.in[0] <= io.in[0].req @[Crossbar.scala 94:68]
@@ -14758,10 +14758,10 @@ circuit NutCore :
       {
       }
     }
-    inst frontend aof Frontend_embedded @[NutCore.scala 137:34]
+    inst frontend of Frontend_embedded @[NutCore.scala 137:34]
     frontend.clock <= clock
     frontend.reset_wky <= reset_wky
-    inst backend aof Backend_inorder @[NutCore.scala 182:25]
+    inst backend of Backend_inorder @[NutCore.scala 182:25]
     backend.clock <= clock
     backend.reset_wky <= reset_wky
     node _T_15 = bits(frontend.io.flushVec, 1, 1) @[NutCore.scala 184:138]
@@ -15190,15 +15190,15 @@ circuit NutCore :
       {
     }
     }
-    inst mmioXbar aof SimpleBusCrossbarNto1 @[NutCore.scala 186:26]
+    inst mmioXbar of SimpleBusCrossbarNto1 @[NutCore.scala 186:26]
     mmioXbar.clock <= clock
     mmioXbar.reset_wky <= reset_wky
-    inst dmemXbar aof SimpleBusCrossbarNto1_1 @[NutCore.scala 187:26]
+    inst dmemXbar of SimpleBusCrossbarNto1_1 @[NutCore.scala 187:26]
     dmemXbar.clock <= clock
     dmemXbar.reset_wky <= reset_wky
     node _T_27 = bits(frontend.io.flushVec, 0, 0) @[NutCore.scala 189:104]
     node _T_28 = or(_T_27, frontend.io.bpFlush) @[NutCore.scala 189:108]
-    inst itlb aof EmbeddedTLB_fake @[EmbeddedTLB.scala 438:13]
+    inst itlb of EmbeddedTLB_fake @[EmbeddedTLB.scala 438:13]
     itlb.clock <= clock
     itlb.reset_wky <= reset_wky
     itlb.io.in <= frontend.io.imem @[EmbeddedTLB.scala 440:15]
@@ -15210,7 +15210,7 @@ circuit NutCore :
     node _io_imem_T_1 = or(_io_imem_T, frontend.io.bpFlush) @[NutCore.scala 191:111]
     node _io_imem_T_2 = bits(_io_imem_T_1, 0, 0) @[Bitwise.scala 77:15]
     node _io_imem_T_3 = mux(_io_imem_T_2, UInt<2>("h3"), UInt<2>("h0")) @[Bitwise.scala 77:12]
-    inst io_imem_cache aof Cache_dummy @[Cache.scala 672:94]
+    inst io_imem_cache of Cache_dummy @[Cache.scala 672:94]
     io_imem_cache.clock <= clock
     io_imem_cache.reset_wky <= reset_wky
     io_imem_cache.io.flush <= _io_imem_T_3 @[Cache.scala 675:20]
@@ -15222,7 +15222,7 @@ circuit NutCore :
     io.imem.mem.req.bits_wky <= io_imem_cache.io.out.mem.req.bits_wky @[NutCore.scala 191:13]
     io.imem.mem.req.valid <= io_imem_cache.io.out.mem.req.valid @[NutCore.scala 191:13]
     io_imem_cache.io.out.mem.req.ready <= io.imem.mem.req.ready @[NutCore.scala 191:13]
-    inst dtlb aof EmbeddedTLB_fake_1 @[EmbeddedTLB.scala 438:13]
+    inst dtlb of EmbeddedTLB_fake_1 @[EmbeddedTLB.scala 438:13]
     dtlb.clock <= clock
     dtlb.reset_wky <= reset_wky
     dtlb.io.in <= backend.io.dmem @[EmbeddedTLB.scala 440:15]
@@ -15230,7 +15230,7 @@ circuit NutCore :
     dtlb.io.flush <= UInt<1>("h0") @[EmbeddedTLB.scala 442:18]
     backend.io.memMMU.dmem <= dtlb.io.csrMMU @[EmbeddedTLB.scala 443:19]
     dmemXbar.io.in[0] <= dtlb.io.out @[NutCore.scala 195:23]
-    inst io_dmem_cache aof Cache_fake @[Cache.scala 672:66]
+    inst io_dmem_cache of Cache_fake @[Cache.scala 672:66]
     io_dmem_cache.clock <= clock
     io_dmem_cache.reset_wky <= reset_wky
     io_dmem_cache.io.flush <= UInt<1>("h0") @[Cache.scala 675:20]

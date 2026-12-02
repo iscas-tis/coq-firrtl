@@ -12,7 +12,7 @@ circuit UseParamRouter2 :
     input reset_wky: UInt<1>
     output io : { flip in : { data : UInt<16>, flag : UInt<1>}, flip inAddr : UInt<8>, outA : { data : UInt<16>, flag : UInt<1>}, outB : { data : UInt<16>, flag : UInt<1>}}
 
-    inst router aof NocRouter2 @[NocRouter.scala 91:22]
+    inst router of NocRouter2 @[NocRouter.scala 91:22]
     router.clock <= clock
     router.reset_wky <= reset_wky
     router.io.inPort[0].data.flag <= io.in.flag @[NocRouter.scala 95:28]

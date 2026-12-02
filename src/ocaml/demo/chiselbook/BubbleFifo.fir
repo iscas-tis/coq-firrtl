@@ -404,34 +404,34 @@ circuit BubbleFifo :
     input reset_wky: UInt<1>
     output io : { enq : { flip write : UInt<1>, full : UInt<1>, flip din : UInt<8>}, deq : { flip read : UInt<1>, empty : UInt<1>, dout : UInt<8>}}
 
-    inst FifoRegister aof FifoRegister @[BubbleFifo.scala 99:43]
+    inst FifoRegister of FifoRegister @[BubbleFifo.scala 99:43]
     FifoRegister.clock <= clock
     FifoRegister.reset_wky <= reset_wky
-    inst FifoRegister_1 aof FifoRegister_1 @[BubbleFifo.scala 99:43]
+    inst FifoRegister_1 of FifoRegister_1 @[BubbleFifo.scala 99:43]
     FifoRegister_1.clock <= clock
     FifoRegister_1.reset_wky <= reset_wky
-    inst FifoRegister_2 aof FifoRegister_2 @[BubbleFifo.scala 99:43]
+    inst FifoRegister_2 of FifoRegister_2 @[BubbleFifo.scala 99:43]
     FifoRegister_2.clock <= clock
     FifoRegister_2.reset_wky <= reset_wky
-    inst FifoRegister_3 aof FifoRegister_3 @[BubbleFifo.scala 99:43]
+    inst FifoRegister_3 of FifoRegister_3 @[BubbleFifo.scala 99:43]
     FifoRegister_3.clock <= clock
     FifoRegister_3.reset_wky <= reset_wky
-    inst FifoRegister_4 aof FifoRegister_4 @[BubbleFifo.scala 99:43]
+    inst FifoRegister_4 of FifoRegister_4 @[BubbleFifo.scala 99:43]
     FifoRegister_4.clock <= clock
     FifoRegister_4.reset_wky <= reset_wky
-    inst FifoRegister_5 aof FifoRegister_5 @[BubbleFifo.scala 99:43]
+    inst FifoRegister_5 of FifoRegister_5 @[BubbleFifo.scala 99:43]
     FifoRegister_5.clock <= clock
     FifoRegister_5.reset_wky <= reset_wky
-    inst FifoRegister_6 aof FifoRegister_6 @[BubbleFifo.scala 99:43]
+    inst FifoRegister_6 of FifoRegister_6 @[BubbleFifo.scala 99:43]
     FifoRegister_6.clock <= clock
     FifoRegister_6.reset_wky <= reset_wky
-    inst FifoRegister_7 aof FifoRegister_7 @[BubbleFifo.scala 99:43]
+    inst FifoRegister_7 of FifoRegister_7 @[BubbleFifo.scala 99:43]
     FifoRegister_7.clock <= clock
     FifoRegister_7.reset_wky <= reset_wky
-    inst FifoRegister_8 aof FifoRegister_8 @[BubbleFifo.scala 99:43]
+    inst FifoRegister_8 of FifoRegister_8 @[BubbleFifo.scala 99:43]
     FifoRegister_8.clock <= clock
     FifoRegister_8.reset_wky <= reset_wky
-    inst FifoRegister_9 aof FifoRegister_9 @[BubbleFifo.scala 99:43]
+    inst FifoRegister_9 of FifoRegister_9 @[BubbleFifo.scala 99:43]
     FifoRegister_9.clock <= clock
     FifoRegister_9.reset_wky <= reset_wky
     FifoRegister_1.io.enq.din <= FifoRegister.io.deq.dout @[BubbleFifo.scala 101:31]

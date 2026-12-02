@@ -76,17 +76,17 @@ and href =
 | Esubindex of href * int
 | Esubaccess of href * hfexpr
 
-type mem_port = { id : var; addr : var;
+(*type mem_port = { id : var; addr : var;
                   en : var; clk : var;
-                  mask : var }
+                  mask : var }*)
 
 type ruw =
 | Coq_old
 | Coq_new
 | Coq_undefined
 
-type hfmem = { data_type : ftype; depth : int; reader : mem_port list;
-               writer : mem_port list; read_latency : int;
+type hfmem = { data_type : ftype; depth : int; reader : var list;
+               writer : var list; read_latency : int;
                write_latency : int; read_write : ruw }
 
 type rst =
@@ -173,7 +173,7 @@ let rec pp_expr out e =
                           | Upad s -> fprintf out "pad("; pp_expr out e0; fprintf out ", %d)" s
                           | Ushl s -> fprintf out "shl("; pp_expr out e0; fprintf out ", %d)" s
                           | Ushr s -> fprintf out "shr("; pp_expr out e0; fprintf out ", %d)" s
-                          | Uhead s -> fprintf out "ahead("; pp_expr out e0; fprintf out ", %d)" s(* ahead *)
+                          | Uhead s -> fprintf out "head("; pp_expr out e0; fprintf out ", %d)" s
                           | Utail s -> fprintf out "tail("; pp_expr out e0; fprintf out ", %d)" s
                           | Uextr (s1, s2) -> fprintf out "bits("; pp_expr out e0; fprintf out ", %d, %d)" s1 s2
                           | Ucvt -> fprintf out "cvt("; pp_expr out e0; fprintf out ")"
@@ -262,7 +262,7 @@ and pp_statement out indent s =
         output_string out ("reg "^v^" : "); pp_type out (r.coq_type); output_string out ", "; pp_expr out r.clock; 
         output_string out " with : (reset => ("; pp_expr out e1; output_string out ", "; pp_expr out e2; output_string out "))"; output_string out " \n")
   | Snode (v, e) -> output_string out ("node "^v^" = "); pp_expr out e; output_string out "\n"
-  | Sinst (v, e) -> output_string out ("inst "^v^" aof "^e^"\n")(* aof *)
+  | Sinst (v, e) -> output_string out ("inst "^v^" of "^e^"\n")
   | Swhen (c, s1, s2) -> 
     (match s1, s2 with
     | Qnil, Qnil -> output_string out "when "; pp_expr out c; output_string out " : \n{\n"(*" : \n"*); pp_indent out (indent+1); pp_statement out (indent +1) Sskip; output_string out "}\n"

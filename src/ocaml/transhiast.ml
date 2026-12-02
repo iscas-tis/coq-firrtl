@@ -276,4 +276,4 @@ let process_string str suffix =
 
 let hiparse f =
   let lexbuf = Lexing.from_channel (open_in f) in
-  FirrtlParser.file FirrtlLexer.token lexbuf
+  FirrtlParser.file (FirrtlLexer.token (ref false)) lexbuf

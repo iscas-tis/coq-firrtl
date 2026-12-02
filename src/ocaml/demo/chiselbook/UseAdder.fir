@@ -22,10 +22,10 @@ circuit UseAdder :
     input reset_wky: UInt<1>
     output io : { flip x : UInt<16>, flip y : UInt<16>, res : UInt<16>}
 
-    inst add8 aof ParamAdder @[ParamAdder.scala 23:20]
+    inst add8 of ParamAdder @[ParamAdder.scala 23:20]
     add8.clock <= clock
     add8.reset_wky <= reset_wky
-    inst add16 aof ParamAdder_1 @[ParamAdder.scala 24:21]
+    inst add16 of ParamAdder_1 @[ParamAdder.scala 24:21]
     add16.clock <= clock
     add16.reset_wky <= reset_wky
     add16.io.a <= io.x @[ParamAdder.scala 27:14]

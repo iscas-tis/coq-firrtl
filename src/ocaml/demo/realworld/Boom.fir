@@ -28,7 +28,7 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst int_bus aof IntXbar
+    inst int_bus of IntXbar
     int_bus.clock_wky is invalid
     int_bus.reset_wky is invalid
     int_bus.auto is invalid
@@ -2189,7 +2189,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader
+    inst plusarg_reader of plusarg_reader
     plusarg_reader.out_wky is invalid
     node _T_1204 = orr(inflight)
     node _T_1205 = eq(_T_1204, UInt<1>(0))
@@ -2520,7 +2520,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_1
+    inst plusarg_reader_1 of plusarg_reader_1
     plusarg_reader_1.out_wky is invalid
     node _T_1273 = orr(inflight_1)
     node _T_1274 = eq(_T_1273, UInt<1>(0))
@@ -6844,7 +6844,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_2
+    inst plusarg_reader of plusarg_reader_2
     plusarg_reader.out_wky is invalid
     node _T_2537 = orr(inflight)
     node _T_2538 = eq(_T_2537, UInt<1>(0))
@@ -7135,7 +7135,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_3
+    inst plusarg_reader_1 of plusarg_reader_3
     plusarg_reader_1.out_wky is invalid
     node _T_2606 = orr(inflight_1)
     node _T_2607 = eq(_T_2606, UInt<1>(0))
@@ -7247,7 +7247,7 @@ circuit TestHarness :
     bundleIn_0 is invalid
     wire bundleIn_1 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<3>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip b : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<3>, address : UInt<32>, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}}, c : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<3>, address : UInt<32>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<3>, sink : UInt<2>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}, e : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {sink : UInt<2>}}}
     bundleIn_1 is invalid
-    inst monitor aof TLMonitor
+    inst monitor of TLMonitor
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -7270,7 +7270,7 @@ circuit TestHarness :
     monitor.io.in_wky.a.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     monitor.io.in_wky.a.valid <= bundleIn_0.a.valid
     monitor.io.in_wky.a.ready <= bundleIn_0.a.ready
-    inst monitor_1 aof TLMonitor_1
+    inst monitor_1 of TLMonitor_1
     monitor_1.clock_wky <= clock_wky
     monitor_1.reset_wky <= reset_wky
     monitor_1.io.in_wky.e.bits_wky.sink <= bundleIn_1.e.bits_wky.sink
@@ -11390,7 +11390,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_4
+    inst plusarg_reader of plusarg_reader_4
     plusarg_reader.out_wky is invalid
     node _T_1204 = orr(inflight)
     node _T_1205 = eq(_T_1204, UInt<1>(0))
@@ -11721,7 +11721,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_5
+    inst plusarg_reader_1 of plusarg_reader_5
     plusarg_reader_1.out_wky is invalid
     node _T_1273 = orr(inflight_1)
     node _T_1274 = eq(_T_1273, UInt<1>(0))
@@ -16045,7 +16045,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_6
+    inst plusarg_reader of plusarg_reader_6
     plusarg_reader.out_wky is invalid
     node _T_2537 = orr(inflight)
     node _T_2538 = eq(_T_2537, UInt<1>(0))
@@ -16336,7 +16336,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_7
+    inst plusarg_reader_1 of plusarg_reader_7
     plusarg_reader_1.out_wky is invalid
     node _T_2606 = orr(inflight_1)
     node _T_2607 = eq(_T_2606, UInt<1>(0))
@@ -16448,7 +16448,7 @@ circuit TestHarness :
     bundleIn_0 is invalid
     wire bundleIn_1 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<3>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip b : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<3>, address : UInt<32>, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}}, c : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<3>, address : UInt<32>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<3>, sink : UInt<2>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}, e : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {sink : UInt<2>}}}
     bundleIn_1 is invalid
-    inst monitor aof TLMonitor_2
+    inst monitor of TLMonitor_2
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -16471,7 +16471,7 @@ circuit TestHarness :
     monitor.io.in_wky.a.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     monitor.io.in_wky.a.valid <= bundleIn_0.a.valid
     monitor.io.in_wky.a.ready <= bundleIn_0.a.ready
-    inst monitor_1 aof TLMonitor_3
+    inst monitor_1 of TLMonitor_3
     monitor_1.clock_wky <= clock_wky
     monitor_1.reset_wky <= reset_wky
     monitor_1.io.in_wky.e.bits_wky.sink <= bundleIn_1.e.bits_wky.sink
@@ -16950,7 +16950,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst widget aof TLWidthWidget
+    inst widget of TLWidthWidget
     widget.clock_wky is invalid
     widget.reset_wky is invalid
     widget.auto is invalid
@@ -17022,7 +17022,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst widget aof TLWidthWidget_1
+    inst widget of TLWidthWidget_1
     widget.clock_wky is invalid
     widget.reset_wky is invalid
     widget.auto is invalid
@@ -17098,7 +17098,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst widget aof TLWidthWidget_2
+    inst widget of TLWidthWidget_2
     widget.clock_wky is invalid
     widget.reset_wky is invalid
     widget.auto is invalid
@@ -17146,49 +17146,49 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst subsystem_sbus_clock_groups aof ClockGroupAggregator
+    inst subsystem_sbus_clock_groups of ClockGroupAggregator
     subsystem_sbus_clock_groups.auto is invalid
-    inst clockGroup aof ClockGroup
+    inst clockGroup of ClockGroup
     clockGroup.auto is invalid
-    inst fixedClockNode aof FixedClockBroadcast
+    inst fixedClockNode of FixedClockBroadcast
     fixedClockNode.auto is invalid
-    inst broadcast aof BundleBridgeNexus
+    inst broadcast of BundleBridgeNexus
     broadcast.clock_wky is invalid
     broadcast.reset_wky is invalid
     broadcast.auto is invalid
     broadcast.clock_wky <= childClock
     broadcast.reset_wky <= childReset
-    inst system_bus_xbar aof TLXbar
+    inst system_bus_xbar of TLXbar
     system_bus_xbar.clock_wky is invalid
     system_bus_xbar.reset_wky is invalid
     system_bus_xbar.auto is invalid
     system_bus_xbar.clock_wky <= childClock
     system_bus_xbar.reset_wky <= childReset
-    inst fixer aof TLFIFOFixer
+    inst fixer of TLFIFOFixer
     fixer.clock_wky is invalid
     fixer.reset_wky is invalid
     fixer.auto is invalid
     fixer.clock_wky <= childClock
     fixer.reset_wky <= childReset
-    inst coupler_to_bus_named_subsystem_cbus aof TLInterconnectCoupler
+    inst coupler_to_bus_named_subsystem_cbus of TLInterconnectCoupler
     coupler_to_bus_named_subsystem_cbus.clock_wky is invalid
     coupler_to_bus_named_subsystem_cbus.reset_wky is invalid
     coupler_to_bus_named_subsystem_cbus.auto is invalid
     coupler_to_bus_named_subsystem_cbus.clock_wky <= childClock
     coupler_to_bus_named_subsystem_cbus.reset_wky <= childReset
-    inst coupler_from_bus_named_subsystem_fbus aof TLInterconnectCoupler_1
+    inst coupler_from_bus_named_subsystem_fbus of TLInterconnectCoupler_1
     coupler_from_bus_named_subsystem_fbus.clock_wky is invalid
     coupler_from_bus_named_subsystem_fbus.reset_wky is invalid
     coupler_from_bus_named_subsystem_fbus.auto is invalid
     coupler_from_bus_named_subsystem_fbus.clock_wky <= childClock
     coupler_from_bus_named_subsystem_fbus.reset_wky <= childReset
-    inst coupler_to_bus_named_subsystem_l2 aof TLInterconnectCoupler_2
+    inst coupler_to_bus_named_subsystem_l2 of TLInterconnectCoupler_2
     coupler_to_bus_named_subsystem_l2.clock_wky is invalid
     coupler_to_bus_named_subsystem_l2.reset_wky is invalid
     coupler_to_bus_named_subsystem_l2.auto is invalid
     coupler_to_bus_named_subsystem_l2.clock_wky <= childClock
     coupler_to_bus_named_subsystem_l2.reset_wky <= childReset
-    inst coupler_from_boom_tile aof TLInterconnectCoupler_3
+    inst coupler_from_boom_tile of TLInterconnectCoupler_3
     coupler_from_boom_tile.clock_wky is invalid
     coupler_from_boom_tile.reset_wky is invalid
     coupler_from_boom_tile.auto is invalid
@@ -19146,7 +19146,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_8
+    inst plusarg_reader of plusarg_reader_8
     plusarg_reader.out_wky is invalid
     node _T_918 = orr(inflight)
     node _T_919 = eq(_T_918, UInt<1>(0))
@@ -19464,7 +19464,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_9
+    inst plusarg_reader_1 of plusarg_reader_9
     plusarg_reader_1.out_wky is invalid
     node _T_982 = orr(inflight_1)
     node _T_983 = eq(_T_982, UInt<1>(0))
@@ -19501,7 +19501,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_4
+    inst monitor of TLMonitor_4
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -22085,7 +22085,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_10
+    inst plusarg_reader of plusarg_reader_10
     plusarg_reader.out_wky is invalid
     node _T_918 = orr(inflight)
     node _T_919 = eq(_T_918, UInt<1>(0))
@@ -22403,7 +22403,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_11
+    inst plusarg_reader_1 of plusarg_reader_11
     plusarg_reader_1.out_wky is invalid
     node _T_982 = orr(inflight_1)
     node _T_983 = eq(_T_982, UInt<1>(0))
@@ -22440,7 +22440,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_5
+    inst monitor of TLMonitor_5
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -25670,7 +25670,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_12
+    inst plusarg_reader of plusarg_reader_12
     plusarg_reader.out_wky is invalid
     node _T_925 = orr(inflight)
     node _T_926 = eq(_T_925, UInt<1>(0))
@@ -26001,7 +26001,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_13
+    inst plusarg_reader_1 of plusarg_reader_13
     plusarg_reader_1.out_wky is invalid
     node _T_994 = orr(inflight_1)
     node _T_995 = eq(_T_994, UInt<1>(0))
@@ -26174,7 +26174,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_6
+    inst monitor of TLMonitor_6
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -26201,7 +26201,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_q aof Queue
+    inst bundleOut_0_a_q of Queue
     bundleOut_0_a_q.clock_wky <= clock_wky
     bundleOut_0_a_q.reset_wky <= reset_wky
     bundleOut_0_a_q.io.enq.valid <= bundleIn_0.a.valid
@@ -26215,7 +26215,7 @@ circuit TestHarness :
     bundleOut_0_a_q.io.enq.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     bundleIn_0.a.ready <= bundleOut_0_a_q.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_q.io.deq
-    inst bundleIn_0_d_q aof Queue_1
+    inst bundleIn_0_d_q of Queue_1
     bundleIn_0_d_q.clock_wky <= clock_wky
     bundleIn_0_d_q.reset_wky <= reset_wky
     bundleIn_0_d_q.io.enq.valid <= bundleOut_0.d.valid
@@ -28122,7 +28122,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_14
+    inst plusarg_reader of plusarg_reader_14
     plusarg_reader.out_wky is invalid
     node _T_931 = orr(inflight)
     node _T_932 = eq(_T_931, UInt<1>(0))
@@ -28453,7 +28453,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_15
+    inst plusarg_reader_1 of plusarg_reader_15
     plusarg_reader_1.out_wky is invalid
     node _T_1000 = orr(inflight_1)
     node _T_1001 = eq(_T_1000, UInt<1>(0))
@@ -28490,7 +28490,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_7
+    inst monitor of TLMonitor_7
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -31453,7 +31453,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_16
+    inst plusarg_reader of plusarg_reader_16
     plusarg_reader.out_wky is invalid
     node _T_931 = orr(inflight)
     node _T_932 = eq(_T_931, UInt<1>(0))
@@ -31784,7 +31784,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_17
+    inst plusarg_reader_1 of plusarg_reader_17
     plusarg_reader_1.out_wky is invalid
     node _T_1000 = orr(inflight_1)
     node _T_1001 = eq(_T_1000, UInt<1>(0))
@@ -31957,7 +31957,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_8
+    inst monitor of TLMonitor_8
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -31984,7 +31984,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_q aof Queue_2
+    inst bundleOut_0_a_q of Queue_2
     bundleOut_0_a_q.clock_wky <= clock_wky
     bundleOut_0_a_q.reset_wky <= reset_wky
     bundleOut_0_a_q.io.enq.valid <= bundleIn_0.a.valid
@@ -31998,7 +31998,7 @@ circuit TestHarness :
     bundleOut_0_a_q.io.enq.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     bundleIn_0.a.ready <= bundleOut_0_a_q.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_q.io.deq
-    inst bundleIn_0_d_q aof Queue_3
+    inst bundleIn_0_d_q of Queue_3
     bundleIn_0_d_q.clock_wky <= clock_wky
     bundleIn_0_d_q.reset_wky <= reset_wky
     bundleIn_0_d_q.io.enq.valid <= bundleOut_0.d.valid
@@ -33768,7 +33768,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_18
+    inst plusarg_reader of plusarg_reader_18
     plusarg_reader.out_wky is invalid
     node _T_798 = orr(inflight)
     node _T_799 = eq(_T_798, UInt<1>(0))
@@ -34086,7 +34086,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_19
+    inst plusarg_reader_1 of plusarg_reader_19
     plusarg_reader_1.out_wky is invalid
     node _T_862 = orr(inflight_1)
     node _T_863 = eq(_T_862, UInt<1>(0))
@@ -34167,7 +34167,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<15>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_9
+    inst monitor of TLMonitor_9
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -34273,7 +34273,7 @@ circuit TestHarness :
     bundleIn_0.d.bits_wky.source <= _bundleIn_0_d_bits_source_T
     node _bundleIn_0_d_bits_size_T = mux(dFirst, dFirst_size, dOrig)
     bundleIn_0.d.bits_wky.size <= _bundleIn_0_d_bits_size_T
-    inst repeater aof Repeater
+    inst repeater of Repeater
     repeater.io is invalid
     repeater.clock_wky <= clock_wky
     repeater.reset_wky <= reset_wky
@@ -34440,13 +34440,13 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst fragmenter aof TLFragmenter
+    inst fragmenter of TLFragmenter
     fragmenter.clock_wky is invalid
     fragmenter.reset_wky is invalid
     fragmenter.auto is invalid
     fragmenter.clock_wky <= clock_wky
     fragmenter.reset_wky <= reset_wky
-    inst buffer aof TLBuffer_2
+    inst buffer of TLBuffer_2
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
@@ -36193,7 +36193,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_20
+    inst plusarg_reader of plusarg_reader_20
     plusarg_reader.out_wky is invalid
     node _T_798 = orr(inflight)
     node _T_799 = eq(_T_798, UInt<1>(0))
@@ -36511,7 +36511,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_21
+    inst plusarg_reader_1 of plusarg_reader_21
     plusarg_reader_1.out_wky is invalid
     node _T_862 = orr(inflight_1)
     node _T_863 = eq(_T_862, UInt<1>(0))
@@ -36592,7 +36592,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_10
+    inst monitor of TLMonitor_10
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -36698,7 +36698,7 @@ circuit TestHarness :
     bundleIn_0.d.bits_wky.source <= _bundleIn_0_d_bits_source_T
     node _bundleIn_0_d_bits_size_T = mux(dFirst, dFirst_size, dOrig)
     bundleIn_0.d.bits_wky.size <= _bundleIn_0_d_bits_size_T
-    inst repeater aof Repeater_1
+    inst repeater of Repeater_1
     repeater.io is invalid
     repeater.clock_wky <= clock_wky
     repeater.reset_wky <= reset_wky
@@ -36832,7 +36832,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst fragmenter aof TLFragmenter_1
+    inst fragmenter of TLFragmenter_1
     fragmenter.clock_wky is invalid
     fragmenter.reset_wky is invalid
     fragmenter.auto is invalid
@@ -38415,7 +38415,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_22
+    inst plusarg_reader of plusarg_reader_22
     plusarg_reader.out_wky is invalid
     node _T_665 = orr(inflight)
     node _T_666 = eq(_T_665, UInt<1>(0))
@@ -38746,7 +38746,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_23
+    inst plusarg_reader_1 of plusarg_reader_23
     plusarg_reader_1.out_wky is invalid
     node _T_734 = orr(inflight_1)
     node _T_735 = eq(_T_734, UInt<1>(0))
@@ -38919,7 +38919,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<9>, address : UInt<21>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<9>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_11
+    inst monitor of TLMonitor_11
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -38946,7 +38946,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_q aof Queue_4
+    inst bundleOut_0_a_q of Queue_4
     bundleOut_0_a_q.clock_wky <= clock_wky
     bundleOut_0_a_q.reset_wky <= reset_wky
     bundleOut_0_a_q.io.enq.valid <= bundleIn_0.a.valid
@@ -38960,7 +38960,7 @@ circuit TestHarness :
     bundleOut_0_a_q.io.enq.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     bundleIn_0.a.ready <= bundleOut_0_a_q.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_q.io.deq
-    inst bundleIn_0_d_q aof Queue_5
+    inst bundleIn_0_d_q of Queue_5
     bundleIn_0_d_q.clock_wky <= clock_wky
     bundleIn_0_d_q.reset_wky <= reset_wky
     bundleIn_0_d_q.io.enq.valid <= bundleOut_0.d.valid
@@ -40741,7 +40741,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_24
+    inst plusarg_reader of plusarg_reader_24
     plusarg_reader.out_wky is invalid
     node _T_805 = orr(inflight)
     node _T_806 = eq(_T_805, UInt<1>(0))
@@ -41072,7 +41072,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_25
+    inst plusarg_reader_1 of plusarg_reader_25
     plusarg_reader_1.out_wky is invalid
     node _T_874 = orr(inflight_1)
     node _T_875 = eq(_T_874, UInt<1>(0))
@@ -41153,7 +41153,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<21>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_12
+    inst monitor of TLMonitor_12
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -41259,7 +41259,7 @@ circuit TestHarness :
     bundleIn_0.d.bits_wky.source <= _bundleIn_0_d_bits_source_T
     node _bundleIn_0_d_bits_size_T = mux(dFirst, dFirst_size, dOrig)
     bundleIn_0.d.bits_wky.size <= _bundleIn_0_d_bits_size_T
-    inst repeater aof Repeater_2
+    inst repeater of Repeater_2
     repeater.io is invalid
     repeater.clock_wky <= clock_wky
     repeater.reset_wky <= reset_wky
@@ -41426,19 +41426,19 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst buffer aof TLBuffer_3
+    inst buffer of TLBuffer_3
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
     buffer.clock_wky <= clock_wky
     buffer.reset_wky <= reset_wky
-    inst fragmenter aof TLFragmenter_2
+    inst fragmenter of TLFragmenter_2
     fragmenter.clock_wky is invalid
     fragmenter.reset_wky is invalid
     fragmenter.auto is invalid
     fragmenter.clock_wky <= clock_wky
     fragmenter.reset_wky <= reset_wky
-    inst buffer_1 aof TLBuffer_4
+    inst buffer_1 of TLBuffer_4
     buffer_1.clock_wky is invalid
     buffer_1.reset_wky is invalid
     buffer_1.auto is invalid
@@ -43000,7 +43000,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_26
+    inst plusarg_reader of plusarg_reader_26
     plusarg_reader.out_wky is invalid
     node _T_658 = orr(inflight)
     node _T_659 = eq(_T_658, UInt<1>(0))
@@ -43318,7 +43318,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_27
+    inst plusarg_reader_1 of plusarg_reader_27
     plusarg_reader_1.out_wky is invalid
     node _T_722 = orr(inflight_1)
     node _T_723 = eq(_T_722, UInt<1>(0))
@@ -43360,67 +43360,67 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst subsystem_pbus_clock_groups aof ClockGroupAggregator_1
+    inst subsystem_pbus_clock_groups of ClockGroupAggregator_1
     subsystem_pbus_clock_groups.auto is invalid
-    inst clockGroup aof ClockGroup_1
+    inst clockGroup of ClockGroup_1
     clockGroup.auto is invalid
-    inst fixedClockNode aof FixedClockBroadcast_1
+    inst fixedClockNode of FixedClockBroadcast_1
     fixedClockNode.auto is invalid
-    inst broadcast aof BundleBridgeNexus_1
+    inst broadcast of BundleBridgeNexus_1
     broadcast.clock_wky is invalid
     broadcast.reset_wky is invalid
     broadcast.auto is invalid
     broadcast.clock_wky <= childClock
     broadcast.reset_wky <= childReset
-    inst fixer aof TLFIFOFixer_1
+    inst fixer of TLFIFOFixer_1
     fixer.clock_wky is invalid
     fixer.reset_wky is invalid
     fixer.auto is invalid
     fixer.clock_wky <= childClock
     fixer.reset_wky <= childReset
-    inst in_xbar aof TLXbar_1
+    inst in_xbar of TLXbar_1
     in_xbar.clock_wky is invalid
     in_xbar.reset_wky is invalid
     in_xbar.auto is invalid
     in_xbar.clock_wky <= childClock
     in_xbar.reset_wky <= childReset
-    inst out_xbar aof TLXbar_2
+    inst out_xbar of TLXbar_2
     out_xbar.clock_wky is invalid
     out_xbar.reset_wky is invalid
     out_xbar.auto is invalid
     out_xbar.clock_wky <= childClock
     out_xbar.reset_wky <= childReset
-    inst buffer aof TLBuffer
+    inst buffer of TLBuffer
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
     buffer.clock_wky <= childClock
     buffer.reset_wky <= childReset
-    inst atomics aof TLAtomicAutomata
+    inst atomics of TLAtomicAutomata
     atomics.clock_wky is invalid
     atomics.reset_wky is invalid
     atomics.auto is invalid
     atomics.clock_wky <= childClock
     atomics.reset_wky <= childReset
-    inst buffer_1 aof TLBuffer_1
+    inst buffer_1 of TLBuffer_1
     buffer_1.clock_wky is invalid
     buffer_1.reset_wky is invalid
     buffer_1.auto is invalid
     buffer_1.clock_wky <= childClock
     buffer_1.reset_wky <= childReset
-    inst coupler_to_slave_named_bootaddressreg aof TLInterconnectCoupler_4
+    inst coupler_to_slave_named_bootaddressreg of TLInterconnectCoupler_4
     coupler_to_slave_named_bootaddressreg.clock_wky is invalid
     coupler_to_slave_named_bootaddressreg.reset_wky is invalid
     coupler_to_slave_named_bootaddressreg.auto is invalid
     coupler_to_slave_named_bootaddressreg.clock_wky <= childClock
     coupler_to_slave_named_bootaddressreg.reset_wky <= childReset
-    inst coupler_to_device_named_uart_0 aof TLInterconnectCoupler_5
+    inst coupler_to_device_named_uart_0 of TLInterconnectCoupler_5
     coupler_to_device_named_uart_0.clock_wky is invalid
     coupler_to_device_named_uart_0.reset_wky is invalid
     coupler_to_device_named_uart_0.auto is invalid
     coupler_to_device_named_uart_0.clock_wky <= childClock
     coupler_to_device_named_uart_0.reset_wky <= childReset
-    inst coupler_to_slave_named_tileresetctrl aof TLInterconnectCoupler_6
+    inst coupler_to_slave_named_tileresetctrl of TLInterconnectCoupler_6
     coupler_to_slave_named_tileresetctrl.clock_wky is invalid
     coupler_to_slave_named_tileresetctrl.reset_wky is invalid
     coupler_to_slave_named_tileresetctrl.auto is invalid
@@ -43435,7 +43435,7 @@ circuit TestHarness :
     bundleOut_0 <- bundleIn_0_1
     wire bundleIn_0_2 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<9>, address : UInt<15>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<9>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0_2 is invalid
-    inst monitor aof TLMonitor_13
+    inst monitor of TLMonitor_13
     monitor.clock_wky <= childClock
     monitor.reset_wky <= childReset
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0_2.d.bits_wky.corrupt
@@ -46626,7 +46626,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_28
+    inst plusarg_reader of plusarg_reader_28
     plusarg_reader.out_wky is invalid
     node _T_1204 = orr(inflight)
     node _T_1205 = eq(_T_1204, UInt<1>(0))
@@ -46957,7 +46957,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_29
+    inst plusarg_reader_1 of plusarg_reader_29
     plusarg_reader_1.out_wky is invalid
     node _T_1273 = orr(inflight_1)
     node _T_1274 = eq(_T_1273, UInt<1>(0))
@@ -47130,7 +47130,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<1>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<1>, sink : UInt<2>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_14
+    inst monitor of TLMonitor_14
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -47157,7 +47157,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_q aof Queue_6
+    inst bundleOut_0_a_q of Queue_6
     bundleOut_0_a_q.clock_wky <= clock_wky
     bundleOut_0_a_q.reset_wky <= reset_wky
     bundleOut_0_a_q.io.enq.valid <= bundleIn_0.a.valid
@@ -47171,7 +47171,7 @@ circuit TestHarness :
     bundleOut_0_a_q.io.enq.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     bundleIn_0.a.ready <= bundleOut_0_a_q.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_q.io.deq
-    inst bundleIn_0_d_q aof Queue_7
+    inst bundleIn_0_d_q of Queue_7
     bundleIn_0_d_q.clock_wky <= clock_wky
     bundleIn_0_d_q.reset_wky <= reset_wky
     bundleIn_0_d_q.io.enq.valid <= bundleOut_0.d.valid
@@ -49273,7 +49273,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_30
+    inst plusarg_reader of plusarg_reader_30
     plusarg_reader.out_wky is invalid
     node _T_1204 = orr(inflight)
     node _T_1205 = eq(_T_1204, UInt<1>(0))
@@ -49604,7 +49604,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_31
+    inst plusarg_reader_1 of plusarg_reader_31
     plusarg_reader_1.out_wky is invalid
     node _T_1273 = orr(inflight_1)
     node _T_1274 = eq(_T_1273, UInt<1>(0))
@@ -49777,7 +49777,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<1>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<1>, sink : UInt<2>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_15
+    inst monitor of TLMonitor_15
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -49804,7 +49804,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_q aof Queue_8
+    inst bundleOut_0_a_q of Queue_8
     bundleOut_0_a_q.clock_wky <= clock_wky
     bundleOut_0_a_q.reset_wky <= reset_wky
     bundleOut_0_a_q.io.enq.valid <= bundleIn_0.a.valid
@@ -49818,7 +49818,7 @@ circuit TestHarness :
     bundleOut_0_a_q.io.enq.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     bundleIn_0.a.ready <= bundleOut_0_a_q.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_q.io.deq
-    inst bundleIn_0_d_q aof Queue_9
+    inst bundleIn_0_d_q of Queue_9
     bundleIn_0_d_q.clock_wky <= clock_wky
     bundleIn_0_d_q.reset_wky <= reset_wky
     bundleIn_0_d_q.io.enq.valid <= bundleOut_0.d.valid
@@ -49857,7 +49857,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst buffer aof TLBuffer_6
+    inst buffer of TLBuffer_6
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
@@ -49885,31 +49885,31 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst subsystem_fbus_clock_groups aof ClockGroupAggregator_2
+    inst subsystem_fbus_clock_groups of ClockGroupAggregator_2
     subsystem_fbus_clock_groups.auto is invalid
-    inst clockGroup aof ClockGroup_2
+    inst clockGroup of ClockGroup_2
     clockGroup.auto is invalid
-    inst fixedClockNode aof FixedClockBroadcast_2
+    inst fixedClockNode of FixedClockBroadcast_2
     fixedClockNode.auto is invalid
-    inst broadcast aof BundleBridgeNexus_2
+    inst broadcast of BundleBridgeNexus_2
     broadcast.clock_wky is invalid
     broadcast.reset_wky is invalid
     broadcast.auto is invalid
     broadcast.clock_wky <= childClock
     broadcast.reset_wky <= childReset
-    inst subsystem_fbus_xbar aof TLXbar_3
+    inst subsystem_fbus_xbar of TLXbar_3
     subsystem_fbus_xbar.clock_wky is invalid
     subsystem_fbus_xbar.reset_wky is invalid
     subsystem_fbus_xbar.auto is invalid
     subsystem_fbus_xbar.clock_wky <= childClock
     subsystem_fbus_xbar.reset_wky <= childReset
-    inst buffer aof TLBuffer_5
+    inst buffer of TLBuffer_5
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
     buffer.clock_wky <= childClock
     buffer.reset_wky <= childReset
-    inst coupler_from_port_named_serial_tl_ctrl aof TLInterconnectCoupler_7
+    inst coupler_from_port_named_serial_tl_ctrl of TLInterconnectCoupler_7
     coupler_from_port_named_serial_tl_ctrl.clock_wky is invalid
     coupler_from_port_named_serial_tl_ctrl.reset_wky is invalid
     coupler_from_port_named_serial_tl_ctrl.auto is invalid
@@ -52161,7 +52161,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_32
+    inst plusarg_reader of plusarg_reader_32
     plusarg_reader.out_wky is invalid
     node _T_1204 = orr(inflight)
     node _T_1205 = eq(_T_1204, UInt<1>(0))
@@ -52479,7 +52479,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_33
+    inst plusarg_reader_1 of plusarg_reader_33
     plusarg_reader_1.out_wky is invalid
     node _T_1268 = orr(inflight_1)
     node _T_1269 = eq(_T_1268, UInt<1>(0))
@@ -52516,7 +52516,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<5>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_16
+    inst monitor of TLMonitor_16
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -54871,7 +54871,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_34
+    inst plusarg_reader of plusarg_reader_34
     plusarg_reader.out_wky is invalid
     node _T_1168 = orr(inflight)
     node _T_1169 = eq(_T_1168, UInt<1>(0))
@@ -55202,7 +55202,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_35
+    inst plusarg_reader_1 of plusarg_reader_35
     plusarg_reader_1.out_wky is invalid
     node _T_1237 = orr(inflight_1)
     node _T_1238 = eq(_T_1237, UInt<1>(0))
@@ -57110,7 +57110,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_36
+    inst plusarg_reader of plusarg_reader_36
     plusarg_reader.out_wky is invalid
     node _T_1014 = orr(inflight)
     node _T_1015 = eq(_T_1014, UInt<1>(0))
@@ -57441,7 +57441,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_37
+    inst plusarg_reader_1 of plusarg_reader_37
     plusarg_reader_1.out_wky is invalid
     node _T_1083 = orr(inflight_1)
     node _T_1084 = eq(_T_1083, UInt<1>(0))
@@ -57480,7 +57480,7 @@ circuit TestHarness :
     bundleIn_0 is invalid
     wire bundleIn_1 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<1>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<1>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_1 is invalid
-    inst monitor aof TLMonitor_17
+    inst monitor of TLMonitor_17
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -57503,7 +57503,7 @@ circuit TestHarness :
     monitor.io.in_wky.a.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     monitor.io.in_wky.a.valid <= bundleIn_0.a.valid
     monitor.io.in_wky.a.ready <= bundleIn_0.a.ready
-    inst monitor_1 aof TLMonitor_18
+    inst monitor_1 of TLMonitor_18
     monitor_1.clock_wky <= clock_wky
     monitor_1.reset_wky <= reset_wky
     monitor_1.io.in_wky.d.bits_wky.corrupt <= bundleIn_1.d.bits_wky.corrupt
@@ -60641,7 +60641,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_38
+    inst plusarg_reader of plusarg_reader_38
     plusarg_reader.out_wky is invalid
     node _T_1204 = orr(inflight)
     node _T_1205 = eq(_T_1204, UInt<1>(0))
@@ -60959,7 +60959,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_39
+    inst plusarg_reader_1 of plusarg_reader_39
     plusarg_reader_1.out_wky is invalid
     node _T_1268 = orr(inflight_1)
     node _T_1269 = eq(_T_1268, UInt<1>(0))
@@ -60996,7 +60996,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<5>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_19
+    inst monitor of TLMonitor_19
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -65561,7 +65561,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_40
+    inst plusarg_reader of plusarg_reader_40
     plusarg_reader.out_wky is invalid
     node _T_1211 = orr(inflight)
     node _T_1212 = eq(_T_1211, UInt<1>(0))
@@ -65892,7 +65892,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_41
+    inst plusarg_reader_1 of plusarg_reader_41
     plusarg_reader_1.out_wky is invalid
     node _T_1280 = orr(inflight_1)
     node _T_1281 = eq(_T_1280, UInt<1>(0))
@@ -66065,7 +66065,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<5>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_20
+    inst monitor of TLMonitor_20
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -66092,7 +66092,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_q aof Queue_10
+    inst bundleOut_0_a_q of Queue_10
     bundleOut_0_a_q.clock_wky <= clock_wky
     bundleOut_0_a_q.reset_wky <= reset_wky
     bundleOut_0_a_q.io.enq.valid <= bundleIn_0.a.valid
@@ -66106,7 +66106,7 @@ circuit TestHarness :
     bundleOut_0_a_q.io.enq.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     bundleIn_0.a.ready <= bundleOut_0_a_q.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_q.io.deq
-    inst bundleIn_0_d_q aof Queue_11
+    inst bundleIn_0_d_q of Queue_11
     bundleIn_0_d_q.clock_wky <= clock_wky
     bundleIn_0_d_q.reset_wky <= reset_wky
     bundleIn_0_d_q.io.enq.valid <= bundleOut_0.d.valid
@@ -68281,7 +68281,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_42
+    inst plusarg_reader of plusarg_reader_42
     plusarg_reader.out_wky is invalid
     node _T_1199 = orr(inflight)
     node _T_1200 = eq(_T_1199, UInt<1>(0))
@@ -68612,7 +68612,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_43
+    inst plusarg_reader_1 of plusarg_reader_43
     plusarg_reader_1.out_wky is invalid
     node _T_1268 = orr(inflight_1)
     node _T_1269 = eq(_T_1268, UInt<1>(0))
@@ -68649,7 +68649,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<5>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_21
+    inst monitor of TLMonitor_21
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -71620,7 +71620,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_44
+    inst plusarg_reader of plusarg_reader_44
     plusarg_reader.out_wky is invalid
     node _T_814 = orr(inflight)
     node _T_815 = eq(_T_814, UInt<1>(0))
@@ -71951,7 +71951,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_45
+    inst plusarg_reader_1 of plusarg_reader_45
     plusarg_reader_1.out_wky is invalid
     node _T_883 = orr(inflight_1)
     node _T_884 = eq(_T_883, UInt<1>(0))
@@ -72050,7 +72050,7 @@ circuit TestHarness :
     auto is invalid
     wire in_wky : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<5>, address : UInt<14>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     in_wky is invalid
-    inst monitor aof TLMonitor_22
+    inst monitor of TLMonitor_22
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= in_wky.d.bits_wky.corrupt
@@ -72074,7 +72074,7 @@ circuit TestHarness :
     monitor.io.in_wky.a.valid <= in_wky.a.valid
     monitor.io.in_wky.a.ready <= in_wky.a.ready
     in_wky <- auto.in_wky
-    inst a aof Queue_12
+    inst a of Queue_12
     a.clock_wky <= clock_wky
     a.reset_wky <= reset_wky
     a.io.enq.valid <= in_wky.a.valid
@@ -73939,7 +73939,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_46
+    inst plusarg_reader of plusarg_reader_46
     plusarg_reader.out_wky is invalid
     node _T_814 = orr(inflight)
     node _T_815 = eq(_T_814, UInt<1>(0))
@@ -74270,7 +74270,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_47
+    inst plusarg_reader_1 of plusarg_reader_47
     plusarg_reader_1.out_wky is invalid
     node _T_883 = orr(inflight_1)
     node _T_884 = eq(_T_883, UInt<1>(0))
@@ -74443,7 +74443,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<5>, address : UInt<14>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_23
+    inst monitor of TLMonitor_23
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -74470,7 +74470,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_q aof Queue_13
+    inst bundleOut_0_a_q of Queue_13
     bundleOut_0_a_q.clock_wky <= clock_wky
     bundleOut_0_a_q.reset_wky <= reset_wky
     bundleOut_0_a_q.io.enq.valid <= bundleIn_0.a.valid
@@ -74484,7 +74484,7 @@ circuit TestHarness :
     bundleOut_0_a_q.io.enq.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     bundleIn_0.a.ready <= bundleOut_0_a_q.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_q.io.deq
-    inst bundleIn_0_d_q aof Queue_14
+    inst bundleIn_0_d_q of Queue_14
     bundleIn_0_d_q.clock_wky <= clock_wky
     bundleIn_0_d_q.reset_wky <= reset_wky
     bundleIn_0_d_q.io.enq.valid <= bundleOut_0.d.valid
@@ -74523,13 +74523,13 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst error aof TLError
+    inst error of TLError
     error.clock_wky is invalid
     error.reset_wky is invalid
     error.auto is invalid
     error.clock_wky <= clock_wky
     error.reset_wky <= reset_wky
-    inst buffer aof TLBuffer_8
+    inst buffer of TLBuffer_8
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
@@ -74628,7 +74628,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst widget aof TLWidthWidget_3
+    inst widget of TLWidthWidget_3
     widget.clock_wky is invalid
     widget.reset_wky is invalid
     widget.auto is invalid
@@ -76391,7 +76391,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_48
+    inst plusarg_reader of plusarg_reader_48
     plusarg_reader.out_wky is invalid
     node _T_805 = orr(inflight)
     node _T_806 = eq(_T_805, UInt<1>(0))
@@ -76722,7 +76722,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_49
+    inst plusarg_reader_1 of plusarg_reader_49
     plusarg_reader_1.out_wky is invalid
     node _T_874 = orr(inflight_1)
     node _T_875 = eq(_T_874, UInt<1>(0))
@@ -76803,7 +76803,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<28>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_24
+    inst monitor of TLMonitor_24
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -76909,7 +76909,7 @@ circuit TestHarness :
     bundleIn_0.d.bits_wky.source <= _bundleIn_0_d_bits_source_T
     node _bundleIn_0_d_bits_size_T = mux(dFirst, dFirst_size, dOrig)
     bundleIn_0.d.bits_wky.size <= _bundleIn_0_d_bits_size_T
-    inst repeater aof Repeater_3
+    inst repeater of Repeater_3
     repeater.io is invalid
     repeater.clock_wky <= clock_wky
     repeater.reset_wky <= reset_wky
@@ -77043,7 +77043,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst fragmenter aof TLFragmenter_3
+    inst fragmenter of TLFragmenter_3
     fragmenter.clock_wky is invalid
     fragmenter.reset_wky is invalid
     fragmenter.auto is invalid
@@ -78795,7 +78795,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_50
+    inst plusarg_reader of plusarg_reader_50
     plusarg_reader.out_wky is invalid
     node _T_798 = orr(inflight)
     node _T_799 = eq(_T_798, UInt<1>(0))
@@ -79113,7 +79113,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_51
+    inst plusarg_reader_1 of plusarg_reader_51
     plusarg_reader_1.out_wky is invalid
     node _T_862 = orr(inflight_1)
     node _T_863 = eq(_T_862, UInt<1>(0))
@@ -79194,7 +79194,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<26>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_25
+    inst monitor of TLMonitor_25
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -79300,7 +79300,7 @@ circuit TestHarness :
     bundleIn_0.d.bits_wky.source <= _bundleIn_0_d_bits_source_T
     node _bundleIn_0_d_bits_size_T = mux(dFirst, dFirst_size, dOrig)
     bundleIn_0.d.bits_wky.size <= _bundleIn_0_d_bits_size_T
-    inst repeater aof Repeater_4
+    inst repeater of Repeater_4
     repeater.io is invalid
     repeater.clock_wky <= clock_wky
     repeater.reset_wky <= reset_wky
@@ -79434,7 +79434,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst fragmenter aof TLFragmenter_4
+    inst fragmenter of TLFragmenter_4
     fragmenter.clock_wky is invalid
     fragmenter.reset_wky is invalid
     fragmenter.auto is invalid
@@ -81186,7 +81186,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_52
+    inst plusarg_reader of plusarg_reader_52
     plusarg_reader.out_wky is invalid
     node _T_798 = orr(inflight)
     node _T_799 = eq(_T_798, UInt<1>(0))
@@ -81504,7 +81504,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_53
+    inst plusarg_reader_1 of plusarg_reader_53
     plusarg_reader_1.out_wky is invalid
     node _T_862 = orr(inflight_1)
     node _T_863 = eq(_T_862, UInt<1>(0))
@@ -81585,7 +81585,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<12>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_26
+    inst monitor of TLMonitor_26
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -81691,7 +81691,7 @@ circuit TestHarness :
     bundleIn_0.d.bits_wky.source <= _bundleIn_0_d_bits_source_T
     node _bundleIn_0_d_bits_size_T = mux(dFirst, dFirst_size, dOrig)
     bundleIn_0.d.bits_wky.size <= _bundleIn_0_d_bits_size_T
-    inst repeater aof Repeater_5
+    inst repeater of Repeater_5
     repeater.io is invalid
     repeater.clock_wky <= clock_wky
     repeater.reset_wky <= reset_wky
@@ -81825,7 +81825,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst fragmenter aof TLFragmenter_5
+    inst fragmenter of TLFragmenter_5
     fragmenter.clock_wky is invalid
     fragmenter.reset_wky is invalid
     fragmenter.auto is invalid
@@ -81853,7 +81853,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst widget aof TLWidthWidget_4
+    inst widget of TLWidthWidget_4
     widget.clock_wky is invalid
     widget.reset_wky is invalid
     widget.auto is invalid
@@ -83591,7 +83591,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_54
+    inst plusarg_reader of plusarg_reader_54
     plusarg_reader.out_wky is invalid
     node _T_792 = orr(inflight)
     node _T_793 = eq(_T_792, UInt<1>(0))
@@ -83909,7 +83909,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_55
+    inst plusarg_reader_1 of plusarg_reader_55
     plusarg_reader_1.out_wky is invalid
     node _T_856 = orr(inflight_1)
     node _T_857 = eq(_T_856, UInt<1>(0))
@@ -83990,7 +83990,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<5>, address : UInt<17>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<5>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_27
+    inst monitor of TLMonitor_27
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -84096,7 +84096,7 @@ circuit TestHarness :
     bundleIn_0.d.bits_wky.source <= _bundleIn_0_d_bits_source_T
     node _bundleIn_0_d_bits_size_T = mux(dFirst, dFirst_size, dOrig)
     bundleIn_0.d.bits_wky.size <= _bundleIn_0_d_bits_size_T
-    inst repeater aof Repeater_6
+    inst repeater of Repeater_6
     repeater.io is invalid
     repeater.clock_wky <= clock_wky
     repeater.reset_wky <= reset_wky
@@ -84230,7 +84230,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst fragmenter aof TLFragmenter_6
+    inst fragmenter of TLFragmenter_6
     fragmenter.clock_wky is invalid
     fragmenter.reset_wky is invalid
     fragmenter.auto is invalid
@@ -84274,97 +84274,97 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst subsystem_cbus_clock_groups aof ClockGroupAggregator_3
+    inst subsystem_cbus_clock_groups of ClockGroupAggregator_3
     subsystem_cbus_clock_groups.auto is invalid
-    inst clockGroup aof ClockGroup_3
+    inst clockGroup of ClockGroup_3
     clockGroup.auto is invalid
-    inst fixedClockNode aof FixedClockBroadcast_3
+    inst fixedClockNode of FixedClockBroadcast_3
     fixedClockNode.auto is invalid
-    inst broadcast aof BundleBridgeNexus_3
+    inst broadcast of BundleBridgeNexus_3
     broadcast.clock_wky is invalid
     broadcast.reset_wky is invalid
     broadcast.auto is invalid
     broadcast.clock_wky <= childClock
     broadcast.reset_wky <= childReset
-    inst fixer aof TLFIFOFixer_2
+    inst fixer of TLFIFOFixer_2
     fixer.clock_wky is invalid
     fixer.reset_wky is invalid
     fixer.auto is invalid
     fixer.clock_wky <= childClock
     fixer.reset_wky <= childReset
-    inst in_xbar aof TLXbar_4
+    inst in_xbar of TLXbar_4
     in_xbar.clock_wky is invalid
     in_xbar.reset_wky is invalid
     in_xbar.auto is invalid
     in_xbar.clock_wky <= childClock
     in_xbar.reset_wky <= childReset
-    inst out_xbar aof TLXbar_5
+    inst out_xbar of TLXbar_5
     out_xbar.clock_wky is invalid
     out_xbar.reset_wky is invalid
     out_xbar.auto is invalid
     out_xbar.clock_wky <= childClock
     out_xbar.reset_wky <= childReset
-    inst buffer aof TLBuffer_7
+    inst buffer of TLBuffer_7
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
     buffer.clock_wky <= childClock
     buffer.reset_wky <= childReset
-    inst atomics aof TLAtomicAutomata_1
+    inst atomics of TLAtomicAutomata_1
     atomics.clock_wky is invalid
     atomics.reset_wky is invalid
     atomics.auto is invalid
     atomics.clock_wky <= childClock
     atomics.reset_wky <= childReset
-    inst wrapped_error_device aof ErrorDeviceWrapper
+    inst wrapped_error_device of ErrorDeviceWrapper
     wrapped_error_device.clock_wky is invalid
     wrapped_error_device.reset_wky is invalid
     wrapped_error_device.auto is invalid
     wrapped_error_device.clock_wky <= childClock
     wrapped_error_device.reset_wky <= childReset
-    inst buffer_1 aof TLBuffer_9
+    inst buffer_1 of TLBuffer_9
     buffer_1.clock_wky is invalid
     buffer_1.reset_wky is invalid
     buffer_1.auto is invalid
     buffer_1.clock_wky <= childClock
     buffer_1.reset_wky <= childReset
-    inst coupler_to_bus_named_subsystem_pbus aof TLInterconnectCoupler_8
+    inst coupler_to_bus_named_subsystem_pbus of TLInterconnectCoupler_8
     coupler_to_bus_named_subsystem_pbus.clock_wky is invalid
     coupler_to_bus_named_subsystem_pbus.reset_wky is invalid
     coupler_to_bus_named_subsystem_pbus.auto is invalid
     coupler_to_bus_named_subsystem_pbus.clock_wky <= childClock
     coupler_to_bus_named_subsystem_pbus.reset_wky <= childReset
-    inst coupler_to_plic aof TLInterconnectCoupler_9
+    inst coupler_to_plic of TLInterconnectCoupler_9
     coupler_to_plic.clock_wky is invalid
     coupler_to_plic.reset_wky is invalid
     coupler_to_plic.auto is invalid
     coupler_to_plic.clock_wky <= childClock
     coupler_to_plic.reset_wky <= childReset
-    inst coupler_to_clint aof TLInterconnectCoupler_10
+    inst coupler_to_clint of TLInterconnectCoupler_10
     coupler_to_clint.clock_wky is invalid
     coupler_to_clint.reset_wky is invalid
     coupler_to_clint.auto is invalid
     coupler_to_clint.clock_wky <= childClock
     coupler_to_clint.reset_wky <= childReset
-    inst coupler_to_debug aof TLInterconnectCoupler_11
+    inst coupler_to_debug of TLInterconnectCoupler_11
     coupler_to_debug.clock_wky is invalid
     coupler_to_debug.reset_wky is invalid
     coupler_to_debug.auto is invalid
     coupler_to_debug.clock_wky <= childClock
     coupler_to_debug.reset_wky <= childReset
-    inst coupler_to_boom_tile aof TLInterconnectCoupler_12
+    inst coupler_to_boom_tile of TLInterconnectCoupler_12
     coupler_to_boom_tile.clock_wky is invalid
     coupler_to_boom_tile.reset_wky is invalid
     coupler_to_boom_tile.auto is invalid
     coupler_to_boom_tile.clock_wky <= childClock
     coupler_to_boom_tile.reset_wky <= childReset
-    inst coupler_to_bootrom aof TLInterconnectCoupler_13
+    inst coupler_to_bootrom of TLInterconnectCoupler_13
     coupler_to_bootrom.clock_wky is invalid
     coupler_to_bootrom.reset_wky is invalid
     coupler_to_bootrom.auto is invalid
     coupler_to_bootrom.clock_wky <= childClock
     coupler_to_bootrom.reset_wky <= childReset
-    inst coupler_from_port_named_custom_boot_pin aof TLInterconnectCoupler_14
+    inst coupler_from_port_named_custom_boot_pin of TLInterconnectCoupler_14
     coupler_from_port_named_custom_boot_pin.clock_wky is invalid
     coupler_from_port_named_custom_boot_pin.reset_wky is invalid
     coupler_from_port_named_custom_boot_pin.auto is invalid
@@ -86499,7 +86499,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_56
+    inst plusarg_reader of plusarg_reader_56
     plusarg_reader.out_wky is invalid
     node _T_789 = orr(inflight)
     node _T_790 = eq(_T_789, UInt<1>(0))
@@ -86830,7 +86830,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_57
+    inst plusarg_reader_1 of plusarg_reader_57
     plusarg_reader_1.out_wky is invalid
     node _T_858 = orr(inflight_1)
     node _T_859 = eq(_T_858, UInt<1>(0))
@@ -86867,7 +86867,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<6>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<6>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_28
+    inst monitor of TLMonitor_28
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -89566,7 +89566,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_58
+    inst plusarg_reader of plusarg_reader_58
     plusarg_reader.out_wky is invalid
     node _T_789 = orr(inflight)
     node _T_790 = eq(_T_789, UInt<1>(0))
@@ -89897,7 +89897,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_59
+    inst plusarg_reader_1 of plusarg_reader_59
     plusarg_reader_1.out_wky is invalid
     node _T_858 = orr(inflight_1)
     node _T_859 = eq(_T_858, UInt<1>(0))
@@ -89934,7 +89934,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<6>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<6>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_29
+    inst monitor of TLMonitor_29
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -91809,7 +91809,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_60
+    inst plusarg_reader of plusarg_reader_60
     plusarg_reader.out_wky is invalid
     node _T_665 = orr(inflight)
     node _T_666 = eq(_T_665, UInt<1>(0))
@@ -92140,7 +92140,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_61
+    inst plusarg_reader_1 of plusarg_reader_61
     plusarg_reader_1.out_wky is invalid
     node _T_734 = orr(inflight_1)
     node _T_735 = eq(_T_734, UInt<1>(0))
@@ -93795,7 +93795,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_62
+    inst plusarg_reader of plusarg_reader_62
     plusarg_reader.out_wky is invalid
     node _T_729 = orr(inflight)
     node _T_730 = eq(_T_729, UInt<1>(0))
@@ -94126,7 +94126,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_63
+    inst plusarg_reader_1 of plusarg_reader_63
     plusarg_reader_1.out_wky is invalid
     node _T_798 = orr(inflight_1)
     node _T_799 = eq(_T_798, UInt<1>(0))
@@ -94165,7 +94165,7 @@ circuit TestHarness :
     bundleIn_0 is invalid
     wire bundleIn_1 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<6>, address : UInt<29>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<6>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_1 is invalid
-    inst monitor aof TLMonitor_30
+    inst monitor of TLMonitor_30
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -94188,7 +94188,7 @@ circuit TestHarness :
     monitor.io.in_wky.a.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     monitor.io.in_wky.a.valid <= bundleIn_0.a.valid
     monitor.io.in_wky.a.ready <= bundleIn_0.a.ready
-    inst monitor_1 aof TLMonitor_31
+    inst monitor_1 of TLMonitor_31
     monitor_1.clock_wky <= clock_wky
     monitor_1.reset_wky <= reset_wky
     monitor_1.io.in_wky.d.bits_wky.corrupt <= bundleIn_1.d.bits_wky.corrupt
@@ -94282,19 +94282,19 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst buffer aof TLBuffer_11
+    inst buffer of TLBuffer_11
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
     buffer.clock_wky <= clock_wky
     buffer.reset_wky <= reset_wky
-    inst shrinker aof TLSourceShrinker
+    inst shrinker of TLSourceShrinker
     shrinker.clock_wky is invalid
     shrinker.reset_wky is invalid
     shrinker.auto is invalid
     shrinker.clock_wky <= clock_wky
     shrinker.reset_wky <= reset_wky
-    inst widget aof TLWidthWidget_5
+    inst widget of TLWidthWidget_5
     widget.clock_wky is invalid
     widget.reset_wky is invalid
     widget.auto is invalid
@@ -96201,131 +96201,131 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst QueueCompatibility aof QueueCompatibility
+    inst QueueCompatibility of QueueCompatibility
     QueueCompatibility.io is invalid
     QueueCompatibility.clock_wky <= clock_wky
     QueueCompatibility.reset_wky <= reset_wky
-    inst QueueCompatibility_1 aof QueueCompatibility_1
+    inst QueueCompatibility_1 of QueueCompatibility_1
     QueueCompatibility_1.io is invalid
     QueueCompatibility_1.clock_wky <= clock_wky
     QueueCompatibility_1.reset_wky <= reset_wky
-    inst QueueCompatibility_2 aof QueueCompatibility_2
+    inst QueueCompatibility_2 of QueueCompatibility_2
     QueueCompatibility_2.io is invalid
     QueueCompatibility_2.clock_wky <= clock_wky
     QueueCompatibility_2.reset_wky <= reset_wky
-    inst QueueCompatibility_3 aof QueueCompatibility_3
+    inst QueueCompatibility_3 of QueueCompatibility_3
     QueueCompatibility_3.io is invalid
     QueueCompatibility_3.clock_wky <= clock_wky
     QueueCompatibility_3.reset_wky <= reset_wky
-    inst QueueCompatibility_4 aof QueueCompatibility_4
+    inst QueueCompatibility_4 of QueueCompatibility_4
     QueueCompatibility_4.io is invalid
     QueueCompatibility_4.clock_wky <= clock_wky
     QueueCompatibility_4.reset_wky <= reset_wky
-    inst QueueCompatibility_5 aof QueueCompatibility_5
+    inst QueueCompatibility_5 of QueueCompatibility_5
     QueueCompatibility_5.io is invalid
     QueueCompatibility_5.clock_wky <= clock_wky
     QueueCompatibility_5.reset_wky <= reset_wky
-    inst QueueCompatibility_6 aof QueueCompatibility_6
+    inst QueueCompatibility_6 of QueueCompatibility_6
     QueueCompatibility_6.io is invalid
     QueueCompatibility_6.clock_wky <= clock_wky
     QueueCompatibility_6.reset_wky <= reset_wky
-    inst QueueCompatibility_7 aof QueueCompatibility_7
+    inst QueueCompatibility_7 of QueueCompatibility_7
     QueueCompatibility_7.io is invalid
     QueueCompatibility_7.clock_wky <= clock_wky
     QueueCompatibility_7.reset_wky <= reset_wky
-    inst QueueCompatibility_8 aof QueueCompatibility_8
+    inst QueueCompatibility_8 of QueueCompatibility_8
     QueueCompatibility_8.io is invalid
     QueueCompatibility_8.clock_wky <= clock_wky
     QueueCompatibility_8.reset_wky <= reset_wky
-    inst QueueCompatibility_9 aof QueueCompatibility_9
+    inst QueueCompatibility_9 of QueueCompatibility_9
     QueueCompatibility_9.io is invalid
     QueueCompatibility_9.clock_wky <= clock_wky
     QueueCompatibility_9.reset_wky <= reset_wky
-    inst QueueCompatibility_10 aof QueueCompatibility_10
+    inst QueueCompatibility_10 of QueueCompatibility_10
     QueueCompatibility_10.io is invalid
     QueueCompatibility_10.clock_wky <= clock_wky
     QueueCompatibility_10.reset_wky <= reset_wky
-    inst QueueCompatibility_11 aof QueueCompatibility_11
+    inst QueueCompatibility_11 of QueueCompatibility_11
     QueueCompatibility_11.io is invalid
     QueueCompatibility_11.clock_wky <= clock_wky
     QueueCompatibility_11.reset_wky <= reset_wky
-    inst QueueCompatibility_12 aof QueueCompatibility_12
+    inst QueueCompatibility_12 of QueueCompatibility_12
     QueueCompatibility_12.io is invalid
     QueueCompatibility_12.clock_wky <= clock_wky
     QueueCompatibility_12.reset_wky <= reset_wky
-    inst QueueCompatibility_13 aof QueueCompatibility_13
+    inst QueueCompatibility_13 of QueueCompatibility_13
     QueueCompatibility_13.io is invalid
     QueueCompatibility_13.clock_wky <= clock_wky
     QueueCompatibility_13.reset_wky <= reset_wky
-    inst QueueCompatibility_14 aof QueueCompatibility_14
+    inst QueueCompatibility_14 of QueueCompatibility_14
     QueueCompatibility_14.io is invalid
     QueueCompatibility_14.clock_wky <= clock_wky
     QueueCompatibility_14.reset_wky <= reset_wky
-    inst QueueCompatibility_15 aof QueueCompatibility_15
+    inst QueueCompatibility_15 of QueueCompatibility_15
     QueueCompatibility_15.io is invalid
     QueueCompatibility_15.clock_wky <= clock_wky
     QueueCompatibility_15.reset_wky <= reset_wky
-    inst QueueCompatibility_16 aof QueueCompatibility_16
+    inst QueueCompatibility_16 of QueueCompatibility_16
     QueueCompatibility_16.io is invalid
     QueueCompatibility_16.clock_wky <= clock_wky
     QueueCompatibility_16.reset_wky <= reset_wky
-    inst QueueCompatibility_17 aof QueueCompatibility_17
+    inst QueueCompatibility_17 of QueueCompatibility_17
     QueueCompatibility_17.io is invalid
     QueueCompatibility_17.clock_wky <= clock_wky
     QueueCompatibility_17.reset_wky <= reset_wky
-    inst QueueCompatibility_18 aof QueueCompatibility_18
+    inst QueueCompatibility_18 of QueueCompatibility_18
     QueueCompatibility_18.io is invalid
     QueueCompatibility_18.clock_wky <= clock_wky
     QueueCompatibility_18.reset_wky <= reset_wky
-    inst QueueCompatibility_19 aof QueueCompatibility_19
+    inst QueueCompatibility_19 of QueueCompatibility_19
     QueueCompatibility_19.io is invalid
     QueueCompatibility_19.clock_wky <= clock_wky
     QueueCompatibility_19.reset_wky <= reset_wky
-    inst QueueCompatibility_20 aof QueueCompatibility_20
+    inst QueueCompatibility_20 of QueueCompatibility_20
     QueueCompatibility_20.io is invalid
     QueueCompatibility_20.clock_wky <= clock_wky
     QueueCompatibility_20.reset_wky <= reset_wky
-    inst QueueCompatibility_21 aof QueueCompatibility_21
+    inst QueueCompatibility_21 of QueueCompatibility_21
     QueueCompatibility_21.io is invalid
     QueueCompatibility_21.clock_wky <= clock_wky
     QueueCompatibility_21.reset_wky <= reset_wky
-    inst QueueCompatibility_22 aof QueueCompatibility_22
+    inst QueueCompatibility_22 of QueueCompatibility_22
     QueueCompatibility_22.io is invalid
     QueueCompatibility_22.clock_wky <= clock_wky
     QueueCompatibility_22.reset_wky <= reset_wky
-    inst QueueCompatibility_23 aof QueueCompatibility_23
+    inst QueueCompatibility_23 of QueueCompatibility_23
     QueueCompatibility_23.io is invalid
     QueueCompatibility_23.clock_wky <= clock_wky
     QueueCompatibility_23.reset_wky <= reset_wky
-    inst QueueCompatibility_24 aof QueueCompatibility_24
+    inst QueueCompatibility_24 of QueueCompatibility_24
     QueueCompatibility_24.io is invalid
     QueueCompatibility_24.clock_wky <= clock_wky
     QueueCompatibility_24.reset_wky <= reset_wky
-    inst QueueCompatibility_25 aof QueueCompatibility_25
+    inst QueueCompatibility_25 of QueueCompatibility_25
     QueueCompatibility_25.io is invalid
     QueueCompatibility_25.clock_wky <= clock_wky
     QueueCompatibility_25.reset_wky <= reset_wky
-    inst QueueCompatibility_26 aof QueueCompatibility_26
+    inst QueueCompatibility_26 of QueueCompatibility_26
     QueueCompatibility_26.io is invalid
     QueueCompatibility_26.clock_wky <= clock_wky
     QueueCompatibility_26.reset_wky <= reset_wky
-    inst QueueCompatibility_27 aof QueueCompatibility_27
+    inst QueueCompatibility_27 of QueueCompatibility_27
     QueueCompatibility_27.io is invalid
     QueueCompatibility_27.clock_wky <= clock_wky
     QueueCompatibility_27.reset_wky <= reset_wky
-    inst QueueCompatibility_28 aof QueueCompatibility_28
+    inst QueueCompatibility_28 of QueueCompatibility_28
     QueueCompatibility_28.io is invalid
     QueueCompatibility_28.clock_wky <= clock_wky
     QueueCompatibility_28.reset_wky <= reset_wky
-    inst QueueCompatibility_29 aof QueueCompatibility_29
+    inst QueueCompatibility_29 of QueueCompatibility_29
     QueueCompatibility_29.io is invalid
     QueueCompatibility_29.clock_wky <= clock_wky
     QueueCompatibility_29.reset_wky <= reset_wky
-    inst QueueCompatibility_30 aof QueueCompatibility_30
+    inst QueueCompatibility_30 of QueueCompatibility_30
     QueueCompatibility_30.io is invalid
     QueueCompatibility_30.clock_wky <= clock_wky
     QueueCompatibility_30.reset_wky <= reset_wky
-    inst QueueCompatibility_31 aof QueueCompatibility_31
+    inst QueueCompatibility_31 of QueueCompatibility_31
     QueueCompatibility_31.io is invalid
     QueueCompatibility_31.clock_wky <= clock_wky
     QueueCompatibility_31.reset_wky <= reset_wky
@@ -98519,7 +98519,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_64
+    inst plusarg_reader of plusarg_reader_64
     plusarg_reader.out_wky is invalid
     node _T_665 = orr(inflight)
     node _T_666 = eq(_T_665, UInt<1>(0))
@@ -98850,7 +98850,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_65
+    inst plusarg_reader_1 of plusarg_reader_65
     plusarg_reader_1.out_wky is invalid
     node _T_734 = orr(inflight_1)
     node _T_735 = eq(_T_734, UInt<1>(0))
@@ -99054,7 +99054,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<6>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<6>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_32
+    inst monitor of TLMonitor_32
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -99313,7 +99313,7 @@ circuit TestHarness :
     out_arw is invalid
     wire out_w : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {data : UInt<64>, strb : UInt<8>, last : UInt<1>, user : {}}}
     out_w is invalid
-    inst deq aof Queue_15
+    inst deq of Queue_15
     deq.clock_wky <= clock_wky
     deq.reset_wky <= reset_wky
     deq.io.enq.valid <= out_w.valid
@@ -99332,7 +99332,7 @@ circuit TestHarness :
     bundleOut_0.w.bits_wky.data <= irr.bits_wky.data
     bundleOut_0.w.valid <= irr.valid
     irr.ready <= bundleOut_0.w.ready
-    inst queue_arw_deq aof Queue_16
+    inst queue_arw_deq of Queue_16
     queue_arw_deq.clock_wky <= clock_wky
     queue_arw_deq.reset_wky <= reset_wky
     queue_arw_deq.io.enq.valid <= out_arw.valid
@@ -102436,25 +102436,25 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst axi4yank aof AXI4UserYanker
+    inst axi4yank of AXI4UserYanker
     axi4yank.clock_wky is invalid
     axi4yank.reset_wky is invalid
     axi4yank.auto is invalid
     axi4yank.clock_wky <= clock_wky
     axi4yank.reset_wky <= reset_wky
-    inst axi4index aof AXI4IdIndexer
+    inst axi4index of AXI4IdIndexer
     axi4index.clock_wky is invalid
     axi4index.reset_wky is invalid
     axi4index.auto is invalid
     axi4index.clock_wky <= clock_wky
     axi4index.reset_wky <= reset_wky
-    inst tl2axi4 aof TLToAXI4
+    inst tl2axi4 of TLToAXI4
     tl2axi4.clock_wky is invalid
     tl2axi4.reset_wky is invalid
     tl2axi4.auto is invalid
     tl2axi4.clock_wky <= clock_wky
     tl2axi4.reset_wky <= reset_wky
-    inst widget aof TLWidthWidget_6
+    inst widget of TLWidthWidget_6
     widget.clock_wky is invalid
     widget.reset_wky is invalid
     widget.auto is invalid
@@ -104098,7 +104098,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_66
+    inst plusarg_reader of plusarg_reader_66
     plusarg_reader.out_wky is invalid
     node _T_729 = orr(inflight)
     node _T_730 = eq(_T_729, UInt<1>(0))
@@ -104429,7 +104429,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_67
+    inst plusarg_reader_1 of plusarg_reader_67
     plusarg_reader_1.out_wky is invalid
     node _T_798 = orr(inflight_1)
     node _T_799 = eq(_T_798, UInt<1>(0))
@@ -104466,7 +104466,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<6>, address : UInt<29>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<6>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_33
+    inst monitor of TLMonitor_33
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -104706,13 +104706,13 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst shrinker aof TLSourceShrinker_1
+    inst shrinker of TLSourceShrinker_1
     shrinker.clock_wky is invalid
     shrinker.reset_wky is invalid
     shrinker.auto is invalid
     shrinker.clock_wky <= clock_wky
     shrinker.reset_wky <= reset_wky
-    inst widget aof TLWidthWidget_7
+    inst widget of TLWidthWidget_7
     widget.clock_wky is invalid
     widget.reset_wky is invalid
     widget.auto is invalid
@@ -104747,55 +104747,55 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst subsystem_mbus_clock_groups aof ClockGroupAggregator_4
+    inst subsystem_mbus_clock_groups of ClockGroupAggregator_4
     subsystem_mbus_clock_groups.auto is invalid
-    inst clockGroup aof ClockGroup_4
+    inst clockGroup of ClockGroup_4
     clockGroup.auto is invalid
-    inst fixedClockNode aof FixedClockBroadcast_4
+    inst fixedClockNode of FixedClockBroadcast_4
     fixedClockNode.auto is invalid
-    inst broadcast aof BundleBridgeNexus_4
+    inst broadcast of BundleBridgeNexus_4
     broadcast.clock_wky is invalid
     broadcast.reset_wky is invalid
     broadcast.auto is invalid
     broadcast.clock_wky <= childClock
     broadcast.reset_wky <= childReset
-    inst subsystem_mbus_xbar aof TLXbar_6
+    inst subsystem_mbus_xbar of TLXbar_6
     subsystem_mbus_xbar.clock_wky is invalid
     subsystem_mbus_xbar.reset_wky is invalid
     subsystem_mbus_xbar.auto is invalid
     subsystem_mbus_xbar.clock_wky <= childClock
     subsystem_mbus_xbar.reset_wky <= childReset
-    inst fixer aof TLFIFOFixer_3
+    inst fixer of TLFIFOFixer_3
     fixer.clock_wky is invalid
     fixer.reset_wky is invalid
     fixer.auto is invalid
     fixer.clock_wky <= childClock
     fixer.reset_wky <= childReset
-    inst picker aof ProbePicker
+    inst picker of ProbePicker
     picker.clock_wky is invalid
     picker.reset_wky is invalid
     picker.auto is invalid
     picker.clock_wky <= childClock
     picker.reset_wky <= childReset
-    inst buffer aof TLBuffer_10
+    inst buffer of TLBuffer_10
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
     buffer.clock_wky <= childClock
     buffer.reset_wky <= childReset
-    inst coupler_to_memory_controller_port_named_tl_mem aof TLInterconnectCoupler_15
+    inst coupler_to_memory_controller_port_named_tl_mem of TLInterconnectCoupler_15
     coupler_to_memory_controller_port_named_tl_mem.clock_wky is invalid
     coupler_to_memory_controller_port_named_tl_mem.reset_wky is invalid
     coupler_to_memory_controller_port_named_tl_mem.auto is invalid
     coupler_to_memory_controller_port_named_tl_mem.clock_wky <= childClock
     coupler_to_memory_controller_port_named_tl_mem.reset_wky <= childReset
-    inst coupler_to_memory_controller_port_named_axi4 aof TLInterconnectCoupler_16
+    inst coupler_to_memory_controller_port_named_axi4 of TLInterconnectCoupler_16
     coupler_to_memory_controller_port_named_axi4.clock_wky is invalid
     coupler_to_memory_controller_port_named_axi4.reset_wky is invalid
     coupler_to_memory_controller_port_named_axi4.auto is invalid
     coupler_to_memory_controller_port_named_axi4.clock_wky <= childClock
     coupler_to_memory_controller_port_named_axi4.reset_wky <= childReset
-    inst coupler_to_port_named_serial_tl_mem aof TLInterconnectCoupler_17
+    inst coupler_to_port_named_serial_tl_mem of TLInterconnectCoupler_17
     coupler_to_port_named_serial_tl_mem.clock_wky is invalid
     coupler_to_port_named_serial_tl_mem.reset_wky is invalid
     coupler_to_port_named_serial_tl_mem.auto is invalid
@@ -108232,7 +108232,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_68
+    inst plusarg_reader of plusarg_reader_68
     plusarg_reader.out_wky is invalid
     node _T_1679 = orr(inflight)
     node _T_1680 = eq(_T_1679, UInt<1>(0))
@@ -108523,7 +108523,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_69
+    inst plusarg_reader_1 of plusarg_reader_69
     plusarg_reader_1.out_wky is invalid
     node _T_1748 = orr(inflight_1)
     node _T_1749 = eq(_T_1748, UInt<1>(0))
@@ -108810,7 +108810,7 @@ circuit TestHarness :
     io.cacheOH <= cacheOH
     wire i_data : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {mask : UInt<8>, data : UInt<64>}}
     i_data is invalid
-    inst o_data aof Queue_17
+    inst o_data of Queue_17
     o_data.clock_wky <= clock_wky
     o_data.reset_wky <= reset_wky
     o_data.io.enq.valid <= i_data.valid
@@ -109015,7 +109015,7 @@ circuit TestHarness :
     io.cacheOH <= cacheOH
     wire i_data : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {mask : UInt<8>, data : UInt<64>}}
     i_data is invalid
-    inst o_data aof Queue_18
+    inst o_data of Queue_18
     o_data.clock_wky <= clock_wky
     o_data.reset_wky <= reset_wky
     o_data.io.enq.valid <= i_data.valid
@@ -109220,7 +109220,7 @@ circuit TestHarness :
     io.cacheOH <= cacheOH
     wire i_data : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {mask : UInt<8>, data : UInt<64>}}
     i_data is invalid
-    inst o_data aof Queue_19
+    inst o_data of Queue_19
     o_data.clock_wky <= clock_wky
     o_data.reset_wky <= reset_wky
     o_data.io.enq.valid <= i_data.valid
@@ -109425,7 +109425,7 @@ circuit TestHarness :
     io.cacheOH <= cacheOH
     wire i_data : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {mask : UInt<8>, data : UInt<64>}}
     i_data is invalid
-    inst o_data aof Queue_20
+    inst o_data of Queue_20
     o_data.clock_wky <= clock_wky
     o_data.reset_wky <= reset_wky
     o_data.io.enq.valid <= i_data.valid
@@ -109472,7 +109472,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<4>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip b : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<4>, address : UInt<32>, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}}, c : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<4>, address : UInt<32>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<4>, sink : UInt<2>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}, e : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {sink : UInt<2>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_34
+    inst monitor of TLMonitor_34
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.e.bits_wky.sink <= bundleIn_0.e.bits_wky.sink
@@ -109521,25 +109521,25 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst BroadcastFilter aof BroadcastFilter
+    inst BroadcastFilter of BroadcastFilter
     BroadcastFilter.clock_wky is invalid
     BroadcastFilter.reset_wky is invalid
     BroadcastFilter.io is invalid
     BroadcastFilter.clock_wky <= clock_wky
     BroadcastFilter.reset_wky <= reset_wky
-    inst TLBroadcastTracker aof TLBroadcastTracker
+    inst TLBroadcastTracker of TLBroadcastTracker
     TLBroadcastTracker.io is invalid
     TLBroadcastTracker.clock_wky <= clock_wky
     TLBroadcastTracker.reset_wky <= reset_wky
-    inst TLBroadcastTracker_1 aof TLBroadcastTracker_1
+    inst TLBroadcastTracker_1 of TLBroadcastTracker_1
     TLBroadcastTracker_1.io is invalid
     TLBroadcastTracker_1.clock_wky <= clock_wky
     TLBroadcastTracker_1.reset_wky <= reset_wky
-    inst TLBroadcastTracker_2 aof TLBroadcastTracker_2
+    inst TLBroadcastTracker_2 of TLBroadcastTracker_2
     TLBroadcastTracker_2.io is invalid
     TLBroadcastTracker_2.clock_wky <= clock_wky
     TLBroadcastTracker_2.reset_wky <= reset_wky
-    inst TLBroadcastTracker_3 aof TLBroadcastTracker_3
+    inst TLBroadcastTracker_3 of TLBroadcastTracker_3
     TLBroadcastTracker_3.io is invalid
     TLBroadcastTracker_3.clock_wky <= clock_wky
     TLBroadcastTracker_3.reset_wky <= reset_wky
@@ -113224,7 +113224,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_70
+    inst plusarg_reader of plusarg_reader_70
     plusarg_reader.out_wky is invalid
     node _T_789 = orr(inflight)
     node _T_790 = eq(_T_789, UInt<1>(0))
@@ -113555,7 +113555,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_71
+    inst plusarg_reader_1 of plusarg_reader_71
     plusarg_reader_1.out_wky is invalid
     node _T_858 = orr(inflight_1)
     node _T_859 = eq(_T_858, UInt<1>(0))
@@ -113592,7 +113592,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<6>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<6>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_35
+    inst monitor of TLMonitor_35
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -113678,7 +113678,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst widget aof TLWidthWidget_8
+    inst widget of TLWidthWidget_8
     widget.clock_wky is invalid
     widget.reset_wky is invalid
     widget.auto is invalid
@@ -113706,37 +113706,37 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst subsystem_l2_clock_groups aof ClockGroupAggregator_5
+    inst subsystem_l2_clock_groups of ClockGroupAggregator_5
     subsystem_l2_clock_groups.auto is invalid
-    inst clockGroup aof ClockGroup_5
+    inst clockGroup of ClockGroup_5
     clockGroup.auto is invalid
-    inst fixedClockNode aof FixedClockBroadcast_5
+    inst fixedClockNode of FixedClockBroadcast_5
     fixedClockNode.auto is invalid
-    inst broadcast aof BundleBridgeNexus_5
+    inst broadcast of BundleBridgeNexus_5
     broadcast.clock_wky is invalid
     broadcast.reset_wky is invalid
     broadcast.auto is invalid
     broadcast.clock_wky <= childClock
     broadcast.reset_wky <= childReset
-    inst broadcast_1 aof TLBroadcast
+    inst broadcast_1 of TLBroadcast
     broadcast_1.clock_wky is invalid
     broadcast_1.reset_wky is invalid
     broadcast_1.auto is invalid
     broadcast_1.clock_wky <= childClock
     broadcast_1.reset_wky <= childReset
-    inst coherent_jbar aof TLJbar
+    inst coherent_jbar of TLJbar
     coherent_jbar.clock_wky is invalid
     coherent_jbar.reset_wky is invalid
     coherent_jbar.auto is invalid
     coherent_jbar.clock_wky <= childClock
     coherent_jbar.reset_wky <= childReset
-    inst binder aof BankBinder
+    inst binder of BankBinder
     binder.clock_wky is invalid
     binder.reset_wky is invalid
     binder.auto is invalid
     binder.clock_wky <= childClock
     binder.reset_wky <= childReset
-    inst coupler_to_bus_named_subsystem_mbus aof TLInterconnectCoupler_18
+    inst coupler_to_bus_named_subsystem_mbus of TLInterconnectCoupler_18
     coupler_to_bus_named_subsystem_mbus.clock_wky is invalid
     coupler_to_bus_named_subsystem_mbus.reset_wky is invalid
     coupler_to_bus_named_subsystem_mbus.auto is invalid
@@ -117973,7 +117973,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_72
+    inst plusarg_reader of plusarg_reader_72
     plusarg_reader.out_wky is invalid
     node _T_2475 = orr(inflight)
     node _T_2476 = eq(_T_2475, UInt<1>(0))
@@ -118264,7 +118264,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_73
+    inst plusarg_reader_1 of plusarg_reader_73
     plusarg_reader_1.out_wky is invalid
     node _T_2544 = orr(inflight_1)
     node _T_2545 = eq(_T_2544, UInt<1>(0))
@@ -120435,7 +120435,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_74
+    inst plusarg_reader of plusarg_reader_74
     plusarg_reader.out_wky is invalid
     node _T_1204 = orr(inflight)
     node _T_1205 = eq(_T_1204, UInt<1>(0))
@@ -120766,7 +120766,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_75
+    inst plusarg_reader_1 of plusarg_reader_75
     plusarg_reader_1.out_wky is invalid
     node _T_1273 = orr(inflight_1)
     node _T_1274 = eq(_T_1273, UInt<1>(0))
@@ -120805,7 +120805,7 @@ circuit TestHarness :
     bundleIn_0 is invalid
     wire bundleIn_1 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<1>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<1>, sink : UInt<2>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_1 is invalid
-    inst monitor aof TLMonitor_36
+    inst monitor of TLMonitor_36
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.e.bits_wky.sink <= bundleIn_0.e.bits_wky.sink
@@ -120850,7 +120850,7 @@ circuit TestHarness :
     monitor.io.in_wky.a.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     monitor.io.in_wky.a.valid <= bundleIn_0.a.valid
     monitor.io.in_wky.a.ready <= bundleIn_0.a.ready
-    inst monitor_1 aof TLMonitor_37
+    inst monitor_1 of TLMonitor_37
     monitor_1.clock_wky <= clock_wky
     monitor_1.reset_wky <= reset_wky
     monitor_1.io.in_wky.d.bits_wky.corrupt <= bundleIn_1.d.bits_wky.corrupt
@@ -124720,7 +124720,7 @@ circuit TestHarness :
     node _T_235 = or(_T_234, _T_232)
     node _T_236 = eq(_T_235, UInt<1>(0))
     node sec_rdy = and(_T_228, _T_236)
-    inst rpq aof BranchKillableQueue
+    inst rpq of BranchKillableQueue
     rpq.clock_wky <= clock_wky
     rpq.reset_wky <= reset_wky
     rpq.io.brupdate.b2.target_offset <= io.brupdate.b2.target_offset
@@ -128129,7 +128129,7 @@ circuit TestHarness :
     node _T_235 = or(_T_234, _T_232)
     node _T_236 = eq(_T_235, UInt<1>(0))
     node sec_rdy = and(_T_228, _T_236)
-    inst rpq aof BranchKillableQueue_1
+    inst rpq of BranchKillableQueue_1
     rpq.clock_wky <= clock_wky
     rpq.reset_wky <= reset_wky
     rpq.io.brupdate.b2.target_offset <= io.brupdate.b2.target_offset
@@ -132522,7 +132522,7 @@ circuit TestHarness :
     reset_wky is invalid
     io is invalid
     io.req[0].ready <= UInt<1>(0)
-    inst prefetcher aof NullPrefetcher
+    inst prefetcher of NullPrefetcher
     prefetcher.clock_wky <= clock_wky
     prefetcher.reset_wky <= reset_wky
     io.prefetch.bits_wky <- prefetcher.io.prefetch.bits_wky
@@ -132655,10 +132655,10 @@ circuit TestHarness :
       skip
 }
     cmem lb : UInt<64>[16]
-    inst lb_read_arb aof Arbiter
+    inst lb_read_arb of Arbiter
     lb_read_arb.clock_wky <= clock_wky
     lb_read_arb.reset_wky <= reset_wky
-    inst lb_write_arb aof Arbiter_1
+    inst lb_write_arb of Arbiter_1
     lb_write_arb.clock_wky <= clock_wky
     lb_write_arb.reset_wky <= reset_wky
     lb_read_arb.io.out_wky.ready <= UInt<1>(0)
@@ -132707,22 +132707,22 @@ circuit TestHarness :
     wire way_match : UInt<1>[1]
     way_match[0] <= _WIRE_1
     wire wb_tag_list : UInt<20>[2]
-    inst meta_write_arb aof Arbiter_2
+    inst meta_write_arb of Arbiter_2
     meta_write_arb.clock_wky <= clock_wky
     meta_write_arb.reset_wky <= reset_wky
-    inst meta_read_arb aof Arbiter_3
+    inst meta_read_arb of Arbiter_3
     meta_read_arb.clock_wky <= clock_wky
     meta_read_arb.reset_wky <= reset_wky
-    inst wb_req_arb aof Arbiter_4
+    inst wb_req_arb of Arbiter_4
     wb_req_arb.clock_wky <= clock_wky
     wb_req_arb.reset_wky <= reset_wky
-    inst replay_arb aof Arbiter_5
+    inst replay_arb of Arbiter_5
     replay_arb.clock_wky <= clock_wky
     replay_arb.reset_wky <= reset_wky
-    inst resp_arb aof Arbiter_6
+    inst resp_arb of Arbiter_6
     resp_arb.clock_wky <= clock_wky
     resp_arb.reset_wky <= reset_wky
-    inst refill_arb aof Arbiter_7
+    inst refill_arb of Arbiter_7
     refill_arb.clock_wky <= clock_wky
     refill_arb.reset_wky <= reset_wky
     wire commit_vals : UInt<1>[2]
@@ -132738,7 +132738,7 @@ circuit TestHarness :
     node _T_126 = and(_T_125, cacheable)
     node _T_127 = eq(idx_match[UInt<1>(0)], UInt<1>(0))
     node pri_val = and(_T_126, _T_127)
-    inst mshrs_0 aof BoomMSHR
+    inst mshrs_0 of BoomMSHR
     mshrs_0.clock_wky <= clock_wky
     mshrs_0.reset_wky <= reset_wky
     mshrs_0.io.id <= UInt<1>(0)
@@ -133025,7 +133025,7 @@ circuit TestHarness :
       io.probe_rdy <= UInt<1>(0)
       skip
 }
-    inst mshrs_1 aof BoomMSHR_1
+    inst mshrs_1 of BoomMSHR_1
     mshrs_1.clock_wky <= clock_wky
     mshrs_1.reset_wky <= reset_wky
     mshrs_1.io.id <= UInt<1>(1)
@@ -133342,10 +133342,10 @@ circuit TestHarness :
     io.wb_req.bits_wky <- wb_req_arb.io.out_wky.bits_wky
     io.wb_req.valid <= wb_req_arb.io.out_wky.valid
     wb_req_arb.io.out_wky.ready <= io.wb_req.ready
-    inst mmio_alloc_arb aof Arbiter_8
+    inst mmio_alloc_arb of Arbiter_8
     mmio_alloc_arb.clock_wky <= clock_wky
     mmio_alloc_arb.reset_wky <= reset_wky
-    inst mmios_0 aof BoomIOMSHR
+    inst mmios_0 of BoomIOMSHR
     mmios_0.clock_wky <= clock_wky
     mmios_0.reset_wky <= reset_wky
     mmio_alloc_arb.io.in_wky[0].valid <= mmios_0.io.req.ready
@@ -133892,7 +133892,7 @@ circuit TestHarness :
     io.mem_finish.bits_wky.sink <= out_6.bits_wky.sink
     io.mem_finish.valid <= out_6.valid
     out_6.ready <= io.mem_finish.ready
-    inst respq aof BranchKillableQueue_2
+    inst respq of BranchKillableQueue_2
     respq.clock_wky <= clock_wky
     respq.reset_wky <= reset_wky
     respq.io.brupdate.b2.target_offset <= io.brupdate.b2.target_offset
@@ -134814,13 +134814,13 @@ circuit TestHarness :
     wire tl_out : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<2>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip b : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<2>, address : UInt<32>, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}}, c : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<2>, address : UInt<32>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<2>, sink : UInt<2>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}, e : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {sink : UInt<2>}}}
     tl_out is invalid
     auto.out_wky <- tl_out
-    inst wb aof BoomWritebackUnit
+    inst wb of BoomWritebackUnit
     wb.clock_wky <= clock_wky
     wb.reset_wky <= reset_wky
-    inst prober aof BoomProbeUnit
+    inst prober of BoomProbeUnit
     prober.clock_wky <= clock_wky
     prober.reset_wky <= reset_wky
-    inst mshrs aof BoomMSHRFile
+    inst mshrs of BoomMSHRFile
     mshrs.clock_wky <= clock_wky
     mshrs.reset_wky <= reset_wky
     mshrs.io.clear_all <= io.lsu.force_order
@@ -134915,13 +134915,13 @@ circuit TestHarness :
     mshrs.io.exception <= io.lsu.exception
     mshrs.io.rob_pnr_idx <= io.lsu.rob_pnr_idx
     mshrs.io.rob_head_idx <= io.lsu.rob_head_idx
-    inst meta_0 aof L1MetadataArray
+    inst meta_0 of L1MetadataArray
     meta_0.clock_wky <= clock_wky
     meta_0.reset_wky <= reset_wky
-    inst metaWriteArb aof Arbiter_9
+    inst metaWriteArb of Arbiter_9
     metaWriteArb.clock_wky <= clock_wky
     metaWriteArb.reset_wky <= reset_wky
-    inst metaReadArb aof Arbiter_10
+    inst metaReadArb of Arbiter_10
     metaReadArb.clock_wky <= clock_wky
     metaReadArb.reset_wky <= reset_wky
     metaReadArb.io.in_wky[0].bits_wky.req[0].tag is invalid
@@ -134967,13 +134967,13 @@ circuit TestHarness :
     meta_0.io.read.bits_wky.idx <= metaReadArb.io.out_wky.bits_wky.req[0].idx
     metaReadArb.io.out_wky.ready <= meta_0.io.read.ready
     metaWriteArb.io.out_wky.ready <= meta_0.io.write.ready
-    inst data aof BoomDuplicatedDataArray
+    inst data of BoomDuplicatedDataArray
     data.clock_wky <= clock_wky
     data.reset_wky <= reset_wky
-    inst dataWriteArb aof Arbiter_11
+    inst dataWriteArb of Arbiter_11
     dataWriteArb.clock_wky <= clock_wky
     dataWriteArb.reset_wky <= reset_wky
-    inst dataReadArb aof Arbiter_12
+    inst dataReadArb of Arbiter_12
     dataReadArb.clock_wky <= clock_wky
     dataReadArb.reset_wky <= reset_wky
     dataReadArb.io.in_wky[0].bits_wky.valid[0] is invalid
@@ -137121,7 +137121,7 @@ circuit TestHarness :
     s2_word_idx[0] <= UInt<1>(0)
     wire replace : UInt<1>
     replace <= UInt<1>(0)
-    inst lfsr_prng aof MaxPeriodFibonacciLFSR
+    inst lfsr_prng of MaxPeriodFibonacciLFSR
     lfsr_prng.clock_wky <= clock_wky
     lfsr_prng.reset_wky <= reset_wky
     lfsr_prng.io.seed.valid <= UInt<1>(0)
@@ -137696,7 +137696,7 @@ circuit TestHarness :
     tl_out.e.bits_wky <- mshrs.io.mem_finish.bits_wky
     tl_out.e.valid <= mshrs.io.mem_finish.valid
     mshrs.io.mem_finish.ready <= tl_out.e.ready
-    inst wbArb aof Arbiter_13
+    inst wbArb of Arbiter_13
     wbArb.clock_wky <= clock_wky
     wbArb.reset_wky <= reset_wky
     wbArb.io.in_wky[0].bits_wky <- prober.io.wb_req.bits_wky
@@ -137714,7 +137714,7 @@ circuit TestHarness :
     node _T_543 = eq(tl_out.d.bits_wky.source, UInt<2>(2))
     node _T_544 = and(_T_542, _T_543)
     wb.io.mem_grant <= _T_544
-    inst lsu_release_arb aof Arbiter_14
+    inst lsu_release_arb of Arbiter_14
     lsu_release_arb.clock_wky <= clock_wky
     lsu_release_arb.reset_wky <= reset_wky
     io.lsu.release.bits_wky <- lsu_release_arb.io.out_wky.bits_wky
@@ -139055,7 +139055,7 @@ circuit TestHarness :
     node _T_695 = mux(s4_bypass[0], s4_req.data, _T_694)
     node _T_696 = mux(s3_bypass[0], s3_req.data, _T_695)
     s2_data_word[0] <= _T_696
-    inst amoalu aof AMOALU
+    inst amoalu of AMOALU
     amoalu.clock_wky <= clock_wky
     amoalu.reset_wky <= reset_wky
     node size_1 = bits(s2_req[0].uop.mem_size, 1, 0)
@@ -139258,7 +139258,7 @@ circuit TestHarness :
 }
     node refill_done = and(refill_one_beat, d_done)
     tl_out.d.ready <= UInt<1>(1)
-    inst prng aof MaxPeriodFibonacciLFSR_1
+    inst prng of MaxPeriodFibonacciLFSR_1
     prng.clock_wky <= clock_wky
     prng.reset_wky <= reset_wky
     prng.io.seed.valid <= UInt<1>(0)
@@ -141083,16 +141083,16 @@ circuit TestHarness :
     s1_update_idx <= s0_update_idx
     reg s1_update_valid : UInt<1>, clock_wky 
     s1_update_valid <= io.update.valid
-    inst columns_0 aof LoopBranchPredictorColumn
+    inst columns_0 of LoopBranchPredictorColumn
     columns_0.clock_wky <= clock_wky
     columns_0.reset_wky <= reset_wky
-    inst columns_1 aof LoopBranchPredictorColumn_1
+    inst columns_1 of LoopBranchPredictorColumn_1
     columns_1.clock_wky <= clock_wky
     columns_1.reset_wky <= reset_wky
-    inst columns_2 aof LoopBranchPredictorColumn_2
+    inst columns_2 of LoopBranchPredictorColumn_2
     columns_2.clock_wky <= clock_wky
     columns_2.reset_wky <= reset_wky
-    inst columns_3 aof LoopBranchPredictorColumn_3
+    inst columns_3 of LoopBranchPredictorColumn_3
     columns_3.clock_wky <= clock_wky
     columns_3.reset_wky <= reset_wky
     wire f3_meta : {s_cnt : UInt<10>}[4]
@@ -144700,7 +144700,7 @@ circuit TestHarness :
     node hi_hi = cat(hi_hi_hi, hi_hi_lo)
     node hi = cat(hi_hi, hi_lo)
     node _T = cat(hi, lo)
-    inst tables_0 aof TageTable
+    inst tables_0 of TageTable
     tables_0.clock_wky <= clock_wky
     tables_0.reset_wky <= reset_wky
     reg REG : UInt<1>, clock_wky 
@@ -144710,7 +144710,7 @@ circuit TestHarness :
     REG_1 <= io.f0_pc
     tables_0.io.f1_req_pc <= REG_1
     tables_0.io.f1_req_ghist <= io.f1_ghist
-    inst tables_1 aof TageTable_1
+    inst tables_1 of TageTable_1
     tables_1.clock_wky <= clock_wky
     tables_1.reset_wky <= reset_wky
     reg REG_2 : UInt<1>, clock_wky 
@@ -144720,7 +144720,7 @@ circuit TestHarness :
     REG_3 <= io.f0_pc
     tables_1.io.f1_req_pc <= REG_3
     tables_1.io.f1_req_ghist <= io.f1_ghist
-    inst tables_2 aof TageTable_2
+    inst tables_2 of TageTable_2
     tables_2.clock_wky <= clock_wky
     tables_2.reset_wky <= reset_wky
     reg REG_4 : UInt<1>, clock_wky 
@@ -144730,7 +144730,7 @@ circuit TestHarness :
     REG_5 <= io.f0_pc
     tables_2.io.f1_req_pc <= REG_5
     tables_2.io.f1_req_ghist <= io.f1_ghist
-    inst tables_3 aof TageTable_3
+    inst tables_3 of TageTable_3
     tables_3.clock_wky <= clock_wky
     tables_3.reset_wky <= reset_wky
     reg REG_6 : UInt<1>, clock_wky 
@@ -144740,7 +144740,7 @@ circuit TestHarness :
     REG_7 <= io.f0_pc
     tables_3.io.f1_req_pc <= REG_7
     tables_3.io.f1_req_ghist <= io.f1_ghist
-    inst tables_4 aof TageTable_4
+    inst tables_4 of TageTable_4
     tables_4.clock_wky <= clock_wky
     tables_4.reset_wky <= reset_wky
     reg REG_8 : UInt<1>, clock_wky 
@@ -144750,7 +144750,7 @@ circuit TestHarness :
     REG_9 <= io.f0_pc
     tables_4.io.f1_req_pc <= REG_9
     tables_4.io.f1_req_ghist <= io.f1_ghist
-    inst tables_5 aof TageTable_5
+    inst tables_5 of TageTable_5
     tables_5.clock_wky <= clock_wky
     tables_5.reset_wky <= reset_wky
     reg REG_10 : UInt<1>, clock_wky 
@@ -145246,7 +145246,7 @@ circuit TestHarness :
     node _T_124 = and(_T_121, _T_123)
     node _T_125 = not(_T_124)
     node _T_126 = and(_T_105, _T_125)
-    inst prng aof MaxPeriodFibonacciLFSR_2
+    inst prng of MaxPeriodFibonacciLFSR_2
     prng.clock_wky <= clock_wky
     prng.reset_wky <= reset_wky
     prng.io.seed.valid <= UInt<1>(0)
@@ -145485,7 +145485,7 @@ circuit TestHarness :
     node _T_277 = and(_T_274, _T_276)
     node _T_278 = not(_T_277)
     node _T_279 = and(_T_258, _T_278)
-    inst prng_1 aof MaxPeriodFibonacciLFSR_3
+    inst prng_1 of MaxPeriodFibonacciLFSR_3
     prng_1.clock_wky <= clock_wky
     prng_1.reset_wky <= reset_wky
     prng_1.io.seed.valid <= UInt<1>(0)
@@ -145724,7 +145724,7 @@ circuit TestHarness :
     node _T_430 = and(_T_427, _T_429)
     node _T_431 = not(_T_430)
     node _T_432 = and(_T_411, _T_431)
-    inst prng_2 aof MaxPeriodFibonacciLFSR_4
+    inst prng_2 of MaxPeriodFibonacciLFSR_4
     prng_2.clock_wky <= clock_wky
     prng_2.reset_wky <= reset_wky
     prng_2.io.seed.valid <= UInt<1>(0)
@@ -145963,7 +145963,7 @@ circuit TestHarness :
     node _T_583 = and(_T_580, _T_582)
     node _T_584 = not(_T_583)
     node _T_585 = and(_T_564, _T_584)
-    inst prng_3 aof MaxPeriodFibonacciLFSR_5
+    inst prng_3 of MaxPeriodFibonacciLFSR_5
     prng_3.clock_wky <= clock_wky
     prng_3.reset_wky <= reset_wky
     prng_3.io.seed.valid <= UInt<1>(0)
@@ -151433,19 +151433,19 @@ circuit TestHarness :
     s1_update_idx <= s0_update_idx
     reg s1_update_valid : UInt<1>, clock_wky 
     s1_update_valid <= io.update.valid
-    inst components_0 aof LoopBranchPredictorBank
+    inst components_0 of LoopBranchPredictorBank
     components_0.clock_wky <= clock_wky
     components_0.reset_wky <= reset_wky
-    inst components_1 aof TageBranchPredictorBank
+    inst components_1 of TageBranchPredictorBank
     components_1.clock_wky <= clock_wky
     components_1.reset_wky <= reset_wky
-    inst components_2 aof BTBBranchPredictorBank
+    inst components_2 of BTBBranchPredictorBank
     components_2.clock_wky <= clock_wky
     components_2.reset_wky <= reset_wky
-    inst components_4 aof BIMBranchPredictorBank
+    inst components_4 of BIMBranchPredictorBank
     components_4.clock_wky <= clock_wky
     components_4.reset_wky <= reset_wky
-    inst components_3 aof FAMicroBTBBranchPredictorBank
+    inst components_3 of FAMicroBTBBranchPredictorBank
     components_3.clock_wky <= clock_wky
     components_3.reset_wky <= reset_wky
     components_0.io.update.bits_wky.meta is invalid
@@ -152685,10 +152685,10 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     io is invalid
-    inst banked_predictors_0 aof ComposedBranchPredictorBank
+    inst banked_predictors_0 of ComposedBranchPredictorBank
     banked_predictors_0.clock_wky <= clock_wky
     banked_predictors_0.reset_wky <= reset_wky
-    inst banked_lhist_providers_0 aof NullLocalBranchPredictorBank
+    inst banked_lhist_providers_0 of NullLocalBranchPredictorBank
     banked_lhist_providers_0.clock_wky <= clock_wky
     banked_lhist_providers_0.reset_wky <= reset_wky
     banked_lhist_providers_0.io.f0_valid <= io.f0_req.valid
@@ -155054,7 +155054,7 @@ circuit TestHarness :
     _mpu_ppn_data_WIRE.u <= _mpu_ppn_data_T_14
     node _mpu_ppn_data_T_15 = bits(_mpu_ppn_data_WIRE_1, 34, 15)
     _mpu_ppn_data_WIRE.ppn <= _mpu_ppn_data_T_15
-    inst mpu_ppn_data_barrier aof OptimizationBarrier
+    inst mpu_ppn_data_barrier of OptimizationBarrier
     mpu_ppn_data_barrier.io is invalid
     mpu_ppn_data_barrier.clock_wky <= clock_wky
     mpu_ppn_data_barrier.reset_wky <= reset_wky
@@ -155081,7 +155081,7 @@ circuit TestHarness :
     node _mpu_priv_T_1 = and(UInt<1>(1), _mpu_priv_T)
     node _mpu_priv_T_2 = cat(io.ptw.status.debug, io.ptw.status.prv)
     node mpu_priv = mux(_mpu_priv_T_1, UInt<1>(1), _mpu_priv_T_2)
-    inst pmp aof PMPChecker
+    inst pmp of PMPChecker
     pmp.io is invalid
     pmp.clock_wky <= clock_wky
     pmp.reset_wky <= reset_wky
@@ -156054,7 +156054,7 @@ circuit TestHarness :
     _ppn_data_WIRE.u <= _ppn_data_T_15
     node _ppn_data_T_16 = bits(_ppn_data_WIRE_1, 34, 15)
     _ppn_data_WIRE.ppn <= _ppn_data_T_16
-    inst ppn_data_barrier aof OptimizationBarrier_1
+    inst ppn_data_barrier of OptimizationBarrier_1
     ppn_data_barrier.io is invalid
     ppn_data_barrier.clock_wky <= clock_wky
     ppn_data_barrier.reset_wky <= reset_wky
@@ -156097,7 +156097,7 @@ circuit TestHarness :
     _ppn_data_WIRE_2.u <= _ppn_data_T_32
     node _ppn_data_T_33 = bits(_ppn_data_WIRE_3, 34, 15)
     _ppn_data_WIRE_2.ppn <= _ppn_data_T_33
-    inst ppn_data_barrier_1 aof OptimizationBarrier_2
+    inst ppn_data_barrier_1 of OptimizationBarrier_2
     ppn_data_barrier_1.io is invalid
     ppn_data_barrier_1.clock_wky <= clock_wky
     ppn_data_barrier_1.reset_wky <= reset_wky
@@ -156140,7 +156140,7 @@ circuit TestHarness :
     _ppn_data_WIRE_4.u <= _ppn_data_T_49
     node _ppn_data_T_50 = bits(_ppn_data_WIRE_5, 34, 15)
     _ppn_data_WIRE_4.ppn <= _ppn_data_T_50
-    inst ppn_data_barrier_2 aof OptimizationBarrier_3
+    inst ppn_data_barrier_2 of OptimizationBarrier_3
     ppn_data_barrier_2.io is invalid
     ppn_data_barrier_2.clock_wky <= clock_wky
     ppn_data_barrier_2.reset_wky <= reset_wky
@@ -156183,7 +156183,7 @@ circuit TestHarness :
     _ppn_data_WIRE_6.u <= _ppn_data_T_66
     node _ppn_data_T_67 = bits(_ppn_data_WIRE_7, 34, 15)
     _ppn_data_WIRE_6.ppn <= _ppn_data_T_67
-    inst ppn_data_barrier_3 aof OptimizationBarrier_4
+    inst ppn_data_barrier_3 of OptimizationBarrier_4
     ppn_data_barrier_3.io is invalid
     ppn_data_barrier_3.clock_wky <= clock_wky
     ppn_data_barrier_3.reset_wky <= reset_wky
@@ -156226,7 +156226,7 @@ circuit TestHarness :
     _ppn_data_WIRE_8.u <= _ppn_data_T_83
     node _ppn_data_T_84 = bits(_ppn_data_WIRE_9, 34, 15)
     _ppn_data_WIRE_8.ppn <= _ppn_data_T_84
-    inst ppn_data_barrier_4 aof OptimizationBarrier_5
+    inst ppn_data_barrier_4 of OptimizationBarrier_5
     ppn_data_barrier_4.io is invalid
     ppn_data_barrier_4.clock_wky <= clock_wky
     ppn_data_barrier_4.reset_wky <= reset_wky
@@ -156269,7 +156269,7 @@ circuit TestHarness :
     _ppn_data_WIRE_10.u <= _ppn_data_T_100
     node _ppn_data_T_101 = bits(_ppn_data_WIRE_11, 34, 15)
     _ppn_data_WIRE_10.ppn <= _ppn_data_T_101
-    inst ppn_data_barrier_5 aof OptimizationBarrier_6
+    inst ppn_data_barrier_5 of OptimizationBarrier_6
     ppn_data_barrier_5.io is invalid
     ppn_data_barrier_5.clock_wky <= clock_wky
     ppn_data_barrier_5.reset_wky <= reset_wky
@@ -156312,7 +156312,7 @@ circuit TestHarness :
     _ppn_data_WIRE_12.u <= _ppn_data_T_117
     node _ppn_data_T_118 = bits(_ppn_data_WIRE_13, 34, 15)
     _ppn_data_WIRE_12.ppn <= _ppn_data_T_118
-    inst ppn_data_barrier_6 aof OptimizationBarrier_7
+    inst ppn_data_barrier_6 of OptimizationBarrier_7
     ppn_data_barrier_6.io is invalid
     ppn_data_barrier_6.clock_wky <= clock_wky
     ppn_data_barrier_6.reset_wky <= reset_wky
@@ -156355,7 +156355,7 @@ circuit TestHarness :
     _ppn_data_WIRE_14.u <= _ppn_data_T_134
     node _ppn_data_T_135 = bits(_ppn_data_WIRE_15, 34, 15)
     _ppn_data_WIRE_14.ppn <= _ppn_data_T_135
-    inst ppn_data_barrier_7 aof OptimizationBarrier_8
+    inst ppn_data_barrier_7 of OptimizationBarrier_8
     ppn_data_barrier_7.io is invalid
     ppn_data_barrier_7.clock_wky <= clock_wky
     ppn_data_barrier_7.reset_wky <= reset_wky
@@ -156397,7 +156397,7 @@ circuit TestHarness :
     _ppn_data_WIRE_16.u <= _ppn_data_T_150
     node _ppn_data_T_151 = bits(_ppn_data_WIRE_17, 34, 15)
     _ppn_data_WIRE_16.ppn <= _ppn_data_T_151
-    inst ppn_data_barrier_8 aof OptimizationBarrier_9
+    inst ppn_data_barrier_8 of OptimizationBarrier_9
     ppn_data_barrier_8.io is invalid
     ppn_data_barrier_8.clock_wky <= clock_wky
     ppn_data_barrier_8.reset_wky <= reset_wky
@@ -156452,7 +156452,7 @@ circuit TestHarness :
     _ppn_data_WIRE_18.u <= _ppn_data_T_166
     node _ppn_data_T_167 = bits(_ppn_data_WIRE_19, 34, 15)
     _ppn_data_WIRE_18.ppn <= _ppn_data_T_167
-    inst ppn_data_barrier_9 aof OptimizationBarrier_10
+    inst ppn_data_barrier_9 of OptimizationBarrier_10
     ppn_data_barrier_9.io is invalid
     ppn_data_barrier_9.clock_wky <= clock_wky
     ppn_data_barrier_9.reset_wky <= reset_wky
@@ -156507,7 +156507,7 @@ circuit TestHarness :
     _ppn_data_WIRE_20.u <= _ppn_data_T_182
     node _ppn_data_T_183 = bits(_ppn_data_WIRE_21, 34, 15)
     _ppn_data_WIRE_20.ppn <= _ppn_data_T_183
-    inst ppn_data_barrier_10 aof OptimizationBarrier_11
+    inst ppn_data_barrier_10 of OptimizationBarrier_11
     ppn_data_barrier_10.io is invalid
     ppn_data_barrier_10.clock_wky <= clock_wky
     ppn_data_barrier_10.reset_wky <= reset_wky
@@ -156562,7 +156562,7 @@ circuit TestHarness :
     _ppn_data_WIRE_22.u <= _ppn_data_T_198
     node _ppn_data_T_199 = bits(_ppn_data_WIRE_23, 34, 15)
     _ppn_data_WIRE_22.ppn <= _ppn_data_T_199
-    inst ppn_data_barrier_11 aof OptimizationBarrier_12
+    inst ppn_data_barrier_11 of OptimizationBarrier_12
     ppn_data_barrier_11.io is invalid
     ppn_data_barrier_11.clock_wky <= clock_wky
     ppn_data_barrier_11.reset_wky <= reset_wky
@@ -156617,7 +156617,7 @@ circuit TestHarness :
     _ppn_data_WIRE_24.u <= _ppn_data_T_214
     node _ppn_data_T_215 = bits(_ppn_data_WIRE_25, 34, 15)
     _ppn_data_WIRE_24.ppn <= _ppn_data_T_215
-    inst ppn_data_barrier_12 aof OptimizationBarrier_13
+    inst ppn_data_barrier_12 of OptimizationBarrier_13
     ppn_data_barrier_12.io is invalid
     ppn_data_barrier_12.clock_wky <= clock_wky
     ppn_data_barrier_12.reset_wky <= reset_wky
@@ -157245,7 +157245,7 @@ circuit TestHarness :
     _entries_WIRE.u <= _entries_T_15
     node _entries_T_16 = bits(_entries_WIRE_1, 34, 15)
     _entries_WIRE.ppn <= _entries_T_16
-    inst entries_barrier aof OptimizationBarrier_14
+    inst entries_barrier of OptimizationBarrier_14
     entries_barrier.io is invalid
     entries_barrier.clock_wky <= clock_wky
     entries_barrier.reset_wky <= reset_wky
@@ -157288,7 +157288,7 @@ circuit TestHarness :
     _entries_WIRE_2.u <= _entries_T_32
     node _entries_T_33 = bits(_entries_WIRE_3, 34, 15)
     _entries_WIRE_2.ppn <= _entries_T_33
-    inst entries_barrier_1 aof OptimizationBarrier_15
+    inst entries_barrier_1 of OptimizationBarrier_15
     entries_barrier_1.io is invalid
     entries_barrier_1.clock_wky <= clock_wky
     entries_barrier_1.reset_wky <= reset_wky
@@ -157331,7 +157331,7 @@ circuit TestHarness :
     _entries_WIRE_4.u <= _entries_T_49
     node _entries_T_50 = bits(_entries_WIRE_5, 34, 15)
     _entries_WIRE_4.ppn <= _entries_T_50
-    inst entries_barrier_2 aof OptimizationBarrier_16
+    inst entries_barrier_2 of OptimizationBarrier_16
     entries_barrier_2.io is invalid
     entries_barrier_2.clock_wky <= clock_wky
     entries_barrier_2.reset_wky <= reset_wky
@@ -157374,7 +157374,7 @@ circuit TestHarness :
     _entries_WIRE_6.u <= _entries_T_66
     node _entries_T_67 = bits(_entries_WIRE_7, 34, 15)
     _entries_WIRE_6.ppn <= _entries_T_67
-    inst entries_barrier_3 aof OptimizationBarrier_17
+    inst entries_barrier_3 of OptimizationBarrier_17
     entries_barrier_3.io is invalid
     entries_barrier_3.clock_wky <= clock_wky
     entries_barrier_3.reset_wky <= reset_wky
@@ -157417,7 +157417,7 @@ circuit TestHarness :
     _entries_WIRE_8.u <= _entries_T_83
     node _entries_T_84 = bits(_entries_WIRE_9, 34, 15)
     _entries_WIRE_8.ppn <= _entries_T_84
-    inst entries_barrier_4 aof OptimizationBarrier_18
+    inst entries_barrier_4 of OptimizationBarrier_18
     entries_barrier_4.io is invalid
     entries_barrier_4.clock_wky <= clock_wky
     entries_barrier_4.reset_wky <= reset_wky
@@ -157460,7 +157460,7 @@ circuit TestHarness :
     _entries_WIRE_10.u <= _entries_T_100
     node _entries_T_101 = bits(_entries_WIRE_11, 34, 15)
     _entries_WIRE_10.ppn <= _entries_T_101
-    inst entries_barrier_5 aof OptimizationBarrier_19
+    inst entries_barrier_5 of OptimizationBarrier_19
     entries_barrier_5.io is invalid
     entries_barrier_5.clock_wky <= clock_wky
     entries_barrier_5.reset_wky <= reset_wky
@@ -157503,7 +157503,7 @@ circuit TestHarness :
     _entries_WIRE_12.u <= _entries_T_117
     node _entries_T_118 = bits(_entries_WIRE_13, 34, 15)
     _entries_WIRE_12.ppn <= _entries_T_118
-    inst entries_barrier_6 aof OptimizationBarrier_20
+    inst entries_barrier_6 of OptimizationBarrier_20
     entries_barrier_6.io is invalid
     entries_barrier_6.clock_wky <= clock_wky
     entries_barrier_6.reset_wky <= reset_wky
@@ -157546,7 +157546,7 @@ circuit TestHarness :
     _entries_WIRE_14.u <= _entries_T_134
     node _entries_T_135 = bits(_entries_WIRE_15, 34, 15)
     _entries_WIRE_14.ppn <= _entries_T_135
-    inst entries_barrier_7 aof OptimizationBarrier_21
+    inst entries_barrier_7 of OptimizationBarrier_21
     entries_barrier_7.io is invalid
     entries_barrier_7.clock_wky <= clock_wky
     entries_barrier_7.reset_wky <= reset_wky
@@ -157588,7 +157588,7 @@ circuit TestHarness :
     _entries_WIRE_16.u <= _entries_T_150
     node _entries_T_151 = bits(_entries_WIRE_17, 34, 15)
     _entries_WIRE_16.ppn <= _entries_T_151
-    inst entries_barrier_8 aof OptimizationBarrier_22
+    inst entries_barrier_8 of OptimizationBarrier_22
     entries_barrier_8.io is invalid
     entries_barrier_8.clock_wky <= clock_wky
     entries_barrier_8.reset_wky <= reset_wky
@@ -157630,7 +157630,7 @@ circuit TestHarness :
     _entries_WIRE_18.u <= _entries_T_166
     node _entries_T_167 = bits(_entries_WIRE_19, 34, 15)
     _entries_WIRE_18.ppn <= _entries_T_167
-    inst entries_barrier_9 aof OptimizationBarrier_23
+    inst entries_barrier_9 of OptimizationBarrier_23
     entries_barrier_9.io is invalid
     entries_barrier_9.clock_wky <= clock_wky
     entries_barrier_9.reset_wky <= reset_wky
@@ -157672,7 +157672,7 @@ circuit TestHarness :
     _entries_WIRE_20.u <= _entries_T_182
     node _entries_T_183 = bits(_entries_WIRE_21, 34, 15)
     _entries_WIRE_20.ppn <= _entries_T_183
-    inst entries_barrier_10 aof OptimizationBarrier_24
+    inst entries_barrier_10 of OptimizationBarrier_24
     entries_barrier_10.io is invalid
     entries_barrier_10.clock_wky <= clock_wky
     entries_barrier_10.reset_wky <= reset_wky
@@ -157714,7 +157714,7 @@ circuit TestHarness :
     _entries_WIRE_22.u <= _entries_T_198
     node _entries_T_199 = bits(_entries_WIRE_23, 34, 15)
     _entries_WIRE_22.ppn <= _entries_T_199
-    inst entries_barrier_11 aof OptimizationBarrier_25
+    inst entries_barrier_11 of OptimizationBarrier_25
     entries_barrier_11.io is invalid
     entries_barrier_11.clock_wky <= clock_wky
     entries_barrier_11.reset_wky <= reset_wky
@@ -157756,7 +157756,7 @@ circuit TestHarness :
     _entries_WIRE_24.u <= _entries_T_214
     node _entries_T_215 = bits(_entries_WIRE_25, 34, 15)
     _entries_WIRE_24.ppn <= _entries_T_215
-    inst entries_barrier_12 aof OptimizationBarrier_26
+    inst entries_barrier_12 of OptimizationBarrier_26
     entries_barrier_12.io is invalid
     entries_barrier_12.clock_wky <= clock_wky
     entries_barrier_12.reset_wky <= reset_wky
@@ -157799,7 +157799,7 @@ circuit TestHarness :
     _normal_entries_WIRE.u <= _normal_entries_T_15
     node _normal_entries_T_16 = bits(_normal_entries_WIRE_1, 34, 15)
     _normal_entries_WIRE.ppn <= _normal_entries_T_16
-    inst normal_entries_barrier aof OptimizationBarrier_27
+    inst normal_entries_barrier of OptimizationBarrier_27
     normal_entries_barrier.io is invalid
     normal_entries_barrier.clock_wky <= clock_wky
     normal_entries_barrier.reset_wky <= reset_wky
@@ -157842,7 +157842,7 @@ circuit TestHarness :
     _normal_entries_WIRE_2.u <= _normal_entries_T_32
     node _normal_entries_T_33 = bits(_normal_entries_WIRE_3, 34, 15)
     _normal_entries_WIRE_2.ppn <= _normal_entries_T_33
-    inst normal_entries_barrier_1 aof OptimizationBarrier_28
+    inst normal_entries_barrier_1 of OptimizationBarrier_28
     normal_entries_barrier_1.io is invalid
     normal_entries_barrier_1.clock_wky <= clock_wky
     normal_entries_barrier_1.reset_wky <= reset_wky
@@ -157885,7 +157885,7 @@ circuit TestHarness :
     _normal_entries_WIRE_4.u <= _normal_entries_T_49
     node _normal_entries_T_50 = bits(_normal_entries_WIRE_5, 34, 15)
     _normal_entries_WIRE_4.ppn <= _normal_entries_T_50
-    inst normal_entries_barrier_2 aof OptimizationBarrier_29
+    inst normal_entries_barrier_2 of OptimizationBarrier_29
     normal_entries_barrier_2.io is invalid
     normal_entries_barrier_2.clock_wky <= clock_wky
     normal_entries_barrier_2.reset_wky <= reset_wky
@@ -157928,7 +157928,7 @@ circuit TestHarness :
     _normal_entries_WIRE_6.u <= _normal_entries_T_66
     node _normal_entries_T_67 = bits(_normal_entries_WIRE_7, 34, 15)
     _normal_entries_WIRE_6.ppn <= _normal_entries_T_67
-    inst normal_entries_barrier_3 aof OptimizationBarrier_30
+    inst normal_entries_barrier_3 of OptimizationBarrier_30
     normal_entries_barrier_3.io is invalid
     normal_entries_barrier_3.clock_wky <= clock_wky
     normal_entries_barrier_3.reset_wky <= reset_wky
@@ -157971,7 +157971,7 @@ circuit TestHarness :
     _normal_entries_WIRE_8.u <= _normal_entries_T_83
     node _normal_entries_T_84 = bits(_normal_entries_WIRE_9, 34, 15)
     _normal_entries_WIRE_8.ppn <= _normal_entries_T_84
-    inst normal_entries_barrier_4 aof OptimizationBarrier_31
+    inst normal_entries_barrier_4 of OptimizationBarrier_31
     normal_entries_barrier_4.io is invalid
     normal_entries_barrier_4.clock_wky <= clock_wky
     normal_entries_barrier_4.reset_wky <= reset_wky
@@ -158014,7 +158014,7 @@ circuit TestHarness :
     _normal_entries_WIRE_10.u <= _normal_entries_T_100
     node _normal_entries_T_101 = bits(_normal_entries_WIRE_11, 34, 15)
     _normal_entries_WIRE_10.ppn <= _normal_entries_T_101
-    inst normal_entries_barrier_5 aof OptimizationBarrier_32
+    inst normal_entries_barrier_5 of OptimizationBarrier_32
     normal_entries_barrier_5.io is invalid
     normal_entries_barrier_5.clock_wky <= clock_wky
     normal_entries_barrier_5.reset_wky <= reset_wky
@@ -158057,7 +158057,7 @@ circuit TestHarness :
     _normal_entries_WIRE_12.u <= _normal_entries_T_117
     node _normal_entries_T_118 = bits(_normal_entries_WIRE_13, 34, 15)
     _normal_entries_WIRE_12.ppn <= _normal_entries_T_118
-    inst normal_entries_barrier_6 aof OptimizationBarrier_33
+    inst normal_entries_barrier_6 of OptimizationBarrier_33
     normal_entries_barrier_6.io is invalid
     normal_entries_barrier_6.clock_wky <= clock_wky
     normal_entries_barrier_6.reset_wky <= reset_wky
@@ -158100,7 +158100,7 @@ circuit TestHarness :
     _normal_entries_WIRE_14.u <= _normal_entries_T_134
     node _normal_entries_T_135 = bits(_normal_entries_WIRE_15, 34, 15)
     _normal_entries_WIRE_14.ppn <= _normal_entries_T_135
-    inst normal_entries_barrier_7 aof OptimizationBarrier_34
+    inst normal_entries_barrier_7 of OptimizationBarrier_34
     normal_entries_barrier_7.io is invalid
     normal_entries_barrier_7.clock_wky <= clock_wky
     normal_entries_barrier_7.reset_wky <= reset_wky
@@ -158142,7 +158142,7 @@ circuit TestHarness :
     _normal_entries_WIRE_16.u <= _normal_entries_T_150
     node _normal_entries_T_151 = bits(_normal_entries_WIRE_17, 34, 15)
     _normal_entries_WIRE_16.ppn <= _normal_entries_T_151
-    inst normal_entries_barrier_8 aof OptimizationBarrier_35
+    inst normal_entries_barrier_8 of OptimizationBarrier_35
     normal_entries_barrier_8.io is invalid
     normal_entries_barrier_8.clock_wky <= clock_wky
     normal_entries_barrier_8.reset_wky <= reset_wky
@@ -158184,7 +158184,7 @@ circuit TestHarness :
     _normal_entries_WIRE_18.u <= _normal_entries_T_166
     node _normal_entries_T_167 = bits(_normal_entries_WIRE_19, 34, 15)
     _normal_entries_WIRE_18.ppn <= _normal_entries_T_167
-    inst normal_entries_barrier_9 aof OptimizationBarrier_36
+    inst normal_entries_barrier_9 of OptimizationBarrier_36
     normal_entries_barrier_9.io is invalid
     normal_entries_barrier_9.clock_wky <= clock_wky
     normal_entries_barrier_9.reset_wky <= reset_wky
@@ -158226,7 +158226,7 @@ circuit TestHarness :
     _normal_entries_WIRE_20.u <= _normal_entries_T_182
     node _normal_entries_T_183 = bits(_normal_entries_WIRE_21, 34, 15)
     _normal_entries_WIRE_20.ppn <= _normal_entries_T_183
-    inst normal_entries_barrier_10 aof OptimizationBarrier_37
+    inst normal_entries_barrier_10 of OptimizationBarrier_37
     normal_entries_barrier_10.io is invalid
     normal_entries_barrier_10.clock_wky <= clock_wky
     normal_entries_barrier_10.reset_wky <= reset_wky
@@ -158268,7 +158268,7 @@ circuit TestHarness :
     _normal_entries_WIRE_22.u <= _normal_entries_T_198
     node _normal_entries_T_199 = bits(_normal_entries_WIRE_23, 34, 15)
     _normal_entries_WIRE_22.ppn <= _normal_entries_T_199
-    inst normal_entries_barrier_11 aof OptimizationBarrier_38
+    inst normal_entries_barrier_11 of OptimizationBarrier_38
     normal_entries_barrier_11.io is invalid
     normal_entries_barrier_11.clock_wky <= clock_wky
     normal_entries_barrier_11.reset_wky <= reset_wky
@@ -176013,7 +176013,7 @@ circuit TestHarness :
     reset_wky is invalid
     auto is invalid
     io is invalid
-    inst icache aof ICache
+    inst icache of ICache
     icache.clock_wky is invalid
     icache.reset_wky is invalid
     icache.auto is invalid
@@ -176024,15 +176024,15 @@ circuit TestHarness :
     io_reset_vector is invalid
     io_reset_vector <= auto.reset_vector_sink_in
     auto.icache_master_out <- icache.auto.master_out
-    inst bpd aof BranchPredictor
+    inst bpd of BranchPredictor
     bpd.clock_wky <= clock_wky
     bpd.reset_wky <= reset_wky
     bpd.io.f3_fire <= UInt<1>(0)
-    inst ras aof BoomRAS
+    inst ras of BoomRAS
     ras.clock_wky <= clock_wky
     ras.reset_wky <= reset_wky
     icache.io.invalidate_wky <= io.cpu.flush_icache
-    inst tlb aof TLB
+    inst tlb of TLB
     tlb.clock_wky <= clock_wky
     tlb.reset_wky <= reset_wky
     io.ptw <- tlb.io.ptw
@@ -176544,12 +176544,12 @@ circuit TestHarness :
     f3_clear <= UInt<1>(0)
     node _T_203 = asUInt(reset_wky)
     node _T_204 = or(_T_203, f3_clear)
-    inst f3 aof Queue_21
+    inst f3 of Queue_21
     f3.clock_wky <= clock_wky
     f3.reset_wky <= _T_204
     node _T_205 = asUInt(reset_wky)
     node _T_206 = or(_T_205, f3_clear)
-    inst f3_bpd_resp aof Queue_22
+    inst f3_bpd_resp of Queue_22
     f3_bpd_resp.clock_wky <= clock_wky
     f3_bpd_resp.reset_wky <= _T_206
     wire f4_ready : UInt<1>
@@ -176664,7 +176664,7 @@ circuit TestHarness :
     wire _WIRE_2 : UInt<1>[4]
     wire _WIRE_3 : UInt<32>[4]
     wire _WIRE_4 : UInt<1>
-    inst BreakpointUnit aof BreakpointUnit
+    inst BreakpointUnit of BreakpointUnit
     BreakpointUnit.clock_wky <= clock_wky
     BreakpointUnit.reset_wky <= reset_wky
     BreakpointUnit.io.status.uie <= io.cpu.status.uie
@@ -176705,12 +176705,12 @@ circuit TestHarness :
     node hi_4 = bits(_T_227, 15, 0)
     node _T_228 = cat(hi_4, f3_prev_half)
     node _T_229 = bits(_T_227, 31, 0)
-    inst RVCExpander aof RVCExpander
+    inst RVCExpander of RVCExpander
     RVCExpander.clock_wky <= clock_wky
     RVCExpander.reset_wky <= reset_wky
     RVCExpander.io.in_wky <= _T_228
     node _T_230 = mux(RVCExpander.io.rvc, RVCExpander.io.out_wky.bits_wky, _T_228)
-    inst RVCExpander_1 aof RVCExpander_1
+    inst RVCExpander_1 of RVCExpander_1
     RVCExpander_1.clock_wky <= clock_wky
     RVCExpander_1.reset_wky <= reset_wky
     RVCExpander_1.io.in_wky <= _T_229
@@ -176721,12 +176721,12 @@ circuit TestHarness :
     node _T_235 = tail(_T_234, 1)
     node _T_236 = add(f3_aligned_pc, UInt<1>(0))
     node _T_237 = tail(_T_236, 1)
-    inst BranchDecode aof BranchDecode
+    inst BranchDecode of BranchDecode
     BranchDecode.clock_wky <= clock_wky
     BranchDecode.reset_wky <= reset_wky
     BranchDecode.io.inst_wky <= _T_230
     BranchDecode.io.pc <= _T_235
-    inst BranchDecode_1 aof BranchDecode_1
+    inst BranchDecode_1 of BranchDecode_1
     BranchDecode_1.clock_wky <= clock_wky
     BranchDecode_1.reset_wky <= reset_wky
     BranchDecode_1.io.inst_wky <= _T_231
@@ -176883,7 +176883,7 @@ circuit TestHarness :
     f3_fetch_bundle.bp_xcpt_if_oh[0] <= BreakpointUnit.io.xcpt_if
     node _T_334 = or(UInt<1>(0), f3_redirects[0])
     wire _WIRE_8 : UInt<1>
-    inst BreakpointUnit_1 aof BreakpointUnit_1
+    inst BreakpointUnit_1 of BreakpointUnit_1
     BreakpointUnit_1.clock_wky <= clock_wky
     BreakpointUnit_1.reset_wky <= reset_wky
     BreakpointUnit_1.io.status.uie <= io.cpu.status.uie
@@ -176922,14 +176922,14 @@ circuit TestHarness :
     BreakpointUnit_1.io.scontext <= io.cpu.scontext
     wire _WIRE_9 : {is_ret : UInt<1>, is_call : UInt<1>, target : UInt<40>, cfi_type : UInt<3>, sfb_offset : {valid : UInt<1>, bits_wky : UInt<6>}, shadowable : UInt<1>}
     wire _WIRE_10 : UInt<32>
-    inst RVCExpander_2 aof RVCExpander_2
+    inst RVCExpander_2 of RVCExpander_2
     RVCExpander_2.clock_wky <= clock_wky
     RVCExpander_2.reset_wky <= reset_wky
     RVCExpander_2.io.in_wky <= _WIRE_10
     node _T_335 = mux(RVCExpander_2.io.rvc, RVCExpander_2.io.out_wky.bits_wky, _WIRE_10)
     node _T_336 = add(f3_aligned_pc, UInt<2>(2))
     node _T_337 = tail(_T_336, 1)
-    inst BranchDecode_2 aof BranchDecode_2
+    inst BranchDecode_2 of BranchDecode_2
     BranchDecode_2.clock_wky <= clock_wky
     BranchDecode_2.reset_wky <= reset_wky
     BranchDecode_2.io.inst_wky <= _T_335
@@ -177071,7 +177071,7 @@ circuit TestHarness :
     f3_fetch_bundle.bp_xcpt_if_oh[1] <= BreakpointUnit_1.io.xcpt_if
     node _T_439 = or(_T_334, f3_redirects[1])
     wire _WIRE_13 : UInt<1>
-    inst BreakpointUnit_2 aof BreakpointUnit_2
+    inst BreakpointUnit_2 of BreakpointUnit_2
     BreakpointUnit_2.clock_wky <= clock_wky
     BreakpointUnit_2.reset_wky <= reset_wky
     BreakpointUnit_2.io.status.uie <= io.cpu.status.uie
@@ -177110,14 +177110,14 @@ circuit TestHarness :
     BreakpointUnit_2.io.scontext <= io.cpu.scontext
     wire _WIRE_14 : {is_ret : UInt<1>, is_call : UInt<1>, target : UInt<40>, cfi_type : UInt<3>, sfb_offset : {valid : UInt<1>, bits_wky : UInt<6>}, shadowable : UInt<1>}
     wire _WIRE_15 : UInt<32>
-    inst RVCExpander_3 aof RVCExpander_3
+    inst RVCExpander_3 of RVCExpander_3
     RVCExpander_3.clock_wky <= clock_wky
     RVCExpander_3.reset_wky <= reset_wky
     RVCExpander_3.io.in_wky <= _WIRE_15
     node _T_440 = mux(RVCExpander_3.io.rvc, RVCExpander_3.io.out_wky.bits_wky, _WIRE_15)
     node _T_441 = add(f3_aligned_pc, UInt<3>(4))
     node _T_442 = tail(_T_441, 1)
-    inst BranchDecode_3 aof BranchDecode_3
+    inst BranchDecode_3 of BranchDecode_3
     BranchDecode_3.clock_wky <= clock_wky
     BranchDecode_3.reset_wky <= reset_wky
     BranchDecode_3.io.inst_wky <= _T_440
@@ -177258,7 +177258,7 @@ circuit TestHarness :
     f3_fetch_bundle.bp_xcpt_if_oh[2] <= BreakpointUnit_2.io.xcpt_if
     node _T_543 = or(_T_439, f3_redirects[2])
     wire _WIRE_18 : UInt<1>
-    inst BreakpointUnit_3 aof BreakpointUnit_3
+    inst BreakpointUnit_3 of BreakpointUnit_3
     BreakpointUnit_3.clock_wky <= clock_wky
     BreakpointUnit_3.reset_wky <= reset_wky
     BreakpointUnit_3.io.status.uie <= io.cpu.status.uie
@@ -177297,14 +177297,14 @@ circuit TestHarness :
     BreakpointUnit_3.io.scontext <= io.cpu.scontext
     wire _WIRE_19 : {is_ret : UInt<1>, is_call : UInt<1>, target : UInt<40>, cfi_type : UInt<3>, sfb_offset : {valid : UInt<1>, bits_wky : UInt<6>}, shadowable : UInt<1>}
     wire _WIRE_20 : UInt<32>
-    inst RVCExpander_4 aof RVCExpander_4
+    inst RVCExpander_4 of RVCExpander_4
     RVCExpander_4.clock_wky <= clock_wky
     RVCExpander_4.reset_wky <= reset_wky
     RVCExpander_4.io.in_wky <= _WIRE_20
     node _T_544 = mux(RVCExpander_4.io.rvc, RVCExpander_4.io.out_wky.bits_wky, _WIRE_20)
     node _T_545 = add(f3_aligned_pc, UInt<3>(6))
     node _T_546 = tail(_T_545, 1)
-    inst BranchDecode_4 aof BranchDecode_4
+    inst BranchDecode_4 of BranchDecode_4
     BranchDecode_4.clock_wky <= clock_wky
     BranchDecode_4.reset_wky <= reset_wky
     BranchDecode_4.io.inst_wky <= _T_544
@@ -177676,7 +177676,7 @@ circuit TestHarness :
 }
       skip
 }
-    inst f4_btb_corrections aof Queue_23
+    inst f4_btb_corrections of Queue_23
     f4_btb_corrections.clock_wky <= clock_wky
     f4_btb_corrections.reset_wky <= reset_wky
     node _T_774 = and(f3.io.deq.ready, f3.io.deq.valid)
@@ -177724,13 +177724,13 @@ circuit TestHarness :
     f4_clear <= UInt<1>(0)
     node _T_781 = asUInt(reset_wky)
     node _T_782 = or(_T_781, f4_clear)
-    inst f4 aof Queue_24
+    inst f4 of Queue_24
     f4.clock_wky <= clock_wky
     f4.reset_wky <= _T_782
-    inst fb aof FetchBuffer
+    inst fb of FetchBuffer
     fb.clock_wky <= clock_wky
     fb.reset_wky <= reset_wky
-    inst ftq aof FetchTargetQueue
+    inst ftq of FetchTargetQueue
     ftq.clock_wky <= clock_wky
     ftq.reset_wky <= reset_wky
     node lo_6 = cat(f4.io.deq.bits_wky.shadowable_mask[1], f4.io.deq.bits_wky.shadowable_mask[0])
@@ -178143,7 +178143,7 @@ circuit TestHarness :
     ftq.io.enq.bits_wky.edge_inst[0] <= f4.io.deq.bits_wky.edge_inst[0]
     ftq.io.enq.bits_wky.next_pc <= f4.io.deq.bits_wky.next_pc
     ftq.io.enq.bits_wky.pc <= f4.io.deq.bits_wky.pc
-    inst bpd_update_arbiter aof Arbiter_15
+    inst bpd_update_arbiter of Arbiter_15
     bpd_update_arbiter.clock_wky <= clock_wky
     bpd_update_arbiter.reset_wky <= reset_wky
     bpd_update_arbiter.io.in_wky[0].valid <= ftq.io.bpdupdate.valid
@@ -178518,7 +178518,7 @@ circuit TestHarness :
     node _T_53 = neq(_T_52, UInt<1>(0))
     node _T_54 = and(_T_51, _T_53)
     node misaligned = or(_T_50, _T_54)
-    inst bkptu aof BreakpointUnit_4
+    inst bkptu of BreakpointUnit_4
     bkptu.clock_wky <= clock_wky
     bkptu.reset_wky <= reset_wky
     bkptu.io.status.uie <= io.status.uie
@@ -178637,7 +178637,7 @@ circuit TestHarness :
     io.fu_types <= _T_16
     wire div_resp_val : UInt<1>
     div_resp_val <= UInt<1>(0)
-    inst MemAddrCalcUnit aof MemAddrCalcUnit
+    inst MemAddrCalcUnit of MemAddrCalcUnit
     MemAddrCalcUnit.clock_wky <= clock_wky
     MemAddrCalcUnit.reset_wky <= reset_wky
     MemAddrCalcUnit.io.req.bits_wky <- io.req.bits_wky
@@ -179928,7 +179928,7 @@ circuit TestHarness :
     node _T_86 = mux(_T_82, io.req.bits_wky.rs2_data, _T_85)
     node _T_87 = mux(_T_80, _T_81, _T_86)
     node op2_data = mux(_T_76, _T_79, _T_87)
-    inst alu aof ALU
+    inst alu of ALU
     alu.clock_wky <= clock_wky
     alu.reset_wky <= reset_wky
     alu.io.in1 <= op1_data
@@ -180769,7 +180769,7 @@ circuit TestHarness :
     node _T_28 = not(io.brupdate.b1_wky.resolve_mask)
     node _T_29 = and(REG_1[2].br_mask, _T_28)
     io.resp.bits_wky.uop.br_mask <= _T_29
-    inst imul aof PipelinedMultiplier
+    inst imul of PipelinedMultiplier
     imul.clock_wky <= clock_wky
     imul.reset_wky <= reset_wky
     imul.io.req.valid <= io.req.valid
@@ -181289,7 +181289,7 @@ circuit TestHarness :
     node _intAsRawFloat_out_sExp_T_2 = cvt(_intAsRawFloat_out_sExp_T_1)
     intAsRawFloat.sExp <= _intAsRawFloat_out_sExp_T_2
     intAsRawFloat.sig <= intAsRawFloat_sig
-    inst roundAnyRawFNToRecFN aof RoundAnyRawFNToRecFN
+    inst roundAnyRawFNToRecFN of RoundAnyRawFNToRecFN
     roundAnyRawFNToRecFN.io is invalid
     roundAnyRawFNToRecFN.io.invalidExc <= UInt<1>(0)
     roundAnyRawFNToRecFN.io.infiniteExc <= UInt<1>(0)
@@ -181603,7 +181603,7 @@ circuit TestHarness :
     node _intAsRawFloat_out_sExp_T_2 = cvt(_intAsRawFloat_out_sExp_T_1)
     intAsRawFloat.sExp <= _intAsRawFloat_out_sExp_T_2
     intAsRawFloat.sig <= intAsRawFloat_sig
-    inst roundAnyRawFNToRecFN aof RoundAnyRawFNToRecFN_1
+    inst roundAnyRawFNToRecFN of RoundAnyRawFNToRecFN_1
     roundAnyRawFNToRecFN.io is invalid
     roundAnyRawFNToRecFN.io.invalidExc <= UInt<1>(0)
     roundAnyRawFNToRecFN.io.infiniteExc <= UInt<1>(0)
@@ -181928,7 +181928,7 @@ circuit TestHarness :
     node intValue = asUInt(intValue_res)
     when in_wky.bits_wky.wflags : 
 {
-      inst i2f aof INToRecFN
+      inst i2f of INToRecFN
       i2f.io is invalid
       node _i2f_io_signedIn_T = bits(in_wky.bits_wky.typ, 0, 0)
       node _i2f_io_signedIn_T_1 = not(_i2f_io_signedIn_T)
@@ -181936,7 +181936,7 @@ circuit TestHarness :
       i2f.io.in_wky <= intValue
       i2f.io.roundingMode <= in_wky.bits_wky.rm
       i2f.io.detectTininess <= UInt<1>(1)
-      inst i2f_1 aof INToRecFN_1
+      inst i2f_1 of INToRecFN_1
       i2f_1.io is invalid
       node _i2f_io_signedIn_T_2 = bits(in_wky.bits_wky.typ, 0, 0)
       node _i2f_io_signedIn_T_3 = not(_i2f_io_signedIn_T_2)
@@ -182256,7 +182256,7 @@ circuit TestHarness :
     node _T_20 = not(io.brupdate.b1_wky.resolve_mask)
     node _T_21 = and(REG_1[1].br_mask, _T_20)
     io.resp.bits_wky.uop.br_mask <= _T_21
-    inst fp_decoder aof UOPCodeFPUDecoder
+    inst fp_decoder of UOPCodeFPUDecoder
     fp_decoder.clock_wky <= clock_wky
     fp_decoder.reset_wky <= reset_wky
     fp_decoder.io.uopc <= io.req.bits_wky.uop.uopc
@@ -182368,7 +182368,7 @@ circuit TestHarness :
 {
       skip
 }
-    inst ifpu aof IntToFP
+    inst ifpu of IntToFP
     ifpu.clock_wky <= clock_wky
     ifpu.reset_wky <= reset_wky
     ifpu.io.in_wky.valid <= io.req.valid
@@ -184280,7 +184280,7 @@ circuit TestHarness :
     io.resp.bits_wky.uop.debug_inst <= r_uop.debug_inst
     io.resp.bits_wky.uop.inst_wky <= r_uop.inst_wky
     io.resp.bits_wky.uop.uopc <= r_uop.uopc
-    inst div_wky aof MulDiv
+    inst div_wky of MulDiv
     div_wky.clock_wky <= clock_wky
     div_wky.reset_wky <= reset_wky
     node _T_11 = eq(do_kill, UInt<1>(0))
@@ -184338,7 +184338,7 @@ circuit TestHarness :
     node _T_18 = mux(UInt<1>(0), UInt<10>(4), UInt<1>(0))
     node _T_19 = or(_T_17, _T_18)
     io.fu_types <= _T_19
-    inst alu aof ALUUnit
+    inst alu of ALUUnit
     alu.clock_wky <= clock_wky
     alu.reset_wky <= reset_wky
     node _T_20 = eq(io.req.bits_wky.uop.fu_code, UInt<10>(1))
@@ -185099,7 +185099,7 @@ circuit TestHarness :
     io.brinfo.uop.inst_wky <= alu.io.brinfo.uop.inst_wky
     io.brinfo.uop.uopc <= alu.io.brinfo.uop.uopc
     alu.io.get_ftq_pc <- io.get_ftq_pc
-    inst imul aof PipelinedMulUnit
+    inst imul of PipelinedMulUnit
     imul.clock_wky <= clock_wky
     imul.reset_wky <= reset_wky
     imul.io.brupdate is invalid
@@ -185283,7 +185283,7 @@ circuit TestHarness :
     imul.io.brupdate.b2.uop.uopc <= io.brupdate.b2.uop.uopc
     imul.io.brupdate.b1_wky.mispredict_mask <= io.brupdate.b1_wky.mispredict_mask
     imul.io.brupdate.b1_wky.resolve_mask <= io.brupdate.b1_wky.resolve_mask
-    inst ifpu aof IntToFPUnit
+    inst ifpu of IntToFPUnit
     ifpu.clock_wky <= clock_wky
     ifpu.reset_wky <= reset_wky
     ifpu.io.req.bits_wky <- io.req.bits_wky
@@ -185296,7 +185296,7 @@ circuit TestHarness :
     ifpu.io.fcsr_rm <= io.fcsr_rm
     ifpu.io.brupdate <- io.brupdate
     ifpu.io.resp.ready is invalid
-    inst BranchKillableQueue aof BranchKillableQueue_3
+    inst BranchKillableQueue of BranchKillableQueue_3
     BranchKillableQueue.clock_wky <= clock_wky
     BranchKillableQueue.reset_wky <= reset_wky
     BranchKillableQueue.io.enq.valid <= ifpu.io.resp.valid
@@ -185565,7 +185565,7 @@ circuit TestHarness :
 }
     wire div_resp_val : UInt<1>
     div_resp_val <= UInt<1>(0)
-    inst div_wky aof DivUnit
+    inst div_wky of DivUnit
     div_wky.clock_wky <= clock_wky
     div_wky.reset_wky <= reset_wky
     div_wky.io.brupdate is invalid
@@ -187367,7 +187367,7 @@ circuit TestHarness :
   module RoundRawFNToRecFN : 
     output io : { flip invalidExc : UInt<1>,  flip infiniteExc : UInt<1>,  flip in_wky : {isNaN : UInt<1>, isInf : UInt<1>, isZero : UInt<1>, sign : UInt<1>, sExp : SInt<13>, sig : UInt<56>},  flip roundingMode : UInt<3>,  flip detectTininess : UInt<1>, out_wky : UInt<65>, exceptionFlags : UInt<5>}
     io is invalid
-    inst roundAnyRawFNToRecFN aof RoundAnyRawFNToRecFN_2
+    inst roundAnyRawFNToRecFN of RoundAnyRawFNToRecFN_2
     roundAnyRawFNToRecFN.io is invalid
     roundAnyRawFNToRecFN.io.invalidExc <= io.invalidExc
     roundAnyRawFNToRecFN.io.infiniteExc <= io.infiniteExc
@@ -187383,9 +187383,9 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     io is invalid
-    inst mulAddRecFNToRaw_preMul aof MulAddRecFNToRaw_preMul
+    inst mulAddRecFNToRaw_preMul of MulAddRecFNToRaw_preMul
     mulAddRecFNToRaw_preMul.io is invalid
-    inst mulAddRecFNToRaw_postMul aof MulAddRecFNToRaw_postMul
+    inst mulAddRecFNToRaw_postMul of MulAddRecFNToRaw_postMul
     mulAddRecFNToRaw_postMul.io is invalid
     mulAddRecFNToRaw_preMul.io.op <= io.op
     mulAddRecFNToRaw_preMul.io.a <= io.a
@@ -187492,7 +187492,7 @@ circuit TestHarness :
     valid_stage0_out.valid <= valid_stage0_v
     valid_stage0_out.bits_wky <= valid_stage0_b
     valid_stage0 <= valid_stage0_out.valid
-    inst roundRawFNToRecFN aof RoundRawFNToRecFN
+    inst roundRawFNToRecFN of RoundRawFNToRecFN
     roundRawFNToRecFN.io is invalid
     reg roundRawFNToRecFN_io_invalidExc_v : UInt<1>, clock_wky with : (reset => (reset_wky, UInt<1>(0))) 
     roundRawFNToRecFN_io_invalidExc_v <= valid_stage0
@@ -187598,7 +187598,7 @@ circuit TestHarness :
 }
       skip
 }
-    inst fma aof MulAddRecFNPipe
+    inst fma of MulAddRecFNPipe
     fma.io is invalid
     fma.clock_wky <= clock_wky
     fma.reset_wky <= reset_wky
@@ -188487,7 +188487,7 @@ circuit TestHarness :
   module RoundRawFNToRecFN_1 : 
     output io : { flip invalidExc : UInt<1>,  flip infiniteExc : UInt<1>,  flip in_wky : {isNaN : UInt<1>, isInf : UInt<1>, isZero : UInt<1>, sign : UInt<1>, sExp : SInt<10>, sig : UInt<27>},  flip roundingMode : UInt<3>,  flip detectTininess : UInt<1>, out_wky : UInt<33>, exceptionFlags : UInt<5>}
     io is invalid
-    inst roundAnyRawFNToRecFN aof RoundAnyRawFNToRecFN_3
+    inst roundAnyRawFNToRecFN of RoundAnyRawFNToRecFN_3
     roundAnyRawFNToRecFN.io is invalid
     roundAnyRawFNToRecFN.io.invalidExc <= io.invalidExc
     roundAnyRawFNToRecFN.io.infiniteExc <= io.infiniteExc
@@ -188503,9 +188503,9 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     io is invalid
-    inst mulAddRecFNToRaw_preMul aof MulAddRecFNToRaw_preMul_1
+    inst mulAddRecFNToRaw_preMul of MulAddRecFNToRaw_preMul_1
     mulAddRecFNToRaw_preMul.io is invalid
-    inst mulAddRecFNToRaw_postMul aof MulAddRecFNToRaw_postMul_1
+    inst mulAddRecFNToRaw_postMul of MulAddRecFNToRaw_postMul_1
     mulAddRecFNToRaw_postMul.io is invalid
     mulAddRecFNToRaw_preMul.io.op <= io.op
     mulAddRecFNToRaw_preMul.io.a <= io.a
@@ -188612,7 +188612,7 @@ circuit TestHarness :
     valid_stage0_out.valid <= valid_stage0_v
     valid_stage0_out.bits_wky <= valid_stage0_b
     valid_stage0 <= valid_stage0_out.valid
-    inst roundRawFNToRecFN aof RoundRawFNToRecFN_1
+    inst roundRawFNToRecFN of RoundRawFNToRecFN_1
     roundRawFNToRecFN.io is invalid
     reg roundRawFNToRecFN_io_invalidExc_v : UInt<1>, clock_wky with : (reset => (reset_wky, UInt<1>(0))) 
     roundRawFNToRecFN_io_invalidExc_v <= valid_stage0
@@ -188718,7 +188718,7 @@ circuit TestHarness :
 }
       skip
 }
-    inst fma aof MulAddRecFNPipe_1
+    inst fma of MulAddRecFNPipe_1
     fma.io is invalid
     fma.clock_wky <= clock_wky
     fma.reset_wky <= reset_wky
@@ -189169,7 +189169,7 @@ circuit TestHarness :
 }
     reg valid : UInt<1>, clock_wky 
     valid <= io.in_wky.valid
-    inst dcmp aof CompareRecFN
+    inst dcmp of CompareRecFN
     dcmp.io is invalid
     dcmp.io.a <= in_wky.in1
     dcmp.io.b <= in_wky.in2
@@ -189541,7 +189541,7 @@ circuit TestHarness :
 {
         node cvtType = bits(in_wky.typ, 1, 1)
         intType <= cvtType
-        inst conv aof RecFNToIN
+        inst conv of RecFNToIN
         conv.io is invalid
         conv.io.in_wky <= in_wky.in1
         conv.io.roundingMode <= in_wky.rm
@@ -189558,7 +189558,7 @@ circuit TestHarness :
         node _T_2 = eq(cvtType, UInt<1>(0))
         when _T_2 : 
 {
-          inst narrow aof RecFNToIN_1
+          inst narrow of RecFNToIN_1
           narrow.io is invalid
           narrow.io.in_wky <= in_wky.in1
           narrow.io.roundingMode <= in_wky.rm
@@ -189916,7 +189916,7 @@ circuit TestHarness :
     node rawIn_out_sig_hi = cat(UInt<1>(0), rawIn_out_sig_hi_lo)
     node _rawIn_out_sig_T = cat(rawIn_out_sig_hi, rawIn_out_sig_lo)
     rawIn.sig <= _rawIn_out_sig_T
-    inst roundAnyRawFNToRecFN aof RoundAnyRawFNToRecFN_4
+    inst roundAnyRawFNToRecFN of RoundAnyRawFNToRecFN_4
     roundAnyRawFNToRecFN.io is invalid
     node _roundAnyRawFNToRecFN_io_invalidExc_T = bits(rawIn.sig, 51, 51)
     node _roundAnyRawFNToRecFN_io_invalidExc_T_1 = eq(_roundAnyRawFNToRecFN_io_invalidExc_T, UInt<1>(0))
@@ -190063,7 +190063,7 @@ circuit TestHarness :
       node _T_6 = and(_T_3, _T_5)
       when _T_6 : 
 {
-        inst narrower aof RecFNToRecFN
+        inst narrower of RecFNToRecFN
         narrower.io is invalid
         narrower.io.in_wky <= in_wky.bits_wky.in1
         narrower.io.roundingMode <= in_wky.bits_wky.rm
@@ -190115,7 +190115,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     io is invalid
-    inst fp_decoder aof UOPCodeFPUDecoder_1
+    inst fp_decoder of UOPCodeFPUDecoder_1
     fp_decoder.clock_wky <= clock_wky
     fp_decoder.reset_wky <= reset_wky
     fp_decoder.io.uopc <= io.req.bits_wky.uop.uopc
@@ -190123,7 +190123,7 @@ circuit TestHarness :
     node _T_1 = eq(_T, UInt<3>(7))
     node _T_2 = bits(io.req.bits_wky.uop.imm_packed, 2, 0)
     node fp_rm = mux(_T_1, io.req.bits_wky.fcsr_rm, _T_2)
-    inst dfma aof FPUFMAPipe
+    inst dfma of FPUFMAPipe
     dfma.clock_wky <= clock_wky
     dfma.reset_wky <= reset_wky
     node _T_3 = and(io.req.valid, fp_decoder.io.sigs.fma)
@@ -190239,7 +190239,7 @@ circuit TestHarness :
       _WIRE.fmt <= UInt<1>(0)
       skip
 }
-    inst FMADecoder aof FMADecoder
+    inst FMADecoder of FMADecoder
     FMADecoder.clock_wky <= clock_wky
     FMADecoder.reset_wky <= reset_wky
     FMADecoder.io.uopc <= io.req.bits_wky.uop.uopc
@@ -190267,7 +190267,7 @@ circuit TestHarness :
     dfma.io.in_wky.bits_wky.ren1 <= _WIRE.ren1
     dfma.io.in_wky.bits_wky.wen <= _WIRE.wen
     dfma.io.in_wky.bits_wky.ldst <= _WIRE.ldst
-    inst sfma aof FPUFMAPipe_1
+    inst sfma of FPUFMAPipe_1
     sfma.clock_wky <= clock_wky
     sfma.reset_wky <= reset_wky
     node _T_16 = and(io.req.valid, fp_decoder.io.sigs.fma)
@@ -190383,7 +190383,7 @@ circuit TestHarness :
       _WIRE_1.fmt <= UInt<1>(0)
       skip
 }
-    inst FMADecoder_1 aof FMADecoder_1
+    inst FMADecoder_1 of FMADecoder_1
     FMADecoder_1.clock_wky <= clock_wky
     FMADecoder_1.reset_wky <= reset_wky
     FMADecoder_1.io.uopc <= io.req.bits_wky.uop.uopc
@@ -190411,7 +190411,7 @@ circuit TestHarness :
     sfma.io.in_wky.bits_wky.ren1 <= _WIRE_1.ren1
     sfma.io.in_wky.bits_wky.wen <= _WIRE_1.wen
     sfma.io.in_wky.bits_wky.ldst <= _WIRE_1.ldst
-    inst fpiu aof FPToInt
+    inst fpiu of FPToInt
     fpiu.clock_wky <= clock_wky
     fpiu.reset_wky <= reset_wky
     node _T_29 = and(fp_decoder.io.sigs.fastpipe, fp_decoder.io.sigs.wflags)
@@ -190548,7 +190548,7 @@ circuit TestHarness :
       _WIRE_2.fmt <= UInt<1>(0)
       skip
 }
-    inst FMADecoder_2 aof FMADecoder_2
+    inst FMADecoder_2 of FMADecoder_2
     FMADecoder_2.clock_wky <= clock_wky
     FMADecoder_2.reset_wky <= reset_wky
     FMADecoder_2.io.uopc <= io.req.bits_wky.uop.uopc
@@ -190714,7 +190714,7 @@ circuit TestHarness :
     wire fpiu_result : {data : UInt<65>, exc : UInt<5>}
     fpiu_result.data <= fpiu_out.bits_wky.toint
     fpiu_result.exc <= fpiu_out.bits_wky.exc
-    inst fpmu aof FPToFP
+    inst fpmu of FPToFP
     fpmu.clock_wky <= clock_wky
     fpmu.reset_wky <= reset_wky
     node _T_53 = and(io.req.valid, fp_decoder.io.sigs.fastpipe)
@@ -191297,7 +191297,7 @@ circuit TestHarness :
     node _T_36 = not(io.brupdate.b1_wky.resolve_mask)
     node _T_37 = and(REG_1[3].br_mask, _T_36)
     io.resp.bits_wky.uop.br_mask <= _T_37
-    inst fpu aof FPU
+    inst fpu of FPU
     fpu.clock_wky <= clock_wky
     fpu.reset_wky <= reset_wky
     fpu.io.req.valid <= io.req.valid
@@ -191637,7 +191637,7 @@ circuit TestHarness :
     node rawIn_out_sig_hi = cat(UInt<1>(0), rawIn_out_sig_hi_lo)
     node _rawIn_out_sig_T = cat(rawIn_out_sig_hi, rawIn_out_sig_lo)
     rawIn.sig <= _rawIn_out_sig_T
-    inst roundAnyRawFNToRecFN aof RoundAnyRawFNToRecFN_5
+    inst roundAnyRawFNToRecFN of RoundAnyRawFNToRecFN_5
     roundAnyRawFNToRecFN.io is invalid
     node _roundAnyRawFNToRecFN_io_invalidExc_T = bits(rawIn.sig, 22, 22)
     node _roundAnyRawFNToRecFN_io_invalidExc_T_1 = eq(_roundAnyRawFNToRecFN_io_invalidExc_T, UInt<1>(0))
@@ -191775,7 +191775,7 @@ circuit TestHarness :
     node rawIn_out_sig_hi = cat(UInt<1>(0), rawIn_out_sig_hi_lo)
     node _rawIn_out_sig_T = cat(rawIn_out_sig_hi, rawIn_out_sig_lo)
     rawIn.sig <= _rawIn_out_sig_T
-    inst roundAnyRawFNToRecFN aof RoundAnyRawFNToRecFN_6
+    inst roundAnyRawFNToRecFN of RoundAnyRawFNToRecFN_6
     roundAnyRawFNToRecFN.io is invalid
     node _roundAnyRawFNToRecFN_io_invalidExc_T = bits(rawIn.sig, 22, 22)
     node _roundAnyRawFNToRecFN_io_invalidExc_T_1 = eq(_roundAnyRawFNToRecFN_io_invalidExc_T, UInt<1>(0))
@@ -193160,7 +193160,7 @@ circuit TestHarness :
   module RoundRawFNToRecFN_2 : 
     output io : { flip invalidExc : UInt<1>,  flip infiniteExc : UInt<1>,  flip in_wky : {isNaN : UInt<1>, isInf : UInt<1>, isZero : UInt<1>, sign : UInt<1>, sExp : SInt<13>, sig : UInt<56>},  flip roundingMode : UInt<3>,  flip detectTininess : UInt<1>, out_wky : UInt<65>, exceptionFlags : UInt<5>}
     io is invalid
-    inst roundAnyRawFNToRecFN aof RoundAnyRawFNToRecFN_7
+    inst roundAnyRawFNToRecFN of RoundAnyRawFNToRecFN_7
     roundAnyRawFNToRecFN.io is invalid
     roundAnyRawFNToRecFN.io.invalidExc <= io.invalidExc
     roundAnyRawFNToRecFN.io.infiniteExc <= io.infiniteExc
@@ -193176,7 +193176,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     io is invalid
-    inst divSqrtRecF64ToRaw aof DivSqrtRecF64ToRaw_mulAddZ31
+    inst divSqrtRecF64ToRaw of DivSqrtRecF64ToRaw_mulAddZ31
     divSqrtRecF64ToRaw.io is invalid
     divSqrtRecF64ToRaw.clock_wky <= clock_wky
     divSqrtRecF64ToRaw.reset_wky <= reset_wky
@@ -193196,7 +193196,7 @@ circuit TestHarness :
     divSqrtRecF64ToRaw.io.mulAddResult_3 <= io.mulAddResult_3
     io.outValid_div <= divSqrtRecF64ToRaw.io.rawOutValid_div
     io.outValid_sqrt <= divSqrtRecF64ToRaw.io.rawOutValid_sqrt
-    inst roundRawFNToRecFN aof RoundRawFNToRecFN_2
+    inst roundRawFNToRecFN of RoundRawFNToRecFN_2
     roundRawFNToRecFN.io is invalid
     roundRawFNToRecFN.io.invalidExc <= divSqrtRecF64ToRaw.io.invalidExc
     roundRawFNToRecFN.io.infiniteExc <= divSqrtRecF64ToRaw.io.infiniteExc
@@ -193258,7 +193258,7 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     io is invalid
-    inst ds aof DivSqrtRecF64_mulAddZ31
+    inst ds of DivSqrtRecF64_mulAddZ31
     ds.io is invalid
     ds.clock_wky <= clock_wky
     ds.reset_wky <= reset_wky
@@ -193274,7 +193274,7 @@ circuit TestHarness :
     io.outValid_sqrt <= ds.io.outValid_sqrt
     io.out_wky <= ds.io.out_wky
     io.exceptionFlags <= ds.io.exceptionFlags
-    inst mul_wky aof Mul54
+    inst mul_wky of Mul54
     mul_wky.io is invalid
     mul_wky.clock_wky <= clock_wky
     mul_wky.reset_wky <= reset_wky
@@ -193569,7 +193569,7 @@ circuit TestHarness :
     node rawIn_out_sig_hi = cat(UInt<1>(0), rawIn_out_sig_hi_lo)
     node _rawIn_out_sig_T = cat(rawIn_out_sig_hi, rawIn_out_sig_lo)
     rawIn.sig <= _rawIn_out_sig_T
-    inst roundAnyRawFNToRecFN aof RoundAnyRawFNToRecFN_8
+    inst roundAnyRawFNToRecFN of RoundAnyRawFNToRecFN_8
     roundAnyRawFNToRecFN.io is invalid
     node _roundAnyRawFNToRecFN_io_invalidExc_T = bits(rawIn.sig, 51, 51)
     node _roundAnyRawFNToRecFN_io_invalidExc_T_1 = eq(_roundAnyRawFNToRecFN_io_invalidExc_T, UInt<1>(0))
@@ -193591,7 +193591,7 @@ circuit TestHarness :
     reg r_buffer_val : UInt<1>, clock_wky with : (reset => (reset_wky, UInt<1>(0))) 
     reg r_buffer_req : {uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, rs1_data : UInt<65>, rs2_data : UInt<65>, rs3_data : UInt<65>, pred_data : UInt<1>, kill : UInt<1>}, clock_wky 
     reg r_buffer_fin : {ldst : UInt<1>, wen : UInt<1>, ren1 : UInt<1>, ren2 : UInt<1>, ren3 : UInt<1>, swap12 : UInt<1>, swap23 : UInt<1>, typeTagIn : UInt<2>, typeTagOut : UInt<2>, fromint : UInt<1>, toint : UInt<1>, fastpipe : UInt<1>, fma : UInt<1>, div_wky : UInt<1>, sqrt : UInt<1>, wflags : UInt<1>, rm : UInt<3>, fmaCmd : UInt<2>, typ : UInt<2>, fmt : UInt<2>, in1 : UInt<65>, in2 : UInt<65>, in3 : UInt<65>}, clock_wky 
-    inst fdiv_decoder aof UOPCodeFDivDecoder
+    inst fdiv_decoder of UOPCodeFDivDecoder
     fdiv_decoder.clock_wky <= clock_wky
     fdiv_decoder.reset_wky <= reset_wky
     fdiv_decoder.io.uopc <= io.req.bits_wky.uop.uopc
@@ -193636,7 +193636,7 @@ circuit TestHarness :
     node floats_1 = cat(hi, lo)
     node _T_9 = mux(oks_0, UInt<1>(0), UInt<33>(3762290688))
     node _T_10 = or(floats_0, _T_9)
-    inst RecFNToRecFN aof RecFNToRecFN_1
+    inst RecFNToRecFN of RecFNToRecFN_1
     RecFNToRecFN.io.in_wky <= _T_10
     RecFNToRecFN.io.roundingMode <= UInt<1>(0)
     RecFNToRecFN.io.detectTininess is invalid
@@ -193669,7 +193669,7 @@ circuit TestHarness :
     node floats_1_1 = cat(hi_1, lo_1)
     node _T_11 = mux(oks_0_1, UInt<1>(0), UInt<33>(3762290688))
     node _T_12 = or(floats_0_1, _T_11)
-    inst RecFNToRecFN_1 aof RecFNToRecFN_2
+    inst RecFNToRecFN_1 of RecFNToRecFN_2
     RecFNToRecFN_1.io.in_wky <= _T_12
     RecFNToRecFN_1.io.roundingMode <= UInt<1>(0)
     RecFNToRecFN_1.io.detectTininess is invalid
@@ -193850,7 +193850,7 @@ circuit TestHarness :
 {
       skip
 }
-    inst divsqrt aof DivSqrtRecF64
+    inst divsqrt of DivSqrtRecF64
     divsqrt.clock_wky <= clock_wky
     divsqrt.reset_wky <= reset_wky
     reg r_divsqrt_val : UInt<1>, clock_wky with : (reset => (reset_wky, UInt<1>(0))) 
@@ -194133,7 +194133,7 @@ circuit TestHarness :
 {
       skip
 }
-    inst downvert_d2s aof RecFNToRecFN_3
+    inst downvert_d2s of RecFNToRecFN_3
     downvert_d2s.io.in_wky <= r_out_wdata_double
     downvert_d2s.io.roundingMode <= r_divsqrt_fin.rm
     downvert_d2s.io.detectTininess is invalid
@@ -196703,7 +196703,7 @@ circuit TestHarness :
     fpu_resp_val <= UInt<1>(0)
     wire fpu_resp_fflags : {valid : UInt<1>, bits_wky : {uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, flags : UInt<5>}}
     fpu_resp_fflags.valid <= UInt<1>(0)
-    inst fpu aof FPUUnit
+    inst fpu of FPUUnit
     fpu.clock_wky <= clock_wky
     fpu.reset_wky <= reset_wky
     node _T_12 = and(io.req.bits_wky.uop.fu_code, UInt<10>(64))
@@ -197052,7 +197052,7 @@ circuit TestHarness :
     fdiv_resp_fflags.bits_wky.uop.uopc is invalid
     fdiv_resp_fflags.valid is invalid
     fdiv_resp_fflags.valid <= UInt<1>(0)
-    inst fdivsqrt aof FDivSqrtUnit
+    inst fdivsqrt of FDivSqrtUnit
     fdivsqrt.clock_wky <= clock_wky
     fdivsqrt.reset_wky <= reset_wky
     node _T_18 = and(io.req.bits_wky.uop.fu_code, UInt<10>(128))
@@ -197492,7 +197492,7 @@ circuit TestHarness :
     io.fresp.bits_wky.fflags.bits_wky.uop.inst_wky <= _T_35.bits_wky.uop.inst_wky
     io.fresp.bits_wky.fflags.bits_wky.uop.uopc <= _T_35.bits_wky.uop.uopc
     io.fresp.bits_wky.fflags.valid <= _T_35.valid
-    inst BranchKillableQueue aof BranchKillableQueue_4
+    inst BranchKillableQueue of BranchKillableQueue_4
     BranchKillableQueue.clock_wky <= clock_wky
     BranchKillableQueue.reset_wky <= reset_wky
     node _T_36 = and(fpu.io.resp.bits_wky.uop.fu_code, UInt<10>(512))
@@ -197759,7 +197759,7 @@ circuit TestHarness :
 {
       skip
 }
-    inst BranchKillableQueue_1 aof BranchKillableQueue_5
+    inst BranchKillableQueue_1 of BranchKillableQueue_5
     BranchKillableQueue_1.clock_wky <= clock_wky
     BranchKillableQueue_1.reset_wky <= reset_wky
     node _T_44 = eq(io.req.bits_wky.uop.uopc, UInt<7>(2))
@@ -198129,7 +198129,7 @@ circuit TestHarness :
 {
       skip
 }
-    inst Arbiter aof Arbiter_16
+    inst Arbiter of Arbiter_16
     Arbiter.clock_wky <= clock_wky
     Arbiter.reset_wky <= reset_wky
     Arbiter.io.in_wky[0].bits_wky <- BranchKillableQueue.io.deq.bits_wky
@@ -204219,28 +204219,28 @@ circuit TestHarness :
       skip
 }
     uops_8.ppred_busy <= UInt<1>(0)
-    inst slots_0 aof IssueSlot
+    inst slots_0 of IssueSlot
     slots_0.clock_wky <= clock_wky
     slots_0.reset_wky <= reset_wky
-    inst slots_1 aof IssueSlot_1
+    inst slots_1 of IssueSlot_1
     slots_1.clock_wky <= clock_wky
     slots_1.reset_wky <= reset_wky
-    inst slots_2 aof IssueSlot_2
+    inst slots_2 of IssueSlot_2
     slots_2.clock_wky <= clock_wky
     slots_2.reset_wky <= reset_wky
-    inst slots_3 aof IssueSlot_3
+    inst slots_3 of IssueSlot_3
     slots_3.clock_wky <= clock_wky
     slots_3.reset_wky <= reset_wky
-    inst slots_4 aof IssueSlot_4
+    inst slots_4 of IssueSlot_4
     slots_4.clock_wky <= clock_wky
     slots_4.reset_wky <= reset_wky
-    inst slots_5 aof IssueSlot_5
+    inst slots_5 of IssueSlot_5
     slots_5.clock_wky <= clock_wky
     slots_5.reset_wky <= reset_wky
-    inst slots_6 aof IssueSlot_6
+    inst slots_6 of IssueSlot_6
     slots_6.clock_wky <= clock_wky
     slots_6.reset_wky <= reset_wky
-    inst slots_7 aof IssueSlot_7
+    inst slots_7 of IssueSlot_7
     slots_7.clock_wky <= clock_wky
     slots_7.reset_wky <= reset_wky
     wire issue_slots : {valid : UInt<1>, will_be_valid : UInt<1>, request : UInt<1>, request_hp : UInt<1>,  flip grant : UInt<1>,  flip brupdate : {b1_wky : {resolve_mask : UInt<8>, mispredict_mask : UInt<8>}, b2 : {uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, valid : UInt<1>, mispredict : UInt<1>, taken : UInt<1>, cfi_type : UInt<3>, pc_sel : UInt<2>, jalr_target : UInt<40>, target_offset : SInt<21>}},  flip kill : UInt<1>,  flip clear : UInt<1>,  flip ldspec_miss : UInt<1>,  flip wakeup_ports : {valid : UInt<1>, bits_wky : {pdst : UInt<6>, poisoned : UInt<1>}}[2],  flip pred_wakeup_port : {valid : UInt<1>, bits_wky : UInt<4>},  flip spec_ld_wakeup : {valid : UInt<1>, bits_wky : UInt<6>}[1],  flip in_uop : {valid : UInt<1>, bits_wky : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}}, out_uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, debug : {p1 : UInt<1>, p2 : UInt<1>, p3 : UInt<1>, ppred : UInt<1>, state : UInt<2>}}[8]
@@ -208183,7 +208183,7 @@ circuit TestHarness :
     reg exe_reg_rs2_data : UInt<65>[1], clock_wky 
     reg exe_reg_rs3_data : UInt<65>[1], clock_wky 
     reg exe_reg_pred_data : UInt<1>[1], clock_wky 
-    inst RegisterReadDecode aof RegisterReadDecode
+    inst RegisterReadDecode of RegisterReadDecode
     RegisterReadDecode.clock_wky <= clock_wky
     RegisterReadDecode.reset_wky <= reset_wky
     RegisterReadDecode.io.iss_valid <= io.iss_valids[0]
@@ -209187,16 +209187,16 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     io is invalid
-    inst fpiu_unit aof FPUExeUnit
+    inst fpiu_unit of FPUExeUnit
     fpiu_unit.clock_wky <= clock_wky
     fpiu_unit.reset_wky <= reset_wky
-    inst fp_issue_unit aof IssueUnitCollapsing
+    inst fp_issue_unit of IssueUnitCollapsing
     fp_issue_unit.clock_wky <= clock_wky
     fp_issue_unit.reset_wky <= reset_wky
-    inst fregfile aof RegisterFileSynthesizable
+    inst fregfile of RegisterFileSynthesizable
     fregfile.clock_wky <= clock_wky
     fregfile.reset_wky <= reset_wky
-    inst fregister_read aof RegisterRead
+    inst fregister_read of RegisterRead
     fregister_read.clock_wky <= clock_wky
     fregister_read.reset_wky <= reset_wky
     wire iss_valids : UInt<1>[1]
@@ -209658,7 +209658,7 @@ circuit TestHarness :
     fpiu_unit.io.req.bits_wky <- fregister_read.io.exe_reqs[0].bits_wky
     fpiu_unit.io.req.valid <= fregister_read.io.exe_reqs[0].valid
     fregister_read.io.exe_reqs[0].ready <= fpiu_unit.io.req.ready
-    inst ll_wbarb aof Arbiter_17
+    inst ll_wbarb of Arbiter_17
     ll_wbarb.clock_wky <= clock_wky
     ll_wbarb.reset_wky <= reset_wky
     ll_wbarb.io.in_wky[0].bits_wky <- io.ll_wports[0].bits_wky
@@ -214531,13 +214531,13 @@ circuit TestHarness :
     ren2_uops[0].inst_wky <= REG_1.inst_wky
     ren2_uops[0].uopc <= REG_1.uopc
     io.ren2_mask[0] <= ren2_valids[0]
-    inst maptable aof RenameMapTable
+    inst maptable of RenameMapTable
     maptable.clock_wky <= clock_wky
     maptable.reset_wky <= reset_wky
-    inst freelist aof RenameFreeList
+    inst freelist of RenameFreeList
     freelist.clock_wky <= clock_wky
     freelist.reset_wky <= reset_wky
-    inst busytable aof RenameBusyTable
+    inst busytable of RenameBusyTable
     busytable.clock_wky <= clock_wky
     busytable.reset_wky <= reset_wky
     wire ren2_br_tags : {valid : UInt<1>, bits_wky : UInt<3>}[1]
@@ -216741,13 +216741,13 @@ circuit TestHarness :
     ren2_uops[0].inst_wky <= REG_1.inst_wky
     ren2_uops[0].uopc <= REG_1.uopc
     io.ren2_mask[0] <= ren2_valids[0]
-    inst maptable aof RenameMapTable_1
+    inst maptable of RenameMapTable_1
     maptable.clock_wky <= clock_wky
     maptable.reset_wky <= reset_wky
-    inst freelist aof RenameFreeList_1
+    inst freelist of RenameFreeList_1
     freelist.clock_wky <= clock_wky
     freelist.reset_wky <= reset_wky
-    inst busytable aof RenameBusyTable_1
+    inst busytable of RenameBusyTable_1
     busytable.clock_wky <= clock_wky
     busytable.reset_wky <= reset_wky
     wire ren2_br_tags : {valid : UInt<1>, bits_wky : UInt<3>}[1]
@@ -224506,28 +224506,28 @@ circuit TestHarness :
       skip
 }
     uops_8.ppred_busy <= UInt<1>(0)
-    inst slots_0 aof IssueSlot_8
+    inst slots_0 of IssueSlot_8
     slots_0.clock_wky <= clock_wky
     slots_0.reset_wky <= reset_wky
-    inst slots_1 aof IssueSlot_9
+    inst slots_1 of IssueSlot_9
     slots_1.clock_wky <= clock_wky
     slots_1.reset_wky <= reset_wky
-    inst slots_2 aof IssueSlot_10
+    inst slots_2 of IssueSlot_10
     slots_2.clock_wky <= clock_wky
     slots_2.reset_wky <= reset_wky
-    inst slots_3 aof IssueSlot_11
+    inst slots_3 of IssueSlot_11
     slots_3.clock_wky <= clock_wky
     slots_3.reset_wky <= reset_wky
-    inst slots_4 aof IssueSlot_12
+    inst slots_4 of IssueSlot_12
     slots_4.clock_wky <= clock_wky
     slots_4.reset_wky <= reset_wky
-    inst slots_5 aof IssueSlot_13
+    inst slots_5 of IssueSlot_13
     slots_5.clock_wky <= clock_wky
     slots_5.reset_wky <= reset_wky
-    inst slots_6 aof IssueSlot_14
+    inst slots_6 of IssueSlot_14
     slots_6.clock_wky <= clock_wky
     slots_6.reset_wky <= reset_wky
-    inst slots_7 aof IssueSlot_15
+    inst slots_7 of IssueSlot_15
     slots_7.clock_wky <= clock_wky
     slots_7.reset_wky <= reset_wky
     wire issue_slots : {valid : UInt<1>, will_be_valid : UInt<1>, request : UInt<1>, request_hp : UInt<1>,  flip grant : UInt<1>,  flip brupdate : {b1_wky : {resolve_mask : UInt<8>, mispredict_mask : UInt<8>}, b2 : {uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, valid : UInt<1>, mispredict : UInt<1>, taken : UInt<1>, cfi_type : UInt<3>, pc_sel : UInt<2>, jalr_target : UInt<40>, target_offset : SInt<21>}},  flip kill : UInt<1>,  flip clear : UInt<1>,  flip ldspec_miss : UInt<1>,  flip wakeup_ports : {valid : UInt<1>, bits_wky : {pdst : UInt<6>, poisoned : UInt<1>}}[3],  flip pred_wakeup_port : {valid : UInt<1>, bits_wky : UInt<4>},  flip spec_ld_wakeup : {valid : UInt<1>, bits_wky : UInt<6>}[1],  flip in_uop : {valid : UInt<1>, bits_wky : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}}, out_uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, debug : {p1 : UInt<1>, p2 : UInt<1>, p3 : UInt<1>, ppred : UInt<1>, state : UInt<2>}}[8]
@@ -234251,28 +234251,28 @@ circuit TestHarness :
 }
 }
     uops_8.prs3_busy <= UInt<1>(0)
-    inst slots_0 aof IssueSlot_16
+    inst slots_0 of IssueSlot_16
     slots_0.clock_wky <= clock_wky
     slots_0.reset_wky <= reset_wky
-    inst slots_1 aof IssueSlot_17
+    inst slots_1 of IssueSlot_17
     slots_1.clock_wky <= clock_wky
     slots_1.reset_wky <= reset_wky
-    inst slots_2 aof IssueSlot_18
+    inst slots_2 of IssueSlot_18
     slots_2.clock_wky <= clock_wky
     slots_2.reset_wky <= reset_wky
-    inst slots_3 aof IssueSlot_19
+    inst slots_3 of IssueSlot_19
     slots_3.clock_wky <= clock_wky
     slots_3.reset_wky <= reset_wky
-    inst slots_4 aof IssueSlot_20
+    inst slots_4 of IssueSlot_20
     slots_4.clock_wky <= clock_wky
     slots_4.reset_wky <= reset_wky
-    inst slots_5 aof IssueSlot_21
+    inst slots_5 of IssueSlot_21
     slots_5.clock_wky <= clock_wky
     slots_5.reset_wky <= reset_wky
-    inst slots_6 aof IssueSlot_22
+    inst slots_6 of IssueSlot_22
     slots_6.clock_wky <= clock_wky
     slots_6.reset_wky <= reset_wky
-    inst slots_7 aof IssueSlot_23
+    inst slots_7 of IssueSlot_23
     slots_7.clock_wky <= clock_wky
     slots_7.reset_wky <= reset_wky
     wire issue_slots : {valid : UInt<1>, will_be_valid : UInt<1>, request : UInt<1>, request_hp : UInt<1>,  flip grant : UInt<1>,  flip brupdate : {b1_wky : {resolve_mask : UInt<8>, mispredict_mask : UInt<8>}, b2 : {uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, valid : UInt<1>, mispredict : UInt<1>, taken : UInt<1>, cfi_type : UInt<3>, pc_sel : UInt<2>, jalr_target : UInt<40>, target_offset : SInt<21>}},  flip kill : UInt<1>,  flip clear : UInt<1>,  flip ldspec_miss : UInt<1>,  flip wakeup_ports : {valid : UInt<1>, bits_wky : {pdst : UInt<6>, poisoned : UInt<1>}}[3],  flip pred_wakeup_port : {valid : UInt<1>, bits_wky : UInt<4>},  flip spec_ld_wakeup : {valid : UInt<1>, bits_wky : UInt<6>}[1],  flip in_uop : {valid : UInt<1>, bits_wky : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}}, out_uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, debug : {p1 : UInt<1>, p2 : UInt<1>, p3 : UInt<1>, ppred : UInt<1>, state : UInt<2>}}[8]
@@ -239416,7 +239416,7 @@ circuit TestHarness :
     reg exe_reg_rs2_data : UInt<64>[2], clock_wky 
     reg exe_reg_rs3_data : UInt<64>[2], clock_wky 
     reg exe_reg_pred_data : UInt<1>[2], clock_wky 
-    inst RegisterReadDecode aof RegisterReadDecode_1
+    inst RegisterReadDecode of RegisterReadDecode_1
     RegisterReadDecode.clock_wky <= clock_wky
     RegisterReadDecode.reset_wky <= reset_wky
     RegisterReadDecode.io.iss_valid <= io.iss_valids[0]
@@ -239748,7 +239748,7 @@ circuit TestHarness :
     rrd_uops[0].debug_inst <= REG_1.debug_inst
     rrd_uops[0].inst_wky <= REG_1.inst_wky
     rrd_uops[0].uopc <= REG_1.uopc
-    inst RegisterReadDecode_1 aof RegisterReadDecode_2
+    inst RegisterReadDecode_1 of RegisterReadDecode_2
     RegisterReadDecode_1.clock_wky <= clock_wky
     RegisterReadDecode_1.reset_wky <= reset_wky
     RegisterReadDecode_1.io.iss_valid <= io.iss_valids[1]
@@ -252395,14 +252395,14 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     io is invalid
-    inst mem_units_0 aof ALUExeUnit
+    inst mem_units_0 of ALUExeUnit
     mem_units_0.clock_wky <= clock_wky
     mem_units_0.reset_wky <= reset_wky
     mem_units_0.io.ll_iresp.ready is invalid
-    inst csr_exe_unit aof ALUExeUnit_1
+    inst csr_exe_unit of ALUExeUnit_1
     csr_exe_unit.clock_wky <= clock_wky
     csr_exe_unit.reset_wky <= reset_wky
-    inst fp_pipeline aof FpPipeline
+    inst fp_pipeline of FpPipeline
     fp_pipeline.clock_wky <= clock_wky
     fp_pipeline.reset_wky <= reset_wky
     fp_pipeline.io.ll_wports[0].bits_wky.fflags.bits_wky.flags is invalid
@@ -252573,34 +252573,34 @@ circuit TestHarness :
     fp_pipeline.io.wb_valids[1] is invalid
     fp_pipeline.io.wb_pdsts[0] is invalid
     fp_pipeline.io.wb_pdsts[1] is invalid
-    inst decode_units_0 aof DecodeUnit
+    inst decode_units_0 of DecodeUnit
     decode_units_0.clock_wky <= clock_wky
     decode_units_0.reset_wky <= reset_wky
-    inst dec_brmask_logic aof BranchMaskGenerationLogic
+    inst dec_brmask_logic of BranchMaskGenerationLogic
     dec_brmask_logic.clock_wky <= clock_wky
     dec_brmask_logic.reset_wky <= reset_wky
-    inst rename_stage aof RenameStage
+    inst rename_stage of RenameStage
     rename_stage.clock_wky <= clock_wky
     rename_stage.reset_wky <= reset_wky
-    inst fp_rename_stage aof RenameStage_1
+    inst fp_rename_stage of RenameStage_1
     fp_rename_stage.clock_wky <= clock_wky
     fp_rename_stage.reset_wky <= reset_wky
-    inst pred_rename_stage aof PredRenameStage
+    inst pred_rename_stage of PredRenameStage
     pred_rename_stage.clock_wky <= clock_wky
     pred_rename_stage.reset_wky <= reset_wky
-    inst mem_issue_unit aof IssueUnitCollapsing_1
+    inst mem_issue_unit of IssueUnitCollapsing_1
     mem_issue_unit.clock_wky <= clock_wky
     mem_issue_unit.reset_wky <= reset_wky
-    inst int_issue_unit aof IssueUnitCollapsing_2
+    inst int_issue_unit of IssueUnitCollapsing_2
     int_issue_unit.clock_wky <= clock_wky
     int_issue_unit.reset_wky <= reset_wky
-    inst dispatcher aof BasicDispatcher
+    inst dispatcher of BasicDispatcher
     dispatcher.clock_wky <= clock_wky
     dispatcher.reset_wky <= reset_wky
-    inst iregfile aof RegisterFileSynthesizable_1
+    inst iregfile of RegisterFileSynthesizable_1
     iregfile.clock_wky <= clock_wky
     iregfile.reset_wky <= reset_wky
-    inst pregfile aof RegisterFileSynthesizable_2
+    inst pregfile of RegisterFileSynthesizable_2
     pregfile.clock_wky <= clock_wky
     pregfile.reset_wky <= reset_wky
     pregfile.io.write_ports[0].bits_wky.data is invalid
@@ -252610,13 +252610,13 @@ circuit TestHarness :
     pregfile.io.read_ports[0].addr is invalid
     pregfile.io.read_ports[1].data is invalid
     pregfile.io.read_ports[1].addr is invalid
-    inst ll_wbarb aof Arbiter_18
+    inst ll_wbarb of Arbiter_18
     ll_wbarb.clock_wky <= clock_wky
     ll_wbarb.reset_wky <= reset_wky
-    inst iregister_read aof RegisterRead_1
+    inst iregister_read of RegisterRead_1
     iregister_read.clock_wky <= clock_wky
     iregister_read.reset_wky <= reset_wky
-    inst rob aof Rob
+    inst rob of Rob
     rob.clock_wky <= clock_wky
     rob.reset_wky <= reset_wky
     wire int_iss_wakeups : {valid : UInt<1>, bits_wky : {uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, data : UInt<64>, predicated : UInt<1>, fflags : {valid : UInt<1>, bits_wky : {uop : {uopc : UInt<7>, inst_wky : UInt<32>, debug_inst : UInt<32>, is_rvc : UInt<1>, debug_pc : UInt<40>, iq_type : UInt<3>, fu_code : UInt<10>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, iw_state : UInt<2>, iw_p1_poisoned : UInt<1>, iw_p2_poisoned : UInt<1>, is_br : UInt<1>, is_jalr : UInt<1>, is_jal : UInt<1>, is_sfb : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, ftq_idx : UInt<4>, edge_inst : UInt<1>, pc_lob : UInt<6>, taken : UInt<1>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<5>, ldq_idx : UInt<3>, stq_idx : UInt<3>, rxq_idx : UInt<2>, pdst : UInt<6>, prs1 : UInt<6>, prs2 : UInt<6>, prs3 : UInt<6>, ppred : UInt<4>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, ppred_busy : UInt<1>, stale_pdst : UInt<6>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<5>, mem_size : UInt<2>, mem_signed : UInt<1>, is_fence : UInt<1>, is_fencei : UInt<1>, is_amo : UInt<1>, uses_ldq : UInt<1>, uses_stq : UInt<1>, is_sys_pc2epc : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst_is_rs1 : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_pf_if : UInt<1>, xcpt_ae_if : UInt<1>, xcpt_ma_if : UInt<1>, bp_debug_if : UInt<1>, bp_xcpt_if : UInt<1>, debug_fsrc : UInt<2>, debug_tsrc : UInt<2>}, flags : UInt<5>}}}}[3]
@@ -253374,7 +253374,7 @@ circuit TestHarness :
     hits_1 is invalid
     wire hits_2 : UInt<1>[6]
     hits_2 is invalid
-    inst csr aof CSRFile
+    inst csr of CSRFile
     csr.clock_wky <= clock_wky
     csr.reset_wky <= reset_wky
     csr.io.inst_wky[0] is invalid
@@ -254034,7 +254034,7 @@ circuit TestHarness :
     wire jmp_pc_req : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<4>}
     wire xcpt_pc_req : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<4>}
     wire flush_pc_req : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<4>}
-    inst ftq_arb aof Arbiter_19
+    inst ftq_arb of Arbiter_19
     ftq_arb.clock_wky <= clock_wky
     ftq_arb.reset_wky <= reset_wky
     ftq_arb.io.in_wky[0].bits_wky <= flush_pc_req.bits_wky
@@ -262804,7 +262804,7 @@ circuit TestHarness :
     _WIRE.u <= _T_23
     node _T_24 = bits(_WIRE_1, 33, 14)
     _WIRE.ppn <= _T_24
-    inst barrier aof OptimizationBarrier_39
+    inst barrier of OptimizationBarrier_39
     barrier.io is invalid
     barrier.clock_wky <= clock_wky
     barrier.reset_wky <= reset_wky
@@ -262831,7 +262831,7 @@ circuit TestHarness :
     node _T_37 = cat(mpu_ppn[0], lo_2)
     wire mpu_physaddr : UInt<40>[1]
     mpu_physaddr[0] <= _T_37
-    inst pmp_0 aof PMPChecker_1
+    inst pmp_0 of PMPChecker_1
     pmp_0.clock_wky <= clock_wky
     pmp_0.reset_wky <= reset_wky
     pmp_0.io.addr <= mpu_physaddr[0]
@@ -263769,7 +263769,7 @@ circuit TestHarness :
     _WIRE_12.u <= _T_801
     node _T_802 = bits(_WIRE_13, 33, 14)
     _WIRE_12.ppn <= _T_802
-    inst barrier_1 aof OptimizationBarrier_40
+    inst barrier_1 of OptimizationBarrier_40
     barrier_1.io is invalid
     barrier_1.clock_wky <= clock_wky
     barrier_1.reset_wky <= reset_wky
@@ -263808,7 +263808,7 @@ circuit TestHarness :
     _WIRE_14.u <= _T_817
     node _T_818 = bits(_WIRE_15, 33, 14)
     _WIRE_14.ppn <= _T_818
-    inst barrier_2 aof OptimizationBarrier_41
+    inst barrier_2 of OptimizationBarrier_41
     barrier_2.io is invalid
     barrier_2.clock_wky <= clock_wky
     barrier_2.reset_wky <= reset_wky
@@ -263846,7 +263846,7 @@ circuit TestHarness :
     _WIRE_16.u <= _T_832
     node _T_833 = bits(_WIRE_17, 33, 14)
     _WIRE_16.ppn <= _T_833
-    inst barrier_3 aof OptimizationBarrier_42
+    inst barrier_3 of OptimizationBarrier_42
     barrier_3.io is invalid
     barrier_3.clock_wky <= clock_wky
     barrier_3.reset_wky <= reset_wky
@@ -263897,7 +263897,7 @@ circuit TestHarness :
     _WIRE_18.u <= _T_856
     node _T_857 = bits(_WIRE_19, 33, 14)
     _WIRE_18.ppn <= _T_857
-    inst barrier_4 aof OptimizationBarrier_43
+    inst barrier_4 of OptimizationBarrier_43
     barrier_4.io is invalid
     barrier_4.clock_wky <= clock_wky
     barrier_4.reset_wky <= reset_wky
@@ -263948,7 +263948,7 @@ circuit TestHarness :
     _WIRE_20.u <= _T_880
     node _T_881 = bits(_WIRE_21, 33, 14)
     _WIRE_20.ppn <= _T_881
-    inst barrier_5 aof OptimizationBarrier_44
+    inst barrier_5 of OptimizationBarrier_44
     barrier_5.io is invalid
     barrier_5.clock_wky <= clock_wky
     barrier_5.reset_wky <= reset_wky
@@ -263999,7 +263999,7 @@ circuit TestHarness :
     _WIRE_22.u <= _T_904
     node _T_905 = bits(_WIRE_23, 33, 14)
     _WIRE_22.ppn <= _T_905
-    inst barrier_6 aof OptimizationBarrier_45
+    inst barrier_6 of OptimizationBarrier_45
     barrier_6.io is invalid
     barrier_6.clock_wky <= clock_wky
     barrier_6.reset_wky <= reset_wky
@@ -264050,7 +264050,7 @@ circuit TestHarness :
     _WIRE_24.u <= _T_928
     node _T_929 = bits(_WIRE_25, 33, 14)
     _WIRE_24.ppn <= _T_929
-    inst barrier_7 aof OptimizationBarrier_46
+    inst barrier_7 of OptimizationBarrier_46
     barrier_7.io is invalid
     barrier_7.clock_wky <= clock_wky
     barrier_7.reset_wky <= reset_wky
@@ -264361,7 +264361,7 @@ circuit TestHarness :
     _WIRE_28.u <= _T_1014
     node _T_1015 = bits(_WIRE_29, 33, 14)
     _WIRE_28.ppn <= _T_1015
-    inst barrier_8 aof OptimizationBarrier_47
+    inst barrier_8 of OptimizationBarrier_47
     barrier_8.io is invalid
     barrier_8.clock_wky <= clock_wky
     barrier_8.reset_wky <= reset_wky
@@ -264400,7 +264400,7 @@ circuit TestHarness :
     _WIRE_30.u <= _T_1030
     node _T_1031 = bits(_WIRE_31, 33, 14)
     _WIRE_30.ppn <= _T_1031
-    inst barrier_9 aof OptimizationBarrier_48
+    inst barrier_9 of OptimizationBarrier_48
     barrier_9.io is invalid
     barrier_9.clock_wky <= clock_wky
     barrier_9.reset_wky <= reset_wky
@@ -264438,7 +264438,7 @@ circuit TestHarness :
     _WIRE_32.u <= _T_1045
     node _T_1046 = bits(_WIRE_33, 33, 14)
     _WIRE_32.ppn <= _T_1046
-    inst barrier_10 aof OptimizationBarrier_49
+    inst barrier_10 of OptimizationBarrier_49
     barrier_10.io is invalid
     barrier_10.clock_wky <= clock_wky
     barrier_10.reset_wky <= reset_wky
@@ -264476,7 +264476,7 @@ circuit TestHarness :
     _WIRE_34.u <= _T_1060
     node _T_1061 = bits(_WIRE_35, 33, 14)
     _WIRE_34.ppn <= _T_1061
-    inst barrier_11 aof OptimizationBarrier_50
+    inst barrier_11 of OptimizationBarrier_50
     barrier_11.io is invalid
     barrier_11.clock_wky <= clock_wky
     barrier_11.reset_wky <= reset_wky
@@ -264514,7 +264514,7 @@ circuit TestHarness :
     _WIRE_36.u <= _T_1075
     node _T_1076 = bits(_WIRE_37, 33, 14)
     _WIRE_36.ppn <= _T_1076
-    inst barrier_12 aof OptimizationBarrier_51
+    inst barrier_12 of OptimizationBarrier_51
     barrier_12.io is invalid
     barrier_12.clock_wky <= clock_wky
     barrier_12.reset_wky <= reset_wky
@@ -264552,7 +264552,7 @@ circuit TestHarness :
     _WIRE_38.u <= _T_1090
     node _T_1091 = bits(_WIRE_39, 33, 14)
     _WIRE_38.ppn <= _T_1091
-    inst barrier_13 aof OptimizationBarrier_52
+    inst barrier_13 of OptimizationBarrier_52
     barrier_13.io is invalid
     barrier_13.clock_wky <= clock_wky
     barrier_13.reset_wky <= reset_wky
@@ -264590,7 +264590,7 @@ circuit TestHarness :
     _WIRE_40.u <= _T_1105
     node _T_1106 = bits(_WIRE_41, 33, 14)
     _WIRE_40.ppn <= _T_1106
-    inst barrier_14 aof OptimizationBarrier_53
+    inst barrier_14 of OptimizationBarrier_53
     barrier_14.io is invalid
     barrier_14.clock_wky <= clock_wky
     barrier_14.reset_wky <= reset_wky
@@ -264841,7 +264841,7 @@ circuit TestHarness :
     _WIRE_43.u <= _T_1121
     node _T_1122 = bits(_WIRE_44, 33, 14)
     _WIRE_43.ppn <= _T_1122
-    inst barrier_15 aof OptimizationBarrier_54
+    inst barrier_15 of OptimizationBarrier_54
     barrier_15.io is invalid
     barrier_15.clock_wky <= clock_wky
     barrier_15.reset_wky <= reset_wky
@@ -264880,7 +264880,7 @@ circuit TestHarness :
     _WIRE_45.u <= _T_1137
     node _T_1138 = bits(_WIRE_46, 33, 14)
     _WIRE_45.ppn <= _T_1138
-    inst barrier_16 aof OptimizationBarrier_55
+    inst barrier_16 of OptimizationBarrier_55
     barrier_16.io is invalid
     barrier_16.clock_wky <= clock_wky
     barrier_16.reset_wky <= reset_wky
@@ -264918,7 +264918,7 @@ circuit TestHarness :
     _WIRE_47.u <= _T_1152
     node _T_1153 = bits(_WIRE_48, 33, 14)
     _WIRE_47.ppn <= _T_1153
-    inst barrier_17 aof OptimizationBarrier_56
+    inst barrier_17 of OptimizationBarrier_56
     barrier_17.io is invalid
     barrier_17.clock_wky <= clock_wky
     barrier_17.reset_wky <= reset_wky
@@ -264956,7 +264956,7 @@ circuit TestHarness :
     _WIRE_49.u <= _T_1167
     node _T_1168 = bits(_WIRE_50, 33, 14)
     _WIRE_49.ppn <= _T_1168
-    inst barrier_18 aof OptimizationBarrier_57
+    inst barrier_18 of OptimizationBarrier_57
     barrier_18.io is invalid
     barrier_18.clock_wky <= clock_wky
     barrier_18.reset_wky <= reset_wky
@@ -264994,7 +264994,7 @@ circuit TestHarness :
     _WIRE_51.u <= _T_1182
     node _T_1183 = bits(_WIRE_52, 33, 14)
     _WIRE_51.ppn <= _T_1183
-    inst barrier_19 aof OptimizationBarrier_58
+    inst barrier_19 of OptimizationBarrier_58
     barrier_19.io is invalid
     barrier_19.clock_wky <= clock_wky
     barrier_19.reset_wky <= reset_wky
@@ -265032,7 +265032,7 @@ circuit TestHarness :
     _WIRE_53.u <= _T_1197
     node _T_1198 = bits(_WIRE_54, 33, 14)
     _WIRE_53.ppn <= _T_1198
-    inst barrier_20 aof OptimizationBarrier_59
+    inst barrier_20 of OptimizationBarrier_59
     barrier_20.io is invalid
     barrier_20.clock_wky <= clock_wky
     barrier_20.reset_wky <= reset_wky
@@ -267146,7 +267146,7 @@ circuit TestHarness :
     reg hella_data : {data : UInt<64>, mask : UInt<8>}, clock_wky 
     reg hella_paddr : UInt<32>, clock_wky 
     reg hella_xcpt : {ma : {ld : UInt<1>, st : UInt<1>}, pf : {ld : UInt<1>, st : UInt<1>}, ae : {ld : UInt<1>, st : UInt<1>}}, clock_wky 
-    inst dtlb aof NBDTLB
+    inst dtlb of NBDTLB
     dtlb.clock_wky <= clock_wky
     dtlb.reset_wky <= reset_wky
     io.ptw <- dtlb.io.ptw
@@ -275375,7 +275375,7 @@ circuit TestHarness :
       ldq[7].bits_wky.executed <= UInt<1>(1)
       skip
 }
-    inst forwarding_age_logic_0 aof ForwardingAgeLogic
+    inst forwarding_age_logic_0 of ForwardingAgeLogic
     forwarding_age_logic_0.clock_wky <= clock_wky
     forwarding_age_logic_0.reset_wky <= reset_wky
     node lo_lo = cat(ldst_addr_matches[0][1], ldst_addr_matches[0][0])
@@ -278913,7 +278913,7 @@ circuit TestHarness :
     reg state : UInt<3>, clock_wky with : (reset => (reset_wky, UInt<3>(0))) 
     wire l2_refill_wire : UInt<1>
     l2_refill_wire is invalid
-    inst arb aof Arbiter_20
+    inst arb of Arbiter_20
     arb.io is invalid
     arb.clock_wky <= clock_wky
     arb.reset_wky <= reset_wky
@@ -280324,7 +280324,7 @@ circuit TestHarness :
     wire next_state : UInt<3>
     next_state is invalid
     next_state <= state
-    inst state_barrier aof OptimizationBarrier_60
+    inst state_barrier of OptimizationBarrier_60
     state_barrier.io is invalid
     state_barrier.clock_wky <= clock_wky
     state_barrier.reset_wky <= reset_wky
@@ -280442,7 +280442,7 @@ circuit TestHarness :
     node _r_pte_T_10 = mux(_r_pte_T_4, pte, _r_pte_T_9)
     node _r_pte_T_11 = mux(_r_pte_T_1, s2_pte, _r_pte_T_10)
     node _r_pte_T_12 = mux(mem_resp_valid, res, _r_pte_T_11)
-    inst r_pte_barrier aof OptimizationBarrier_61
+    inst r_pte_barrier of OptimizationBarrier_61
     r_pte_barrier.io is invalid
     r_pte_barrier.clock_wky <= clock_wky
     r_pte_barrier.reset_wky <= reset_wky
@@ -280601,80 +280601,80 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst tlMasterXbar aof TLXbar_7
+    inst tlMasterXbar of TLXbar_7
     tlMasterXbar.clock_wky is invalid
     tlMasterXbar.reset_wky is invalid
     tlMasterXbar.auto is invalid
     tlMasterXbar.clock_wky <= clock_wky
     tlMasterXbar.reset_wky <= reset_wky
-    inst tlSlaveXbar aof TLXbar_8
+    inst tlSlaveXbar of TLXbar_8
     tlSlaveXbar.clock_wky is invalid
     tlSlaveXbar.reset_wky is invalid
     tlSlaveXbar.auto is invalid
     tlSlaveXbar.clock_wky <= clock_wky
     tlSlaveXbar.reset_wky <= reset_wky
-    inst intXbar aof IntXbar_1
+    inst intXbar of IntXbar_1
     intXbar.clock_wky is invalid
     intXbar.reset_wky is invalid
     intXbar.auto is invalid
     intXbar.clock_wky <= clock_wky
     intXbar.reset_wky <= reset_wky
-    inst broadcast aof BundleBridgeNexus_6
+    inst broadcast of BundleBridgeNexus_6
     broadcast.clock_wky is invalid
     broadcast.reset_wky is invalid
     broadcast.auto is invalid
     broadcast.clock_wky <= clock_wky
     broadcast.reset_wky <= reset_wky
-    inst broadcast_1 aof BundleBridgeNexus_7
+    inst broadcast_1 of BundleBridgeNexus_7
     broadcast_1.clock_wky is invalid
     broadcast_1.reset_wky is invalid
     broadcast_1.auto is invalid
     broadcast_1.clock_wky <= clock_wky
     broadcast_1.reset_wky <= reset_wky
-    inst broadcast_2 aof BundleBridgeNexus_8
+    inst broadcast_2 of BundleBridgeNexus_8
     broadcast_2.clock_wky is invalid
     broadcast_2.reset_wky is invalid
     broadcast_2.auto is invalid
     broadcast_2.clock_wky <= clock_wky
     broadcast_2.reset_wky <= reset_wky
-    inst nexus aof BundleBridgeNexus_9
+    inst nexus of BundleBridgeNexus_9
     nexus.clock_wky is invalid
     nexus.reset_wky is invalid
     nexus.auto is invalid
     nexus.clock_wky <= clock_wky
     nexus.reset_wky <= reset_wky
-    inst broadcast_3 aof BundleBridgeNexus_10
+    inst broadcast_3 of BundleBridgeNexus_10
     broadcast_3.clock_wky is invalid
     broadcast_3.reset_wky is invalid
     broadcast_3.auto is invalid
     broadcast_3.clock_wky <= clock_wky
     broadcast_3.reset_wky <= reset_wky
-    inst nexus_1 aof BundleBridgeNexus_11
+    inst nexus_1 of BundleBridgeNexus_11
     nexus_1.clock_wky is invalid
     nexus_1.reset_wky is invalid
     nexus_1.auto is invalid
     nexus_1.clock_wky <= clock_wky
     nexus_1.reset_wky <= reset_wky
-    inst broadcast_4 aof BundleBridgeNexus_12
+    inst broadcast_4 of BundleBridgeNexus_12
     broadcast_4.clock_wky is invalid
     broadcast_4.reset_wky is invalid
     broadcast_4.auto is invalid
     broadcast_4.clock_wky <= clock_wky
     broadcast_4.reset_wky <= reset_wky
-    inst trace aof BundleBridgeNexus_13
+    inst trace of BundleBridgeNexus_13
     trace.clock_wky is invalid
     trace.reset_wky is invalid
     trace.auto is invalid
     trace.clock_wky <= clock_wky
     trace.reset_wky <= reset_wky
-    inst dcache aof BoomNonBlockingDCache
+    inst dcache of BoomNonBlockingDCache
     dcache.clock_wky is invalid
     dcache.reset_wky is invalid
     dcache.auto is invalid
     dcache.io is invalid
     dcache.clock_wky <= clock_wky
     dcache.reset_wky <= reset_wky
-    inst frontend aof BoomFrontend
+    inst frontend of BoomFrontend
     frontend.clock_wky is invalid
     frontend.reset_wky is invalid
     frontend.auto is invalid
@@ -280788,10 +280788,10 @@ circuit TestHarness :
     auto.wfi_out <- bundleOut_0_10
     auto.broadcast_out <- broadcast_3.auto.out_wky
     auto.trace_out <- trace.auto.out_wky
-    inst core aof BoomCore
+    inst core of BoomCore
     core.clock_wky <= clock_wky
     core.reset_wky <= reset_wky
-    inst lsu aof LSU
+    inst lsu of LSU
     lsu.clock_wky <= clock_wky
     lsu.reset_wky <= reset_wky
     bundleOut_0_10[0] <= UInt<1>(0)
@@ -280910,14 +280910,14 @@ circuit TestHarness :
     core.io.rocc.cmd.bits_wky.inst_wky.funct is invalid
     core.io.rocc.cmd.valid is invalid
     core.io.rocc.cmd.ready is invalid
-    inst ptw aof PTW
+    inst ptw of PTW
     ptw.clock_wky <= clock_wky
     ptw.reset_wky <= reset_wky
     core.io.ptw <- ptw.io.dpath
     ptw.io.requestor[0] <- lsu.io.ptw
     ptw.io.requestor[1] <- frontend.io.ptw
     ptw.io.requestor[2] <- core.io.ptw_tlb
-    inst hellaCacheArb aof HellaCacheArbiter
+    inst hellaCacheArb of HellaCacheArbiter
     hellaCacheArb.clock_wky <= clock_wky
     hellaCacheArb.reset_wky <= reset_wky
     hellaCacheArb.io.requestor[0] <- ptw.io.mem
@@ -280937,7 +280937,7 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst boom_tile aof BoomTile
+    inst boom_tile of BoomTile
     boom_tile.clock_wky is invalid
     boom_tile.reset_wky is invalid
     boom_tile.auto is invalid
@@ -285296,7 +285296,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_76
+    inst plusarg_reader of plusarg_reader_76
     plusarg_reader.out_wky is invalid
     node _T_2537 = orr(inflight)
     node _T_2538 = eq(_T_2537, UInt<1>(0))
@@ -285587,7 +285587,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_77
+    inst plusarg_reader_1 of plusarg_reader_77
     plusarg_reader_1.out_wky is invalid
     node _T_2606 = orr(inflight_1)
     node _T_2607 = eq(_T_2606, UInt<1>(0))
@@ -286021,7 +286021,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<3>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip b : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<3>, address : UInt<32>, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}}, c : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<3>, address : UInt<32>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<3>, sink : UInt<2>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}, e : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {sink : UInt<2>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_38
+    inst monitor of TLMonitor_38
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.e.bits_wky.sink <= bundleIn_0.e.bits_wky.sink
@@ -286070,7 +286070,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_q aof Queue_25
+    inst bundleOut_0_a_q of Queue_25
     bundleOut_0_a_q.clock_wky <= clock_wky
     bundleOut_0_a_q.reset_wky <= reset_wky
     bundleOut_0_a_q.io.enq.valid <= bundleIn_0.a.valid
@@ -286084,7 +286084,7 @@ circuit TestHarness :
     bundleOut_0_a_q.io.enq.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     bundleIn_0.a.ready <= bundleOut_0_a_q.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_q.io.deq
-    inst bundleIn_0_d_q aof Queue_26
+    inst bundleIn_0_d_q of Queue_26
     bundleIn_0_d_q.clock_wky <= clock_wky
     bundleIn_0_d_q.reset_wky <= reset_wky
     bundleIn_0_d_q.io.enq.valid <= bundleOut_0.d.valid
@@ -286098,7 +286098,7 @@ circuit TestHarness :
     bundleIn_0_d_q.io.enq.bits_wky.opcode <= bundleOut_0.d.bits_wky.opcode
     bundleOut_0.d.ready <= bundleIn_0_d_q.io.enq.ready
     bundleIn_0.d <- bundleIn_0_d_q.io.deq
-    inst bundleIn_0_b_q aof Queue_27
+    inst bundleIn_0_b_q of Queue_27
     bundleIn_0_b_q.clock_wky <= clock_wky
     bundleIn_0_b_q.reset_wky <= reset_wky
     bundleIn_0_b_q.io.enq.valid <= bundleOut_0.b.valid
@@ -286112,7 +286112,7 @@ circuit TestHarness :
     bundleIn_0_b_q.io.enq.bits_wky.opcode <= bundleOut_0.b.bits_wky.opcode
     bundleOut_0.b.ready <= bundleIn_0_b_q.io.enq.ready
     bundleIn_0.b <- bundleIn_0_b_q.io.deq
-    inst bundleOut_0_c_q aof Queue_28
+    inst bundleOut_0_c_q of Queue_28
     bundleOut_0_c_q.clock_wky <= clock_wky
     bundleOut_0_c_q.reset_wky <= reset_wky
     bundleOut_0_c_q.io.enq.valid <= bundleIn_0.c.valid
@@ -286125,7 +286125,7 @@ circuit TestHarness :
     bundleOut_0_c_q.io.enq.bits_wky.opcode <= bundleIn_0.c.bits_wky.opcode
     bundleIn_0.c.ready <= bundleOut_0_c_q.io.enq.ready
     bundleOut_0.c <- bundleOut_0_c_q.io.deq
-    inst bundleOut_0_e_q aof Queue_29
+    inst bundleOut_0_e_q of Queue_29
     bundleOut_0_e_q.clock_wky <= clock_wky
     bundleOut_0_e_q.reset_wky <= reset_wky
     bundleOut_0_e_q.io.enq.valid <= bundleIn_0.e.valid
@@ -286163,7 +286163,7 @@ circuit TestHarness :
     input reset_wky : Reset
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = bits(io.d, 0, 0)
-    inst output_chain aof NonSyncResetSynchronizerPrimitiveShiftReg_d3
+    inst output_chain of NonSyncResetSynchronizerPrimitiveShiftReg_d3
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= reset_wky
     output_chain.io.d <= _output_T
@@ -286183,7 +286183,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst chain aof SynchronizerShiftReg_w1_d3
+    inst chain of SynchronizerShiftReg_w1_d3
     chain.clock_wky <= clock_wky
     chain.reset_wky <= reset_wky
     chain.io.d <= bundleIn_0.sync[0]
@@ -286270,7 +286270,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst reg_wky aof AsyncResetRegVec_w1_i0
+    inst reg_wky of AsyncResetRegVec_w1_i0
     reg_wky.io is invalid
     reg_wky.clock_wky <= clock_wky
     reg_wky.reset_wky <= reset_wky
@@ -286306,7 +286306,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst reg_wky aof AsyncResetRegVec_w1_i0_1
+    inst reg_wky of AsyncResetRegVec_w1_i0_1
     reg_wky.io is invalid
     reg_wky.clock_wky <= clock_wky
     reg_wky.reset_wky <= reset_wky
@@ -286342,7 +286342,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst reg_wky aof AsyncResetRegVec_w1_i0_2
+    inst reg_wky of AsyncResetRegVec_w1_i0_2
     reg_wky.io is invalid
     reg_wky.clock_wky <= clock_wky
     reg_wky.reset_wky <= reset_wky
@@ -286384,91 +286384,91 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst tile_reset_domain aof TileResetDomain
+    inst tile_reset_domain of TileResetDomain
     tile_reset_domain.auto is invalid
     tile_reset_domain.clock_wky is invalid
     tile_reset_domain.reset_wky is invalid
-    inst clockNode aof FixedClockBroadcast_6
+    inst clockNode of FixedClockBroadcast_6
     clockNode.auto is invalid
-    inst buffer aof TLBuffer_12
+    inst buffer of TLBuffer_12
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
     buffer.clock_wky <= childClock
     buffer.reset_wky <= childReset
-    inst buffer_1 aof TLBuffer_13
+    inst buffer_1 of TLBuffer_13
     buffer_1.clock_wky is invalid
     buffer_1.reset_wky is invalid
     buffer_1.auto is invalid
     buffer_1.clock_wky <= childClock
     buffer_1.reset_wky <= childReset
-    inst buffer_2 aof TLBuffer_14
+    inst buffer_2 of TLBuffer_14
     buffer_2.clock_wky is invalid
     buffer_2.reset_wky is invalid
     buffer_2.auto is invalid
     buffer_2.clock_wky <= childClock
     buffer_2.reset_wky <= childReset
-    inst buffer_3 aof TLBuffer_15
+    inst buffer_3 of TLBuffer_15
     buffer_3.clock_wky is invalid
     buffer_3.reset_wky is invalid
     buffer_3.auto is invalid
     buffer_3.clock_wky <= childClock
     buffer_3.reset_wky <= childReset
-    inst intsink aof IntSyncAsyncCrossingSink
+    inst intsink of IntSyncAsyncCrossingSink
     intsink.clock_wky is invalid
     intsink.reset_wky is invalid
     intsink.auto is invalid
     intsink.clock_wky <= childClock
     intsink.reset_wky <= childReset
-    inst intsink_1 aof IntSyncSyncCrossingSink
+    inst intsink_1 of IntSyncSyncCrossingSink
     intsink_1.clock_wky is invalid
     intsink_1.reset_wky is invalid
     intsink_1.auto is invalid
     intsink_1.clock_wky <= childClock
     intsink_1.reset_wky <= childReset
-    inst intsink_2 aof IntSyncSyncCrossingSink_1
+    inst intsink_2 of IntSyncSyncCrossingSink_1
     intsink_2.clock_wky is invalid
     intsink_2.reset_wky is invalid
     intsink_2.auto is invalid
     intsink_2.clock_wky <= childClock
     intsink_2.reset_wky <= childReset
-    inst intsink_3 aof IntSyncSyncCrossingSink_2
+    inst intsink_3 of IntSyncSyncCrossingSink_2
     intsink_3.clock_wky is invalid
     intsink_3.reset_wky is invalid
     intsink_3.auto is invalid
     intsink_3.clock_wky <= childClock
     intsink_3.reset_wky <= childReset
-    inst intsource aof IntSyncCrossingSource
+    inst intsource of IntSyncCrossingSource
     intsource.clock_wky is invalid
     intsource.reset_wky is invalid
     intsource.auto is invalid
     intsource.clock_wky <= childClock
     intsource.reset_wky <= childReset
-    inst intsource_1 aof IntSyncCrossingSource_1
+    inst intsource_1 of IntSyncCrossingSource_1
     intsource_1.clock_wky is invalid
     intsource_1.reset_wky is invalid
     intsource_1.auto is invalid
     intsource_1.clock_wky <= childClock
     intsource_1.reset_wky <= childReset
-    inst intsource_2 aof IntSyncCrossingSource_2
+    inst intsource_2 of IntSyncCrossingSource_2
     intsource_2.clock_wky is invalid
     intsource_2.reset_wky is invalid
     intsource_2.auto is invalid
     intsource_2.clock_wky <= childClock
     intsource_2.reset_wky <= childReset
-    inst intsource_3 aof IntSyncCrossingSource_3
+    inst intsource_3 of IntSyncCrossingSource_3
     intsource_3.clock_wky is invalid
     intsource_3.reset_wky is invalid
     intsource_3.auto is invalid
     intsource_3.clock_wky <= childClock
     intsource_3.reset_wky <= childReset
-    inst trace aof BundleBridgeNexus_14
+    inst trace of BundleBridgeNexus_14
     trace.clock_wky is invalid
     trace.reset_wky is invalid
     trace.auto is invalid
     trace.clock_wky <= childClock
     trace.reset_wky <= childReset
-    inst tracecore aof BundleBridgeNexus_15
+    inst tracecore of BundleBridgeNexus_15
     tracecore.clock_wky is invalid
     tracecore.reset_wky is invalid
     tracecore.auto is invalid
@@ -288114,7 +288114,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_78
+    inst plusarg_reader of plusarg_reader_78
     plusarg_reader.out_wky is invalid
     node _T_665 = orr(inflight)
     node _T_666 = eq(_T_665, UInt<1>(0))
@@ -288445,7 +288445,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_79
+    inst plusarg_reader_1 of plusarg_reader_79
     plusarg_reader_1.out_wky is invalid
     node _T_734 = orr(inflight_1)
     node _T_735 = eq(_T_734, UInt<1>(0))
@@ -288594,7 +288594,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<9>, address : UInt<28>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<9>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_39
+    inst monitor of TLMonitor_39
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -288627,7 +288627,7 @@ circuit TestHarness :
     auto.int_out_0 <- io_harts_0
     auto.int_out_1 <- io_harts_1
     io_devices_0 <- auto.int_in
-    inst gateways_gateway aof LevelGateway
+    inst gateways_gateway of LevelGateway
     gateways_gateway.io is invalid
     gateways_gateway.clock_wky <= clock_wky
     gateways_gateway.reset_wky <= reset_wky
@@ -288651,7 +288651,7 @@ circuit TestHarness :
     enableVec0[0] <= _enableVec0_T
     enableVec0[1] <= _enableVec0_T_1
     reg maxDevs : UInt<1>[2], clock_wky 
-    inst fanin aof PLICFanIn
+    inst fanin of PLICFanIn
     fanin.io is invalid
     fanin.clock_wky <= clock_wky
     fanin.reset_wky <= reset_wky
@@ -288663,7 +288663,7 @@ circuit TestHarness :
     bundleOut_0_0_REG <= fanin.io.max
     node _bundleOut_0_0_T = gt(bundleOut_0_0_REG, threshold[0])
     io_harts_0[0] <= _bundleOut_0_0_T
-    inst fanin_1 aof PLICFanIn_1
+    inst fanin_1 of PLICFanIn_1
     fanin_1.io is invalid
     fanin_1.clock_wky <= clock_wky
     fanin_1.reset_wky <= reset_wky
@@ -288753,7 +288753,7 @@ circuit TestHarness :
     wire out_front : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {read : UInt<1>, index : UInt<23>, data : UInt<64>, mask : UInt<8>, extra : {tlrr_extra : {source : UInt<9>, size : UInt<2>}}}}
     out_front is invalid
     out_front.bits_wky <- in_wky.bits_wky
-    inst out_back aof Queue_30
+    inst out_back of Queue_30
     out_back.clock_wky <= clock_wky
     out_back.reset_wky <= reset_wky
     out_back.io.enq.valid <= out_front.valid
@@ -290048,7 +290048,7 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst plic aof TLPLIC
+    inst plic of TLPLIC
     plic.clock_wky is invalid
     plic.reset_wky is invalid
     plic.auto is invalid
@@ -291617,7 +291617,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_80
+    inst plusarg_reader of plusarg_reader_80
     plusarg_reader.out_wky is invalid
     node _T_658 = orr(inflight)
     node _T_659 = eq(_T_658, UInt<1>(0))
@@ -291935,7 +291935,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_81
+    inst plusarg_reader_1 of plusarg_reader_81
     plusarg_reader_1.out_wky is invalid
     node _T_722 = orr(inflight_1)
     node _T_723 = eq(_T_722, UInt<1>(0))
@@ -291974,7 +291974,7 @@ circuit TestHarness :
     io is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<9>, address : UInt<26>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<9>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_40
+    inst monitor of TLMonitor_40
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -294517,7 +294517,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_82
+    inst plusarg_reader of plusarg_reader_82
     plusarg_reader.out_wky is invalid
     node _T_591 = orr(inflight)
     node _T_592 = eq(_T_591, UInt<1>(0))
@@ -294835,7 +294835,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_83
+    inst plusarg_reader_1 of plusarg_reader_83
     plusarg_reader_1.out_wky is invalid
     node _T_655 = orr(inflight_1)
     node _T_656 = eq(_T_655, UInt<1>(0))
@@ -294872,7 +294872,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<1>, address : UInt<9>, user : {}, echo : {}, mask : UInt<4>, data : UInt<32>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<1>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<32>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_41
+    inst monitor of TLMonitor_41
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -297608,7 +297608,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_84
+    inst plusarg_reader of plusarg_reader_84
     plusarg_reader.out_wky is invalid
     node _T_651 = orr(inflight)
     node _T_652 = eq(_T_651, UInt<1>(0))
@@ -297926,7 +297926,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_85
+    inst plusarg_reader_1 of plusarg_reader_85
     plusarg_reader_1.out_wky is invalid
     node _T_715 = orr(inflight_1)
     node _T_716 = eq(_T_715, UInt<1>(0))
@@ -297967,7 +297967,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<1>, address : UInt<7>, user : {}, echo : {}, mask : UInt<4>, data : UInt<32>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<1>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<32>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_42
+    inst monitor of TLMonitor_42
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -300813,7 +300813,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_86
+    inst plusarg_reader of plusarg_reader_86
     plusarg_reader.out_wky is invalid
     node _T_891 = orr(inflight)
     node _T_892 = eq(_T_891, UInt<1>(0))
@@ -301131,7 +301131,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_87
+    inst plusarg_reader_1 of plusarg_reader_87
     plusarg_reader_1.out_wky is invalid
     node _T_955 = orr(inflight_1)
     node _T_956 = eq(_T_955, UInt<1>(0))
@@ -301170,7 +301170,7 @@ circuit TestHarness :
     io is invalid
     wire in_wky : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<1>, address : UInt<9>, user : {}, echo : {}, mask : UInt<4>, data : UInt<32>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<1>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<32>, corrupt : UInt<1>}}}
     in_wky is invalid
-    inst monitor aof TLMonitor_43
+    inst monitor of TLMonitor_43
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= in_wky.d.bits_wky.corrupt
@@ -302931,7 +302931,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_88
+    inst plusarg_reader of plusarg_reader_88
     plusarg_reader.out_wky is invalid
     node _T_600 = orr(inflight)
     node _T_601 = eq(_T_600, UInt<1>(0))
@@ -303249,7 +303249,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_89
+    inst plusarg_reader_1 of plusarg_reader_89
     plusarg_reader_1.out_wky is invalid
     node _T_664 = orr(inflight_1)
     node _T_665 = eq(_T_664, UInt<1>(0))
@@ -303286,7 +303286,7 @@ circuit TestHarness :
     auto is invalid
     wire in_wky : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<1>, address : UInt<128>, user : {}, echo : {}, mask : UInt<4>, data : UInt<32>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<1>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<32>, corrupt : UInt<1>}}}
     in_wky is invalid
-    inst monitor aof TLMonitor_44
+    inst monitor of TLMonitor_44
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= in_wky.d.bits_wky.corrupt
@@ -303726,14 +303726,14 @@ circuit TestHarness :
     reset_wky is invalid
     auto is invalid
     io is invalid
-    inst bar aof TLBusBypassBar
+    inst bar of TLBusBypassBar
     bar.clock_wky is invalid
     bar.reset_wky is invalid
     bar.auto is invalid
     bar.io is invalid
     bar.clock_wky <= clock_wky
     bar.reset_wky <= reset_wky
-    inst error aof TLError_1
+    inst error of TLError_1
     error.clock_wky is invalid
     error.reset_wky is invalid
     error.auto is invalid
@@ -305488,7 +305488,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_90
+    inst plusarg_reader of plusarg_reader_90
     plusarg_reader.out_wky is invalid
     node _T_898 = orr(inflight)
     node _T_899 = eq(_T_898, UInt<1>(0))
@@ -305819,7 +305819,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_91
+    inst plusarg_reader_1 of plusarg_reader_91
     plusarg_reader_1.out_wky is invalid
     node _T_967 = orr(inflight_1)
     node _T_968 = eq(_T_967, UInt<1>(0))
@@ -305865,7 +305865,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -305890,7 +305890,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_1
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_1
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -305901,7 +305901,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid_0 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_1
+    inst io_out_source_valid_0 of AsyncResetSynchronizerShiftReg_w1_d3_i0_1
     io_out_source_valid_0.clock_wky <= clock_wky
     io_out_source_valid_0.reset_wky <= reset_wky
     io_out_source_valid_0.io.d <= io.in_wky
@@ -305926,7 +305926,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_2
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_2
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -305937,7 +305937,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid_1 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_2
+    inst io_out_source_valid_1 of AsyncResetSynchronizerShiftReg_w1_d3_i0_2
     io_out_source_valid_1.clock_wky <= clock_wky
     io_out_source_valid_1.reset_wky <= reset_wky
     io_out_source_valid_1.io.d <= io.in_wky
@@ -305962,7 +305962,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_3
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_3
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -305973,7 +305973,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_extend aof AsyncResetSynchronizerShiftReg_w1_d3_i0_3
+    inst io_out_sink_extend of AsyncResetSynchronizerShiftReg_w1_d3_i0_3
     io_out_sink_extend.clock_wky <= clock_wky
     io_out_sink_extend.reset_wky <= reset_wky
     io_out_sink_extend.io.d <= io.in_wky
@@ -305998,7 +305998,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_4
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_4
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306009,7 +306009,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid aof AsyncResetSynchronizerShiftReg_w1_d3_i0_4
+    inst io_out_sink_valid of AsyncResetSynchronizerShiftReg_w1_d3_i0_4
     io_out_sink_valid.clock_wky <= clock_wky
     io_out_sink_valid.reset_wky <= reset_wky
     io_out_sink_valid.io.d <= io.in_wky
@@ -306035,7 +306035,7 @@ circuit TestHarness :
     widx_incremented <= _widx_incremented_T_2
     node _widx_T_3 = shr(widx_incremented, 1)
     node widx = xor(widx_incremented, _widx_T_3)
-    inst ridx_ridx_gray aof AsyncResetSynchronizerShiftReg_w1_d3_i0
+    inst ridx_ridx_gray of AsyncResetSynchronizerShiftReg_w1_d3_i0
     ridx_ridx_gray.clock_wky <= clock_wky
     ridx_ridx_gray.reset_wky <= reset_wky
     ridx_ridx_gray.io.d <= io.async.ridx
@@ -306074,10 +306074,10 @@ circuit TestHarness :
     io.async.mem[0].size <= mem[0].size
     io.async.mem[0].param <= mem[0].param
     io.async.mem[0].opcode <= mem[0].opcode
-    inst source_valid_0 aof AsyncValidSync
-    inst source_valid_1 aof AsyncValidSync_1
-    inst sink_extend aof AsyncValidSync_2
-    inst sink_valid aof AsyncValidSync_3
+    inst source_valid_0 of AsyncValidSync
+    inst source_valid_1 of AsyncValidSync_1
+    inst sink_extend of AsyncValidSync_2
+    inst sink_valid of AsyncValidSync_3
     node _source_valid_0_reset_T = asUInt(reset_wky)
     node _source_valid_0_reset_T_1 = eq(io.async.safe.sink_reset_n, UInt<1>(0))
     node _source_valid_0_reset_T_2 = or(_source_valid_0_reset_T, _source_valid_0_reset_T_1)
@@ -306126,7 +306126,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_5
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_5
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306162,7 +306162,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_6
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_6
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306173,7 +306173,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid_0 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_6
+    inst io_out_sink_valid_0 of AsyncResetSynchronizerShiftReg_w1_d3_i0_6
     io_out_sink_valid_0.clock_wky <= clock_wky
     io_out_sink_valid_0.reset_wky <= reset_wky
     io_out_sink_valid_0.io.d <= io.in_wky
@@ -306198,7 +306198,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_7
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_7
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306209,7 +306209,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid_1 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_7
+    inst io_out_sink_valid_1 of AsyncResetSynchronizerShiftReg_w1_d3_i0_7
     io_out_sink_valid_1.clock_wky <= clock_wky
     io_out_sink_valid_1.reset_wky <= reset_wky
     io_out_sink_valid_1.io.d <= io.in_wky
@@ -306234,7 +306234,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_8
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_8
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306245,7 +306245,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_extend aof AsyncResetSynchronizerShiftReg_w1_d3_i0_8
+    inst io_out_source_extend of AsyncResetSynchronizerShiftReg_w1_d3_i0_8
     io_out_source_extend.clock_wky <= clock_wky
     io_out_source_extend.reset_wky <= reset_wky
     io_out_source_extend.io.d <= io.in_wky
@@ -306270,7 +306270,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_9
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_9
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306281,7 +306281,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid aof AsyncResetSynchronizerShiftReg_w1_d3_i0_9
+    inst io_out_source_valid of AsyncResetSynchronizerShiftReg_w1_d3_i0_9
     io_out_source_valid.clock_wky <= clock_wky
     io_out_source_valid.reset_wky <= reset_wky
     io_out_source_valid.io.d <= io.in_wky
@@ -306306,7 +306306,7 @@ circuit TestHarness :
     ridx_incremented <= _ridx_incremented_T_2
     node _ridx_T_3 = shr(ridx_incremented, 1)
     node ridx = xor(ridx_incremented, _ridx_T_3)
-    inst widx_widx_gray aof AsyncResetSynchronizerShiftReg_w1_d3_i0_5
+    inst widx_widx_gray of AsyncResetSynchronizerShiftReg_w1_d3_i0_5
     widx_widx_gray.clock_wky <= clock_wky
     widx_widx_gray.reset_wky <= reset_wky
     widx_widx_gray.io.d <= io.async.widx
@@ -306314,7 +306314,7 @@ circuit TestHarness :
     widx <= widx_widx_gray.io.q
     node _valid_T = neq(ridx, widx)
     node valid = and(source_ready, _valid_T)
-    inst io_deq_bits_deq_bits_reg aof ClockCrossingReg_w43
+    inst io_deq_bits_deq_bits_reg of ClockCrossingReg_w43
     io_deq_bits_deq_bits_reg.clock_wky <= clock_wky
     io_deq_bits_deq_bits_reg.reset_wky <= reset_wky
     node io_deq_bits_deq_bits_reg_io_d_lo_lo = cat(io.async.mem[UInt<1>(0)].data, io.async.mem[UInt<1>(0)].corrupt)
@@ -306362,10 +306362,10 @@ circuit TestHarness :
     reg ridx_gray : UInt<1>, clock_wky with : (reset => (_ridx_reg_T, UInt<1>(0))) 
     ridx_gray <= ridx
     io.async.ridx <= ridx_gray
-    inst sink_valid_0 aof AsyncValidSync_4
-    inst sink_valid_1 aof AsyncValidSync_5
-    inst source_extend aof AsyncValidSync_6
-    inst source_valid aof AsyncValidSync_7
+    inst sink_valid_0 of AsyncValidSync_4
+    inst sink_valid_1 of AsyncValidSync_5
+    inst source_extend of AsyncValidSync_6
+    inst source_valid of AsyncValidSync_7
     node _sink_valid_0_reset_T = asUInt(reset_wky)
     node _sink_valid_0_reset_T_1 = eq(io.async.safe.source_reset_n, UInt<1>(0))
     node _sink_valid_0_reset_T_2 = or(_sink_valid_0_reset_T, _sink_valid_0_reset_T_1)
@@ -306405,7 +306405,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<1>, address : UInt<9>, user : {}, echo : {}, mask : UInt<4>, data : UInt<32>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<1>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<32>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_45
+    inst monitor of TLMonitor_45
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -306432,14 +306432,14 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_source aof AsyncQueueSource
+    inst bundleOut_0_a_source of AsyncQueueSource
     bundleOut_0_a_source.clock_wky <= clock_wky
     bundleOut_0_a_source.reset_wky <= reset_wky
     bundleOut_0_a_source.io.enq.bits_wky <- bundleIn_0.a.bits_wky
     bundleOut_0_a_source.io.enq.valid <= bundleIn_0.a.valid
     bundleIn_0.a.ready <= bundleOut_0_a_source.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_source.io.async
-    inst bundleIn_0_d_sink aof AsyncQueueSink
+    inst bundleIn_0_d_sink of AsyncQueueSink
     bundleIn_0_d_sink.clock_wky <= clock_wky
     bundleIn_0_d_sink.reset_wky <= reset_wky
     bundleOut_0.d.safe.sink_reset_n <= bundleIn_0_d_sink.io.async.safe.sink_reset_n
@@ -306496,7 +306496,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_10
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_10
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306521,7 +306521,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_11
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_11
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306546,7 +306546,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_12
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_12
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306557,7 +306557,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid_0 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_12
+    inst io_out_source_valid_0 of AsyncResetSynchronizerShiftReg_w1_d3_i0_12
     io_out_source_valid_0.clock_wky <= clock_wky
     io_out_source_valid_0.reset_wky <= reset_wky
     io_out_source_valid_0.io.d <= io.in_wky
@@ -306582,7 +306582,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_13
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_13
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306593,7 +306593,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid_1 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_13
+    inst io_out_source_valid_1 of AsyncResetSynchronizerShiftReg_w1_d3_i0_13
     io_out_source_valid_1.clock_wky <= clock_wky
     io_out_source_valid_1.reset_wky <= reset_wky
     io_out_source_valid_1.io.d <= io.in_wky
@@ -306618,7 +306618,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_14
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_14
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306629,7 +306629,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_extend aof AsyncResetSynchronizerShiftReg_w1_d3_i0_14
+    inst io_out_sink_extend of AsyncResetSynchronizerShiftReg_w1_d3_i0_14
     io_out_sink_extend.clock_wky <= clock_wky
     io_out_sink_extend.reset_wky <= reset_wky
     io_out_sink_extend.io.d <= io.in_wky
@@ -306654,7 +306654,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_15
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_15
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -306665,7 +306665,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid aof AsyncResetSynchronizerShiftReg_w1_d3_i0_15
+    inst io_out_sink_valid of AsyncResetSynchronizerShiftReg_w1_d3_i0_15
     io_out_sink_valid.clock_wky <= clock_wky
     io_out_sink_valid.reset_wky <= reset_wky
     io_out_sink_valid.io.d <= io.in_wky
@@ -306691,7 +306691,7 @@ circuit TestHarness :
     widx_incremented <= _widx_incremented_T_2
     node _widx_T_3 = shr(widx_incremented, 1)
     node widx = xor(widx_incremented, _widx_T_3)
-    inst ridx_ridx_gray aof AsyncResetSynchronizerShiftReg_w1_d3_i0_11
+    inst ridx_ridx_gray of AsyncResetSynchronizerShiftReg_w1_d3_i0_11
     ridx_ridx_gray.clock_wky <= clock_wky
     ridx_ridx_gray.reset_wky <= reset_wky
     ridx_ridx_gray.io.d <= io.async.ridx
@@ -306726,10 +306726,10 @@ circuit TestHarness :
     io.async.mem[0].ackhavereset <= mem[0].ackhavereset
     io.async.mem[0].hartsel <= mem[0].hartsel
     io.async.mem[0].resumereq <= mem[0].resumereq
-    inst source_valid_0 aof AsyncValidSync_8
-    inst source_valid_1 aof AsyncValidSync_9
-    inst sink_extend aof AsyncValidSync_10
-    inst sink_valid aof AsyncValidSync_11
+    inst source_valid_0 of AsyncValidSync_8
+    inst source_valid_1 of AsyncValidSync_9
+    inst sink_extend of AsyncValidSync_10
+    inst sink_valid of AsyncValidSync_11
     node _source_valid_0_reset_T = asUInt(reset_wky)
     node _source_valid_0_reset_T_1 = eq(io.async.safe.sink_reset_n, UInt<1>(0))
     node _source_valid_0_reset_T_2 = or(_source_valid_0_reset_T, _source_valid_0_reset_T_1)
@@ -306774,40 +306774,40 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst dmiXbar aof TLXbar_9
+    inst dmiXbar of TLXbar_9
     dmiXbar.clock_wky is invalid
     dmiXbar.reset_wky is invalid
     dmiXbar.auto is invalid
     dmiXbar.clock_wky <= childClock
     dmiXbar.reset_wky <= childReset
-    inst dmi2tl aof DMIToTL
+    inst dmi2tl of DMIToTL
     dmi2tl.clock_wky is invalid
     dmi2tl.reset_wky is invalid
     dmi2tl.auto is invalid
     dmi2tl.io is invalid
     dmi2tl.clock_wky <= childClock
     dmi2tl.reset_wky <= childReset
-    inst dmOuter aof TLDebugModuleOuter
+    inst dmOuter of TLDebugModuleOuter
     dmOuter.clock_wky is invalid
     dmOuter.reset_wky is invalid
     dmOuter.auto is invalid
     dmOuter.io is invalid
     dmOuter.clock_wky <= childClock
     dmOuter.reset_wky <= childReset
-    inst intsource aof IntSyncCrossingSource_4
+    inst intsource of IntSyncCrossingSource_4
     intsource.clock_wky is invalid
     intsource.reset_wky is invalid
     intsource.auto is invalid
     intsource.clock_wky <= childClock
     intsource.reset_wky <= childReset
-    inst dmiBypass aof TLBusBypass
+    inst dmiBypass of TLBusBypass
     dmiBypass.clock_wky is invalid
     dmiBypass.reset_wky is invalid
     dmiBypass.auto is invalid
     dmiBypass.io is invalid
     dmiBypass.clock_wky <= childClock
     dmiBypass.reset_wky <= childReset
-    inst asource aof TLAsyncCrossingSource
+    inst asource of TLAsyncCrossingSource
     asource.clock_wky is invalid
     asource.reset_wky is invalid
     asource.auto is invalid
@@ -306823,7 +306823,7 @@ circuit TestHarness :
     childClock <= io.dmi_clock
     childReset <= io.dmi_reset
     dmi2tl.io.dmi <- io.dmi
-    inst dmactiveAck_dmactiveAckSync aof AsyncResetSynchronizerShiftReg_w1_d3_i0_10
+    inst dmactiveAck_dmactiveAckSync of AsyncResetSynchronizerShiftReg_w1_d3_i0_10
     dmactiveAck_dmactiveAckSync.clock_wky <= childClock
     dmactiveAck_dmactiveAckSync.reset_wky <= childReset
     dmactiveAck_dmactiveAckSync.io.d <= io.ctrl.dmactiveAck
@@ -306835,7 +306835,7 @@ circuit TestHarness :
     dmiBypass.io.bypass <= _dmiBypass_io_bypass_T_2
     io.ctrl <- dmOuter.io.ctrl
     dmOuter.io.ctrl.dmactiveAck <= dmactiveAck
-    inst io_innerCtrl_source aof AsyncQueueSource_1
+    inst io_innerCtrl_source of AsyncQueueSource_1
     io_innerCtrl_source.clock_wky <= childClock
     io_innerCtrl_source.reset_wky <= childReset
     io_innerCtrl_source.io.enq.bits_wky <- dmOuter.io.innerCtrl.bits_wky
@@ -308571,7 +308571,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_92
+    inst plusarg_reader of plusarg_reader_92
     plusarg_reader.out_wky is invalid
     node _T_891 = orr(inflight)
     node _T_892 = eq(_T_891, UInt<1>(0))
@@ -308889,7 +308889,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_93
+    inst plusarg_reader_1 of plusarg_reader_93
     plusarg_reader_1.out_wky is invalid
     node _T_955 = orr(inflight_1)
     node _T_956 = eq(_T_955, UInt<1>(0))
@@ -310469,7 +310469,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_94
+    inst plusarg_reader of plusarg_reader_94
     plusarg_reader.out_wky is invalid
     node _T_658 = orr(inflight)
     node _T_659 = eq(_T_658, UInt<1>(0))
@@ -310787,7 +310787,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_95
+    inst plusarg_reader_1 of plusarg_reader_95
     plusarg_reader_1.out_wky is invalid
     node _T_722 = orr(inflight_1)
     node _T_723 = eq(_T_722, UInt<1>(0))
@@ -310833,7 +310833,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_16
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_16
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -310851,7 +310851,7 @@ circuit TestHarness :
     io is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<1>, address : UInt<9>, user : {}, echo : {}, mask : UInt<4>, data : UInt<32>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<1>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<32>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_46
+    inst monitor of TLMonitor_46
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -310876,7 +310876,7 @@ circuit TestHarness :
     monitor.io.in_wky.a.ready <= bundleIn_0.a.ready
     wire bundleIn_0_1 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<9>, address : UInt<12>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<9>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0_1 is invalid
-    inst monitor_1 aof TLMonitor_47
+    inst monitor_1 of TLMonitor_47
     monitor_1.clock_wky <= clock_wky
     monitor_1.reset_wky <= reset_wky
     monitor_1.io.in_wky.d.bits_wky.corrupt <= bundleIn_0_1.d.bits_wky.corrupt
@@ -311242,7 +311242,7 @@ circuit TestHarness :
     wire hrDebugInt : UInt<1>[1]
     reg hrmaskReg : UInt<1>[1], clock_wky with : (reset => (reset_wky, hrReset)) 
     wire hartIsInResetSync : UInt<1>[1]
-    inst hartIsInResetSync_0_debug_hartReset_0 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_16
+    inst hartIsInResetSync_0_debug_hartReset_0 of AsyncResetSynchronizerShiftReg_w1_d3_i0_16
     hartIsInResetSync_0_debug_hartReset_0.clock_wky <= clock_wky
     hartIsInResetSync_0_debug_hartReset_0.reset_wky <= reset_wky
     hartIsInResetSync_0_debug_hartReset_0.io.d <= io.hartIsInReset[0]
@@ -362405,7 +362405,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_17
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_17
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -362441,7 +362441,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_18
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_18
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -362452,7 +362452,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid_0 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_18
+    inst io_out_sink_valid_0 of AsyncResetSynchronizerShiftReg_w1_d3_i0_18
     io_out_sink_valid_0.clock_wky <= clock_wky
     io_out_sink_valid_0.reset_wky <= reset_wky
     io_out_sink_valid_0.io.d <= io.in_wky
@@ -362477,7 +362477,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_19
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_19
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -362488,7 +362488,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid_1 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_19
+    inst io_out_sink_valid_1 of AsyncResetSynchronizerShiftReg_w1_d3_i0_19
     io_out_sink_valid_1.clock_wky <= clock_wky
     io_out_sink_valid_1.reset_wky <= reset_wky
     io_out_sink_valid_1.io.d <= io.in_wky
@@ -362513,7 +362513,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_20
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_20
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -362524,7 +362524,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_extend aof AsyncResetSynchronizerShiftReg_w1_d3_i0_20
+    inst io_out_source_extend of AsyncResetSynchronizerShiftReg_w1_d3_i0_20
     io_out_source_extend.clock_wky <= clock_wky
     io_out_source_extend.reset_wky <= reset_wky
     io_out_source_extend.io.d <= io.in_wky
@@ -362549,7 +362549,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_21
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_21
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -362560,7 +362560,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid aof AsyncResetSynchronizerShiftReg_w1_d3_i0_21
+    inst io_out_source_valid of AsyncResetSynchronizerShiftReg_w1_d3_i0_21
     io_out_source_valid.clock_wky <= clock_wky
     io_out_source_valid.reset_wky <= reset_wky
     io_out_source_valid.io.d <= io.in_wky
@@ -362585,7 +362585,7 @@ circuit TestHarness :
     ridx_incremented <= _ridx_incremented_T_2
     node _ridx_T_3 = shr(ridx_incremented, 1)
     node ridx = xor(ridx_incremented, _ridx_T_3)
-    inst widx_widx_gray aof AsyncResetSynchronizerShiftReg_w1_d3_i0_17
+    inst widx_widx_gray of AsyncResetSynchronizerShiftReg_w1_d3_i0_17
     widx_widx_gray.clock_wky <= clock_wky
     widx_widx_gray.reset_wky <= reset_wky
     widx_widx_gray.io.d <= io.async.widx
@@ -362593,7 +362593,7 @@ circuit TestHarness :
     widx <= widx_widx_gray.io.q
     node _valid_T = neq(ridx, widx)
     node valid = and(source_ready, _valid_T)
-    inst io_deq_bits_deq_bits_reg aof ClockCrossingReg_w55
+    inst io_deq_bits_deq_bits_reg of ClockCrossingReg_w55
     io_deq_bits_deq_bits_reg.clock_wky <= clock_wky
     io_deq_bits_deq_bits_reg.reset_wky <= reset_wky
     node io_deq_bits_deq_bits_reg_io_d_lo_lo = cat(io.async.mem[UInt<1>(0)].data, io.async.mem[UInt<1>(0)].corrupt)
@@ -362641,10 +362641,10 @@ circuit TestHarness :
     reg ridx_gray : UInt<1>, clock_wky with : (reset => (_ridx_reg_T, UInt<1>(0))) 
     ridx_gray <= ridx
     io.async.ridx <= ridx_gray
-    inst sink_valid_0 aof AsyncValidSync_12
-    inst sink_valid_1 aof AsyncValidSync_13
-    inst source_extend aof AsyncValidSync_14
-    inst source_valid aof AsyncValidSync_15
+    inst sink_valid_0 of AsyncValidSync_12
+    inst sink_valid_1 of AsyncValidSync_13
+    inst source_extend of AsyncValidSync_14
+    inst source_valid of AsyncValidSync_15
     node _sink_valid_0_reset_T = asUInt(reset_wky)
     node _sink_valid_0_reset_T_1 = eq(io.async.safe.source_reset_n, UInt<1>(0))
     node _sink_valid_0_reset_T_2 = or(_sink_valid_0_reset_T, _sink_valid_0_reset_T_1)
@@ -362693,7 +362693,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_22
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_22
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -362718,7 +362718,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_23
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_23
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -362729,7 +362729,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid_0 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_23
+    inst io_out_source_valid_0 of AsyncResetSynchronizerShiftReg_w1_d3_i0_23
     io_out_source_valid_0.clock_wky <= clock_wky
     io_out_source_valid_0.reset_wky <= reset_wky
     io_out_source_valid_0.io.d <= io.in_wky
@@ -362754,7 +362754,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_24
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_24
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -362765,7 +362765,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid_1 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_24
+    inst io_out_source_valid_1 of AsyncResetSynchronizerShiftReg_w1_d3_i0_24
     io_out_source_valid_1.clock_wky <= clock_wky
     io_out_source_valid_1.reset_wky <= reset_wky
     io_out_source_valid_1.io.d <= io.in_wky
@@ -362790,7 +362790,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_25
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_25
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -362801,7 +362801,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_extend aof AsyncResetSynchronizerShiftReg_w1_d3_i0_25
+    inst io_out_sink_extend of AsyncResetSynchronizerShiftReg_w1_d3_i0_25
     io_out_sink_extend.clock_wky <= clock_wky
     io_out_sink_extend.reset_wky <= reset_wky
     io_out_sink_extend.io.d <= io.in_wky
@@ -362826,7 +362826,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_26
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_26
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -362837,7 +362837,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid aof AsyncResetSynchronizerShiftReg_w1_d3_i0_26
+    inst io_out_sink_valid of AsyncResetSynchronizerShiftReg_w1_d3_i0_26
     io_out_sink_valid.clock_wky <= clock_wky
     io_out_sink_valid.reset_wky <= reset_wky
     io_out_sink_valid.io.d <= io.in_wky
@@ -362863,7 +362863,7 @@ circuit TestHarness :
     widx_incremented <= _widx_incremented_T_2
     node _widx_T_3 = shr(widx_incremented, 1)
     node widx = xor(widx_incremented, _widx_T_3)
-    inst ridx_ridx_gray aof AsyncResetSynchronizerShiftReg_w1_d3_i0_22
+    inst ridx_ridx_gray of AsyncResetSynchronizerShiftReg_w1_d3_i0_22
     ridx_ridx_gray.clock_wky <= clock_wky
     ridx_ridx_gray.reset_wky <= reset_wky
     ridx_ridx_gray.io.d <= io.async.ridx
@@ -362902,10 +362902,10 @@ circuit TestHarness :
     io.async.mem[0].size <= mem[0].size
     io.async.mem[0].param <= mem[0].param
     io.async.mem[0].opcode <= mem[0].opcode
-    inst source_valid_0 aof AsyncValidSync_16
-    inst source_valid_1 aof AsyncValidSync_17
-    inst sink_extend aof AsyncValidSync_18
-    inst sink_valid aof AsyncValidSync_19
+    inst source_valid_0 of AsyncValidSync_16
+    inst source_valid_1 of AsyncValidSync_17
+    inst sink_extend of AsyncValidSync_18
+    inst sink_valid of AsyncValidSync_19
     node _source_valid_0_reset_T = asUInt(reset_wky)
     node _source_valid_0_reset_T_1 = eq(io.async.safe.sink_reset_n, UInt<1>(0))
     node _source_valid_0_reset_T_2 = or(_source_valid_0_reset_T, _source_valid_0_reset_T_1)
@@ -362949,7 +362949,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_sink aof AsyncQueueSink_1
+    inst bundleOut_0_a_sink of AsyncQueueSink_1
     bundleOut_0_a_sink.clock_wky <= clock_wky
     bundleOut_0_a_sink.reset_wky <= reset_wky
     bundleIn_0.a.safe.sink_reset_n <= bundleOut_0_a_sink.io.async.safe.sink_reset_n
@@ -362960,7 +362960,7 @@ circuit TestHarness :
     bundleIn_0.a.ridx <= bundleOut_0_a_sink.io.async.ridx
     bundleOut_0_a_sink.io.async.mem[0] <- bundleIn_0.a.mem[0]
     bundleOut_0.a <- bundleOut_0_a_sink.io.deq
-    inst bundleIn_0_d_source aof AsyncQueueSource_2
+    inst bundleIn_0_d_source of AsyncQueueSource_2
     bundleIn_0_d_source.clock_wky <= clock_wky
     bundleIn_0_d_source.reset_wky <= reset_wky
     bundleIn_0_d_source.io.enq.bits_wky <- bundleOut_0.d.bits_wky
@@ -363013,7 +363013,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_27
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_27
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -363038,7 +363038,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_28
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_28
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -363074,7 +363074,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_29
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_29
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -363085,7 +363085,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid_0 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_29
+    inst io_out_sink_valid_0 of AsyncResetSynchronizerShiftReg_w1_d3_i0_29
     io_out_sink_valid_0.clock_wky <= clock_wky
     io_out_sink_valid_0.reset_wky <= reset_wky
     io_out_sink_valid_0.io.d <= io.in_wky
@@ -363110,7 +363110,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_30
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_30
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -363121,7 +363121,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid_1 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_30
+    inst io_out_sink_valid_1 of AsyncResetSynchronizerShiftReg_w1_d3_i0_30
     io_out_sink_valid_1.clock_wky <= clock_wky
     io_out_sink_valid_1.reset_wky <= reset_wky
     io_out_sink_valid_1.io.d <= io.in_wky
@@ -363146,7 +363146,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_31
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_31
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -363157,7 +363157,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_extend aof AsyncResetSynchronizerShiftReg_w1_d3_i0_31
+    inst io_out_source_extend of AsyncResetSynchronizerShiftReg_w1_d3_i0_31
     io_out_source_extend.clock_wky <= clock_wky
     io_out_source_extend.reset_wky <= reset_wky
     io_out_source_extend.io.d <= io.in_wky
@@ -363182,7 +363182,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_32
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_32
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -363193,7 +363193,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid aof AsyncResetSynchronizerShiftReg_w1_d3_i0_32
+    inst io_out_source_valid of AsyncResetSynchronizerShiftReg_w1_d3_i0_32
     io_out_source_valid.clock_wky <= clock_wky
     io_out_source_valid.reset_wky <= reset_wky
     io_out_source_valid.io.d <= io.in_wky
@@ -363218,7 +363218,7 @@ circuit TestHarness :
     ridx_incremented <= _ridx_incremented_T_2
     node _ridx_T_3 = shr(ridx_incremented, 1)
     node ridx = xor(ridx_incremented, _ridx_T_3)
-    inst widx_widx_gray aof AsyncResetSynchronizerShiftReg_w1_d3_i0_28
+    inst widx_widx_gray of AsyncResetSynchronizerShiftReg_w1_d3_i0_28
     widx_widx_gray.clock_wky <= clock_wky
     widx_widx_gray.reset_wky <= reset_wky
     widx_widx_gray.io.d <= io.async.widx
@@ -363226,7 +363226,7 @@ circuit TestHarness :
     widx <= widx_widx_gray.io.q
     node _valid_T = neq(ridx, widx)
     node valid = and(source_ready, _valid_T)
-    inst io_deq_bits_deq_bits_reg aof ClockCrossingReg_w15
+    inst io_deq_bits_deq_bits_reg of ClockCrossingReg_w15
     io_deq_bits_deq_bits_reg.clock_wky <= clock_wky
     io_deq_bits_deq_bits_reg.reset_wky <= reset_wky
     node io_deq_bits_deq_bits_reg_io_d_lo_hi = cat(io.async.mem[UInt<1>(0)].hasel, io.async.mem[UInt<1>(0)].hamask[0])
@@ -363266,10 +363266,10 @@ circuit TestHarness :
     reg ridx_gray : UInt<1>, clock_wky with : (reset => (_ridx_reg_T, UInt<1>(0))) 
     ridx_gray <= ridx
     io.async.ridx <= ridx_gray
-    inst sink_valid_0 aof AsyncValidSync_20
-    inst sink_valid_1 aof AsyncValidSync_21
-    inst source_extend aof AsyncValidSync_22
-    inst source_valid aof AsyncValidSync_23
+    inst sink_valid_0 of AsyncValidSync_20
+    inst sink_valid_1 of AsyncValidSync_21
+    inst source_extend of AsyncValidSync_22
+    inst source_valid of AsyncValidSync_23
     node _sink_valid_0_reset_T = asUInt(reset_wky)
     node _sink_valid_0_reset_T_1 = eq(io.async.safe.source_reset_n, UInt<1>(0))
     node _sink_valid_0_reset_T_2 = or(_sink_valid_0_reset_T, _sink_valid_0_reset_T_1)
@@ -363314,14 +363314,14 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst dmInner aof TLDebugModuleInner
+    inst dmInner of TLDebugModuleInner
     dmInner.clock_wky is invalid
     dmInner.reset_wky is invalid
     dmInner.auto is invalid
     dmInner.io is invalid
     dmInner.clock_wky <= childClock
     dmInner.reset_wky <= childReset
-    inst dmiXing aof TLAsyncCrossingSink
+    inst dmiXing of TLAsyncCrossingSink
     dmiXing.clock_wky is invalid
     dmiXing.reset_wky is invalid
     dmiXing.auto is invalid
@@ -363333,7 +363333,7 @@ circuit TestHarness :
     dmiXing.auto.in_wky <- auto.dmiXing_in
     childClock <= io.debug_clock
     childReset <= io.debug_reset
-    inst dmactive_synced_dmactive_synced_dmactiveSync aof AsyncResetSynchronizerShiftReg_w1_d3_i0_27
+    inst dmactive_synced_dmactive_synced_dmactiveSync of AsyncResetSynchronizerShiftReg_w1_d3_i0_27
     dmactive_synced_dmactive_synced_dmactiveSync.clock_wky <= childClock
     dmactive_synced_dmactive_synced_dmactiveSync.reset_wky <= childReset
     dmactive_synced_dmactive_synced_dmactiveSync.io.d <= io.dmactive
@@ -363344,7 +363344,7 @@ circuit TestHarness :
     dmInner.io.tl_clock <= io.tl_clock
     dmInner.io.tl_reset <= io.tl_reset
     dmInner.io.dmactive <= dmactive_synced
-    inst dmactive_synced_dmInner_io_innerCtrl_sink aof AsyncQueueSink_2
+    inst dmactive_synced_dmInner_io_innerCtrl_sink of AsyncQueueSink_2
     dmactive_synced_dmInner_io_innerCtrl_sink.clock_wky <= childClock
     dmactive_synced_dmInner_io_innerCtrl_sink.reset_wky <= childReset
     io.innerCtrl.safe.sink_reset_n <= dmactive_synced_dmInner_io_innerCtrl_sink.io.async.safe.sink_reset_n
@@ -363372,11 +363372,11 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst dmOuter aof TLDebugModuleOuterAsync
+    inst dmOuter of TLDebugModuleOuterAsync
     dmOuter.auto is invalid
     dmOuter.io is invalid
     dmOuter.rf_reset is invalid
-    inst dmInner aof TLDebugModuleInnerAsync
+    inst dmInner of TLDebugModuleInnerAsync
     dmInner.auto is invalid
     dmInner.io is invalid
     dmInner.rf_reset is invalid
@@ -363504,7 +363504,7 @@ circuit TestHarness :
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
     node _T = cat(bundleIn_0[1], bundleIn_0[0])
-    inst reg_wky aof AsyncResetRegVec_w2_i0
+    inst reg_wky of AsyncResetRegVec_w2_i0
     reg_wky.io is invalid
     reg_wky.clock_wky <= clock_wky
     reg_wky.reset_wky <= reset_wky
@@ -363542,7 +363542,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst reg_wky aof AsyncResetRegVec_w1_i0_3
+    inst reg_wky of AsyncResetRegVec_w1_i0_3
     reg_wky.io is invalid
     reg_wky.clock_wky <= clock_wky
     reg_wky.reset_wky <= reset_wky
@@ -363578,7 +363578,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst reg_wky aof AsyncResetRegVec_w1_i0_4
+    inst reg_wky of AsyncResetRegVec_w1_i0_4
     reg_wky.io is invalid
     reg_wky.clock_wky <= clock_wky
     reg_wky.reset_wky <= reset_wky
@@ -365181,7 +365181,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_96
+    inst plusarg_reader of plusarg_reader_96
     plusarg_reader.out_wky is invalid
     node _T_652 = orr(inflight)
     node _T_653 = eq(_T_652, UInt<1>(0))
@@ -365499,7 +365499,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_97
+    inst plusarg_reader_1 of plusarg_reader_97
     plusarg_reader_1.out_wky is invalid
     node _T_716 = orr(inflight_1)
     node _T_717 = eq(_T_716, UInt<1>(0))
@@ -365536,7 +365536,7 @@ circuit TestHarness :
     auto is invalid
     wire in_wky : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<9>, address : UInt<17>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<9>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     in_wky is invalid
-    inst monitor aof TLMonitor_48
+    inst monitor of TLMonitor_48
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= in_wky.d.bits_wky.corrupt
@@ -366114,7 +366114,7 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst bootrom aof TLROM
+    inst bootrom of TLROM
     bootrom.clock_wky is invalid
     bootrom.reset_wky is invalid
     bootrom.auto is invalid
@@ -367744,7 +367744,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_98
+    inst plusarg_reader of plusarg_reader_98
     plusarg_reader.out_wky is invalid
     node _T_722 = orr(inflight)
     node _T_723 = eq(_T_722, UInt<1>(0))
@@ -368062,7 +368062,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_99
+    inst plusarg_reader_1 of plusarg_reader_99
     plusarg_reader_1.out_wky is invalid
     node _T_786 = orr(inflight_1)
     node _T_787 = eq(_T_786, UInt<1>(0))
@@ -368316,7 +368316,7 @@ circuit TestHarness :
     client_tl is invalid
     wire manager_tl : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<4>, address : UInt<29>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<4>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     manager_tl is invalid
-    inst monitor aof TLMonitor_49
+    inst monitor of TLMonitor_49
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= manager_tl.d.bits_wky.corrupt
@@ -368347,10 +368347,10 @@ circuit TestHarness :
     outChannels_2 is invalid
     wire outChannels_3 : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<1>, address : UInt<32>, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}}
     outChannels_3 is invalid
-    inst outArb aof HellaPeekingArbiter
+    inst outArb of HellaPeekingArbiter
     outArb.clock_wky <= clock_wky
     outArb.reset_wky <= reset_wky
-    inst outSer aof GenericSerializer
+    inst outSer of GenericSerializer
     outSer.clock_wky <= clock_wky
     outSer.reset_wky <= reset_wky
     wire _WIRE : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {chanId : UInt<3>, opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<4>, address : UInt<32>, data : UInt<64>, corrupt : UInt<1>, union : UInt<8>, last : UInt<1>}}
@@ -368616,7 +368616,7 @@ circuit TestHarness :
     io.ser.out_wky.bits_wky <= outSer.io.out_wky.bits_wky
     io.ser.out_wky.valid <= outSer.io.out_wky.valid
     outSer.io.out_wky.ready <= io.ser.out_wky.ready
-    inst inDes aof GenericDeserializer
+    inst inDes of GenericDeserializer
     inDes.clock_wky <= clock_wky
     inDes.reset_wky <= reset_wky
     inDes.io.in_wky.bits_wky <= io.ser.in_wky.bits_wky
@@ -370365,7 +370365,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_100
+    inst plusarg_reader of plusarg_reader_100
     plusarg_reader.out_wky is invalid
     node _T_729 = orr(inflight)
     node _T_730 = eq(_T_729, UInt<1>(0))
@@ -370696,7 +370696,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_101
+    inst plusarg_reader_1 of plusarg_reader_101
     plusarg_reader_1.out_wky is invalid
     node _T_798 = orr(inflight_1)
     node _T_799 = eq(_T_798, UInt<1>(0))
@@ -370869,7 +370869,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<4>, address : UInt<29>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<4>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_50
+    inst monitor of TLMonitor_50
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -370896,7 +370896,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_q aof Queue_31
+    inst bundleOut_0_a_q of Queue_31
     bundleOut_0_a_q.clock_wky <= clock_wky
     bundleOut_0_a_q.reset_wky <= reset_wky
     bundleOut_0_a_q.io.enq.valid <= bundleIn_0.a.valid
@@ -370910,7 +370910,7 @@ circuit TestHarness :
     bundleOut_0_a_q.io.enq.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     bundleIn_0.a.ready <= bundleOut_0_a_q.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_q.io.deq
-    inst bundleIn_0_d_q aof Queue_32
+    inst bundleIn_0_d_q of Queue_32
     bundleIn_0_d_q.clock_wky <= clock_wky
     bundleIn_0_d_q.reset_wky <= reset_wky
     bundleIn_0_d_q.io.enq.valid <= bundleOut_0.d.valid
@@ -370958,14 +370958,14 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst serdesser aof TLSerdesser
+    inst serdesser of TLSerdesser
     serdesser.clock_wky is invalid
     serdesser.reset_wky is invalid
     serdesser.auto is invalid
     serdesser.io is invalid
     serdesser.clock_wky <= childClock
     serdesser.reset_wky <= childReset
-    inst buffer aof TLBuffer_16
+    inst buffer of TLBuffer_16
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
@@ -371054,7 +371054,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst reg_wky aof AsyncResetRegVec_w1_i0_5
+    inst reg_wky of AsyncResetRegVec_w1_i0_5
     reg_wky.io is invalid
     reg_wky.clock_wky <= clock_wky
     reg_wky.reset_wky <= reset_wky
@@ -372614,7 +372614,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_102
+    inst plusarg_reader of plusarg_reader_102
     plusarg_reader.out_wky is invalid
     node _T_658 = orr(inflight)
     node _T_659 = eq(_T_658, UInt<1>(0))
@@ -372932,7 +372932,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_103
+    inst plusarg_reader_1 of plusarg_reader_103
     plusarg_reader_1.out_wky is invalid
     node _T_722 = orr(inflight_1)
     node _T_723 = eq(_T_722, UInt<1>(0))
@@ -372976,7 +372976,7 @@ circuit TestHarness :
     reg shifter : UInt<9>, clock_wky 
     reg out_wky : UInt<1>, clock_wky with : (reset => (reset_wky, UInt<1>(1))) 
     io.out_wky <= out_wky
-    inst plusarg_reader aof plusarg_reader_104
+    inst plusarg_reader of plusarg_reader_104
     plusarg_reader.out_wky is invalid
     node plusarg_tx = orr(plusarg_reader.out_wky)
     node busy = neq(counter, UInt<1>(0))
@@ -373290,13 +373290,13 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     auto is invalid
-    inst buffer aof TLBuffer_17
+    inst buffer of TLBuffer_17
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
     buffer.clock_wky <= clock_wky
     buffer.reset_wky <= reset_wky
-    inst intsource aof IntSyncCrossingSource_8
+    inst intsource of IntSyncCrossingSource_8
     intsource.clock_wky is invalid
     intsource.reset_wky is invalid
     intsource.auto is invalid
@@ -373308,7 +373308,7 @@ circuit TestHarness :
     bundleOut_0_1 is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<9>, address : UInt<31>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<9>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_51
+    inst monitor of TLMonitor_51
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -373348,19 +373348,19 @@ circuit TestHarness :
     auto.io_out <- bundleOut_0
     bundleIn_0_1 <- auto.control_xing_in
     auto.int_xing_out <- bundleOut_0_3
-    inst txm aof UARTTx
+    inst txm of UARTTx
     txm.io is invalid
     txm.clock_wky <= clock_wky
     txm.reset_wky <= reset_wky
-    inst txq aof QueueCompatibility_32
+    inst txq of QueueCompatibility_32
     txq.io is invalid
     txq.clock_wky <= clock_wky
     txq.reset_wky <= reset_wky
-    inst rxm aof UARTRx
+    inst rxm of UARTRx
     rxm.io is invalid
     rxm.clock_wky <= clock_wky
     rxm.reset_wky <= reset_wky
-    inst rxq aof QueueCompatibility_33
+    inst rxq of QueueCompatibility_33
     rxq.io is invalid
     rxq.clock_wky <= clock_wky
     rxq.reset_wky <= reset_wky
@@ -374249,7 +374249,7 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst uart_0 aof TLUART
+    inst uart_0 of TLUART
     uart_0.clock_wky is invalid
     uart_0.reset_wky is invalid
     uart_0.auto is invalid
@@ -375831,7 +375831,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_105
+    inst plusarg_reader of plusarg_reader_105
     plusarg_reader.out_wky is invalid
     node _T_658 = orr(inflight)
     node _T_659 = eq(_T_658, UInt<1>(0))
@@ -376149,7 +376149,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_106
+    inst plusarg_reader_1 of plusarg_reader_106
     plusarg_reader_1.out_wky is invalid
     node _T_722 = orr(inflight_1)
     node _T_723 = eq(_T_722, UInt<1>(0))
@@ -376201,7 +376201,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<9>, address : UInt<21>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<9>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_52
+    inst monitor of TLMonitor_52
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -376235,7 +376235,7 @@ circuit TestHarness :
     auto.tile_reset_provider_out <- bundleOut_0
     bundleIn_0_1 <- auto.tile_reset_provider_in
     bundleIn_0_2 <- auto.async_reset_sink_in
-    inst r_tile_resets_0 aof AsyncResetRegVec_w1_i0_6
+    inst r_tile_resets_0 of AsyncResetRegVec_w1_i0_6
     r_tile_resets_0.clock_wky <= clock_wky
     r_tile_resets_0.reset_wky <= bundleIn_0_2.reset_wky
     wire in_wky : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {read : UInt<1>, index : UInt<9>, data : UInt<64>, mask : UInt<8>, extra : {tlrr_extra : {source : UInt<9>, size : UInt<2>}}}}
@@ -376498,7 +376498,7 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst resetCtrl aof TLTileResetCtrl
+    inst resetCtrl of TLTileResetCtrl
     resetCtrl.clock_wky is invalid
     resetCtrl.reset_wky is invalid
     resetCtrl.auto is invalid
@@ -377715,7 +377715,7 @@ circuit TestHarness :
     clock_falling <= _clock_falling_T_2
     wire tapIsInTestLogicReset : UInt<1>
     wire currState : UInt<4>
-    inst stateMachine aof JtagStateMachine
+    inst stateMachine of JtagStateMachine
     stateMachine.clock_wky <= clock_wky
     stateMachine.reset_wky <= io.control.jtag_reset
     stateMachine.io.tms <= io.jtag.TMS
@@ -377727,7 +377727,7 @@ circuit TestHarness :
     tdoeReg <= tdo_driven
     io.jtag.TDO.data <= tdoReg
     io.jtag.TDO.driven <= tdoeReg
-    inst irChain aof CaptureUpdateChain_2
+    inst irChain of CaptureUpdateChain_2
     irChain.clock_wky <= clock_wky
     irChain.reset_wky <= reset_wky
     node _irChain_io_chainIn_shift_T = eq(currState, UInt<4>(10))
@@ -377851,7 +377851,7 @@ circuit TestHarness :
     dtmInfo.reserved0 <= UInt<1>(0)
     dtmInfo.dmireset <= UInt<1>(0)
     dtmInfo.reserved1 <= UInt<1>(0)
-    inst dtmInfoChain aof CaptureUpdateChain
+    inst dtmInfoChain of CaptureUpdateChain
     dtmInfoChain.clock_wky <= io.jtag_clock
     dtmInfoChain.reset_wky <= _T
     dtmInfoChain.io.capture.bits_wky.debugVersion <= dtmInfo.debugVersion
@@ -377861,7 +377861,7 @@ circuit TestHarness :
     dtmInfoChain.io.capture.bits_wky.reserved0 <= dtmInfo.reserved0
     dtmInfoChain.io.capture.bits_wky.dmireset <= dtmInfo.dmireset
     dtmInfoChain.io.capture.bits_wky.reserved1 <= dtmInfo.reserved1
-    inst dmiAccessChain aof CaptureUpdateChain_1
+    inst dmiAccessChain of CaptureUpdateChain_1
     dmiAccessChain.clock_wky <= io.jtag_clock
     dmiAccessChain.reset_wky <= _T
     when io.dmi.req.valid : 
@@ -378009,7 +378009,7 @@ circuit TestHarness :
     idcode.partNumber <= io.jtag_part_number
     idcode.mfrId <= io.jtag_mfr_id
     wire tapIO : { flip jtag : {TCK : Clock, TMS : UInt<1>, TDI : UInt<1>,  flip TDO : {data : UInt<1>, driven : UInt<1>}}, control : { flip jtag_reset : AsyncReset}, output_wky : {state : UInt<4>, instruction : UInt<5>, tapIsInTestLogicReset : UInt<1>},  flip idcode : {version : UInt<4>, partNumber : UInt<16>, mfrId : UInt<11>, always1 : UInt<1>}}
-    inst tapIO_idcodeChain aof CaptureChain
+    inst tapIO_idcodeChain of CaptureChain
     tapIO_idcodeChain.clock_wky <= io.jtag_clock
     tapIO_idcodeChain.reset_wky <= _T
     node tapIO_i_lo = cat(tapIO.idcode.mfrId, tapIO.idcode.always1)
@@ -378041,7 +378041,7 @@ circuit TestHarness :
     tapIO_idcodeChain.io.capture.bits_wky.mfrId <= tapIO.idcode.mfrId
     tapIO_idcodeChain.io.capture.bits_wky.partNumber <= tapIO.idcode.partNumber
     tapIO_idcodeChain.io.capture.bits_wky.version <= tapIO.idcode.version
-    inst tapIO_controllerInternal aof JtagTapController
+    inst tapIO_controllerInternal of JtagTapController
     tapIO_controllerInternal.clock_wky <= io.jtag_clock
     tapIO_controllerInternal.reset_wky <= _T
     wire tapIO_unusedChainOut : {shift : UInt<1>, data : UInt<1>, capture : UInt<1>, update : UInt<1>}
@@ -378049,7 +378049,7 @@ circuit TestHarness :
     tapIO_unusedChainOut.data <= UInt<1>(0)
     tapIO_unusedChainOut.capture <= UInt<1>(0)
     tapIO_unusedChainOut.update <= UInt<1>(0)
-    inst tapIO_bypassChain aof JtagBypassChain
+    inst tapIO_bypassChain of JtagBypassChain
     tapIO_bypassChain.clock_wky <= io.jtag_clock
     tapIO_bypassChain.reset_wky <= _T
     tapIO_bypassChain.io.chainIn.update <= tapIO_controllerInternal.io.dataChainOut.update
@@ -378214,151 +378214,151 @@ circuit TestHarness :
     debug is invalid
     interrupts is invalid
     uart_0 is invalid
-    inst ibus aof InterruptBusWrapper
+    inst ibus of InterruptBusWrapper
     ibus.auto is invalid
     ibus.clock_wky is invalid
     ibus.reset_wky is invalid
-    inst subsystem_sbus aof SystemBus
+    inst subsystem_sbus of SystemBus
     subsystem_sbus.auto is invalid
     subsystem_sbus.clock_wky is invalid
     subsystem_sbus.reset_wky is invalid
-    inst subsystem_pbus aof PeripheryBus
+    inst subsystem_pbus of PeripheryBus
     subsystem_pbus.auto is invalid
     subsystem_pbus.clock_wky is invalid
     subsystem_pbus.reset_wky is invalid
-    inst subsystem_fbus aof FrontBus
+    inst subsystem_fbus of FrontBus
     subsystem_fbus.auto is invalid
     subsystem_fbus.clock_wky is invalid
     subsystem_fbus.reset_wky is invalid
-    inst subsystem_cbus aof PeripheryBus_1
+    inst subsystem_cbus of PeripheryBus_1
     subsystem_cbus.auto is invalid
     subsystem_cbus.custom_boot is invalid
     subsystem_cbus.clock_wky is invalid
     subsystem_cbus.reset_wky is invalid
-    inst subsystem_mbus aof MemoryBus
+    inst subsystem_mbus of MemoryBus
     subsystem_mbus.auto is invalid
     subsystem_mbus.clock_wky is invalid
     subsystem_mbus.reset_wky is invalid
-    inst subsystem_l2_wrapper aof CoherenceManagerWrapper
+    inst subsystem_l2_wrapper of CoherenceManagerWrapper
     subsystem_l2_wrapper.auto is invalid
     subsystem_l2_wrapper.clock_wky is invalid
     subsystem_l2_wrapper.reset_wky is invalid
-    inst tile_prci_domain aof TilePRCIDomain
+    inst tile_prci_domain of TilePRCIDomain
     tile_prci_domain.auto is invalid
     tile_prci_domain.clock_wky is invalid
     tile_prci_domain.reset_wky is invalid
-    inst plicDomainWrapper aof ClockSinkDomain
+    inst plicDomainWrapper of ClockSinkDomain
     plicDomainWrapper.auto is invalid
     plicDomainWrapper.clock_wky is invalid
     plicDomainWrapper.reset_wky is invalid
-    inst clint aof CLINT
+    inst clint of CLINT
     clint.clock_wky is invalid
     clint.reset_wky is invalid
     clint.auto is invalid
     clint.io is invalid
     clint.clock_wky <= clock_wky
     clint.reset_wky <= reset_wky
-    inst debugCustomXbarOpt aof DebugCustomXbar
+    inst debugCustomXbarOpt of DebugCustomXbar
     debugCustomXbarOpt.clock_wky is invalid
     debugCustomXbarOpt.reset_wky is invalid
     debugCustomXbarOpt.auto is invalid
     debugCustomXbarOpt.clock_wky <= clock_wky
     debugCustomXbarOpt.reset_wky <= reset_wky
-    inst debug_1 aof TLDebugModule
+    inst debug_1 of TLDebugModule
     debug_1.auto is invalid
     debug_1.io is invalid
-    inst xbar aof IntXbar_2
+    inst xbar of IntXbar_2
     xbar.clock_wky is invalid
     xbar.reset_wky is invalid
     xbar.auto is invalid
     xbar.clock_wky <= clock_wky
     xbar.reset_wky <= reset_wky
-    inst xbar_1 aof IntXbar_3
+    inst xbar_1 of IntXbar_3
     xbar_1.clock_wky is invalid
     xbar_1.reset_wky is invalid
     xbar_1.auto is invalid
     xbar_1.clock_wky <= clock_wky
     xbar_1.reset_wky <= reset_wky
-    inst xbar_2 aof IntXbar_4
+    inst xbar_2 of IntXbar_4
     xbar_2.clock_wky is invalid
     xbar_2.reset_wky is invalid
     xbar_2.auto is invalid
     xbar_2.clock_wky <= clock_wky
     xbar_2.reset_wky <= reset_wky
-    inst tileHartIdNexusNode aof BundleBridgeNexus_16
+    inst tileHartIdNexusNode of BundleBridgeNexus_16
     tileHartIdNexusNode.clock_wky is invalid
     tileHartIdNexusNode.reset_wky is invalid
     tileHartIdNexusNode.auto is invalid
     tileHartIdNexusNode.clock_wky <= clock_wky
     tileHartIdNexusNode.reset_wky <= reset_wky
-    inst broadcast aof BundleBridgeNexus_17
+    inst broadcast of BundleBridgeNexus_17
     broadcast.clock_wky is invalid
     broadcast.reset_wky is invalid
     broadcast.auto is invalid
     broadcast.clock_wky <= clock_wky
     broadcast.reset_wky <= reset_wky
-    inst intsource aof IntSyncCrossingSource_5
+    inst intsource of IntSyncCrossingSource_5
     intsource.clock_wky is invalid
     intsource.reset_wky is invalid
     intsource.auto is invalid
     intsource.clock_wky <= clock_wky
     intsource.reset_wky <= reset_wky
-    inst intsource_1 aof IntSyncCrossingSource_6
+    inst intsource_1 of IntSyncCrossingSource_6
     intsource_1.clock_wky is invalid
     intsource_1.reset_wky is invalid
     intsource_1.auto is invalid
     intsource_1.clock_wky <= clock_wky
     intsource_1.reset_wky <= reset_wky
-    inst intsource_2 aof IntSyncCrossingSource_7
+    inst intsource_2 of IntSyncCrossingSource_7
     intsource_2.clock_wky is invalid
     intsource_2.reset_wky is invalid
     intsource_2.auto is invalid
     intsource_2.clock_wky <= clock_wky
     intsource_2.reset_wky <= reset_wky
-    inst intsink aof IntSyncSyncCrossingSink_3
+    inst intsink of IntSyncSyncCrossingSink_3
     intsink.clock_wky is invalid
     intsink.reset_wky is invalid
     intsink.auto is invalid
     intsink.clock_wky <= clock_wky
     intsink.reset_wky <= reset_wky
-    inst intsink_1 aof IntSyncSyncCrossingSink_4
+    inst intsink_1 of IntSyncSyncCrossingSink_4
     intsink_1.clock_wky is invalid
     intsink_1.reset_wky is invalid
     intsink_1.auto is invalid
     intsink_1.clock_wky <= clock_wky
     intsink_1.reset_wky <= reset_wky
-    inst intsink_2 aof IntSyncSyncCrossingSink_5
+    inst intsink_2 of IntSyncSyncCrossingSink_5
     intsink_2.clock_wky is invalid
     intsink_2.reset_wky is invalid
     intsink_2.auto is invalid
     intsink_2.clock_wky <= clock_wky
     intsink_2.reset_wky <= reset_wky
-    inst intsink_3 aof IntSyncSyncCrossingSink_6
+    inst intsink_3 of IntSyncSyncCrossingSink_6
     intsink_3.clock_wky is invalid
     intsink_3.reset_wky is invalid
     intsink_3.auto is invalid
     intsink_3.clock_wky <= clock_wky
     intsink_3.reset_wky <= reset_wky
-    inst bootROMDomainWrapper aof ClockSinkDomain_1
+    inst bootROMDomainWrapper of ClockSinkDomain_1
     bootROMDomainWrapper.auto is invalid
     bootROMDomainWrapper.clock_wky is invalid
     bootROMDomainWrapper.reset_wky is invalid
-    inst domain aof ClockSinkDomain_2
+    inst domain of ClockSinkDomain_2
     domain.auto is invalid
     domain.serial_tl is invalid
     domain.clock_wky is invalid
     domain.reset_wky is invalid
-    inst uartClockDomainWrapper aof ClockSinkDomain_3
+    inst uartClockDomainWrapper of ClockSinkDomain_3
     uartClockDomainWrapper.auto is invalid
     uartClockDomainWrapper.clock_wky is invalid
     uartClockDomainWrapper.reset_wky is invalid
-    inst intsink_4 aof IntSyncSyncCrossingSink_7
+    inst intsink_4 of IntSyncSyncCrossingSink_7
     intsink_4.clock_wky is invalid
     intsink_4.reset_wky is invalid
     intsink_4.auto is invalid
     intsink_4.clock_wky <= clock_wky
     intsink_4.reset_wky <= reset_wky
-    inst domain_1 aof ClockSinkDomain_4
+    inst domain_1 of ClockSinkDomain_4
     domain_1.auto is invalid
     domain_1.clock_wky is invalid
     domain_1.reset_wky is invalid
@@ -378503,7 +378503,7 @@ circuit TestHarness :
     debug.dmactive <= debug_1.io.ctrl.dmactive
     debug_1.io.ctrl.dmactiveAck <= debug.dmactiveAck
     debug_1.io.ctrl.debugUnavail[0] <= UInt<1>(0)
-    inst dtm aof DebugTransportModuleJTAG
+    inst dtm of DebugTransportModuleJTAG
     debug.systemjtag.jtag.TDO.driven <= dtm.io.jtag.TDO.driven
     debug.systemjtag.jtag.TDO.data <= dtm.io.jtag.TDO.data
     dtm.io.jtag.TDI <= debug.systemjtag.jtag.TDI
@@ -378673,7 +378673,7 @@ circuit TestHarness :
     outClocks is invalid
     auto.divider_only_clk_generator_out <- outClocks
     refClock <- auto.divider_only_clk_generator_in
-    inst bundleOut_0_member_allClocks_implicit_clock_clock_ClockDivideBy1 aof ClockDividerN
+    inst bundleOut_0_member_allClocks_implicit_clock_clock_ClockDivideBy1 of ClockDividerN
     bundleOut_0_member_allClocks_implicit_clock_clock_ClockDivideBy1.clk_in is invalid
     bundleOut_0_member_allClocks_implicit_clock_clock_ClockDivideBy1.clk_out is invalid
     bundleOut_0_member_allClocks_implicit_clock_clock_ClockDivideBy1.clk_in <= refClock.clock_wky
@@ -378739,7 +378739,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_33
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_33
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -378754,7 +378754,7 @@ circuit TestHarness :
     reset_wky is invalid
     io is invalid
     node post_psd_reset = mux(io.psd.test_mode, io.psd.test_mode_reset, reset_wky)
-    inst io_sync_reset_chain aof AsyncResetSynchronizerShiftReg_w1_d3_i0_33
+    inst io_sync_reset_chain of AsyncResetSynchronizerShiftReg_w1_d3_i0_33
     io_sync_reset_chain.clock_wky <= clock_wky
     io_sync_reset_chain.reset_wky <= post_psd_reset
     io_sync_reset_chain.io.d <= UInt<1>(1)
@@ -378781,7 +378781,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_34
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_34
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -378796,7 +378796,7 @@ circuit TestHarness :
     reset_wky is invalid
     io is invalid
     node post_psd_reset = mux(io.psd.test_mode, io.psd.test_mode_reset, reset_wky)
-    inst io_sync_reset_chain aof AsyncResetSynchronizerShiftReg_w1_d3_i0_34
+    inst io_sync_reset_chain of AsyncResetSynchronizerShiftReg_w1_d3_i0_34
     io_sync_reset_chain.clock_wky <= clock_wky
     io_sync_reset_chain.reset_wky <= post_psd_reset
     io_sync_reset_chain.io.d <= UInt<1>(1)
@@ -378823,7 +378823,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_35
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_35
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -378838,7 +378838,7 @@ circuit TestHarness :
     reset_wky is invalid
     io is invalid
     node post_psd_reset = mux(io.psd.test_mode, io.psd.test_mode_reset, reset_wky)
-    inst io_sync_reset_chain aof AsyncResetSynchronizerShiftReg_w1_d3_i0_35
+    inst io_sync_reset_chain of AsyncResetSynchronizerShiftReg_w1_d3_i0_35
     io_sync_reset_chain.clock_wky <= clock_wky
     io_sync_reset_chain.reset_wky <= post_psd_reset
     io_sync_reset_chain.io.d <= UInt<1>(1)
@@ -378865,7 +378865,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_36
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_36
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -378880,7 +378880,7 @@ circuit TestHarness :
     reset_wky is invalid
     io is invalid
     node post_psd_reset = mux(io.psd.test_mode, io.psd.test_mode_reset, reset_wky)
-    inst io_sync_reset_chain aof AsyncResetSynchronizerShiftReg_w1_d3_i0_36
+    inst io_sync_reset_chain of AsyncResetSynchronizerShiftReg_w1_d3_i0_36
     io_sync_reset_chain.clock_wky <= clock_wky
     io_sync_reset_chain.reset_wky <= post_psd_reset
     io_sync_reset_chain.io.d <= UInt<1>(1)
@@ -378907,7 +378907,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_37
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_37
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -378922,7 +378922,7 @@ circuit TestHarness :
     reset_wky is invalid
     io is invalid
     node post_psd_reset = mux(io.psd.test_mode, io.psd.test_mode_reset, reset_wky)
-    inst io_sync_reset_chain aof AsyncResetSynchronizerShiftReg_w1_d3_i0_37
+    inst io_sync_reset_chain of AsyncResetSynchronizerShiftReg_w1_d3_i0_37
     io_sync_reset_chain.clock_wky <= clock_wky
     io_sync_reset_chain.reset_wky <= post_psd_reset
     io_sync_reset_chain.io.d <= UInt<1>(1)
@@ -378949,7 +378949,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_38
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_38
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -378964,7 +378964,7 @@ circuit TestHarness :
     reset_wky is invalid
     io is invalid
     node post_psd_reset = mux(io.psd.test_mode, io.psd.test_mode_reset, reset_wky)
-    inst io_sync_reset_chain aof AsyncResetSynchronizerShiftReg_w1_d3_i0_38
+    inst io_sync_reset_chain of AsyncResetSynchronizerShiftReg_w1_d3_i0_38
     io_sync_reset_chain.clock_wky <= clock_wky
     io_sync_reset_chain.reset_wky <= post_psd_reset
     io_sync_reset_chain.io.d <= UInt<1>(1)
@@ -378991,7 +378991,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_39
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_39
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -379006,7 +379006,7 @@ circuit TestHarness :
     reset_wky is invalid
     io is invalid
     node post_psd_reset = mux(io.psd.test_mode, io.psd.test_mode_reset, reset_wky)
-    inst io_sync_reset_chain aof AsyncResetSynchronizerShiftReg_w1_d3_i0_39
+    inst io_sync_reset_chain of AsyncResetSynchronizerShiftReg_w1_d3_i0_39
     io_sync_reset_chain.clock_wky <= clock_wky
     io_sync_reset_chain.reset_wky <= post_psd_reset
     io_sync_reset_chain.io.d <= UInt<1>(1)
@@ -379033,7 +379033,7 @@ circuit TestHarness :
     bundleIn_0 <- auto.in_wky
     bundleOut_0.member.allClocks_implicit_clock.clock_wky <= bundleIn_0.member.allClocks_implicit_clock.clock_wky
     node _bundleOut_0_member_allClocks_implicit_clock_reset_T = asUInt(bundleIn_0.member.allClocks_implicit_clock.reset_wky)
-    inst bundleOut_0_member_allClocks_implicit_clock_reset_catcher aof ResetCatchAndSync_d3
+    inst bundleOut_0_member_allClocks_implicit_clock_reset_catcher of ResetCatchAndSync_d3
     bundleOut_0_member_allClocks_implicit_clock_reset_catcher.io is invalid
     bundleOut_0_member_allClocks_implicit_clock_reset_catcher.clock_wky <= bundleIn_0.member.allClocks_implicit_clock.clock_wky
     bundleOut_0_member_allClocks_implicit_clock_reset_catcher.reset_wky <= _bundleOut_0_member_allClocks_implicit_clock_reset_T
@@ -379047,7 +379047,7 @@ circuit TestHarness :
     bundleOut_0.member.allClocks_implicit_clock.reset_wky <= bundleOut_0_member_allClocks_implicit_clock_reset_catcher.io.sync_reset
     bundleOut_0.member.allClocks_subsystem_sbus_0.clock_wky <= bundleIn_0.member.allClocks_subsystem_sbus_0.clock_wky
     node _bundleOut_0_member_allClocks_subsystem_sbus_0_reset_T = asUInt(bundleIn_0.member.allClocks_subsystem_sbus_0.reset_wky)
-    inst bundleOut_0_member_allClocks_subsystem_sbus_0_reset_catcher aof ResetCatchAndSync_d3_1
+    inst bundleOut_0_member_allClocks_subsystem_sbus_0_reset_catcher of ResetCatchAndSync_d3_1
     bundleOut_0_member_allClocks_subsystem_sbus_0_reset_catcher.io is invalid
     bundleOut_0_member_allClocks_subsystem_sbus_0_reset_catcher.clock_wky <= bundleIn_0.member.allClocks_subsystem_sbus_0.clock_wky
     bundleOut_0_member_allClocks_subsystem_sbus_0_reset_catcher.reset_wky <= _bundleOut_0_member_allClocks_subsystem_sbus_0_reset_T
@@ -379061,7 +379061,7 @@ circuit TestHarness :
     bundleOut_0.member.allClocks_subsystem_sbus_0.reset_wky <= bundleOut_0_member_allClocks_subsystem_sbus_0_reset_catcher.io.sync_reset
     bundleOut_0.member.allClocks_subsystem_sbus_1.clock_wky <= bundleIn_0.member.allClocks_subsystem_sbus_1.clock_wky
     node _bundleOut_0_member_allClocks_subsystem_sbus_1_reset_T = asUInt(bundleIn_0.member.allClocks_subsystem_sbus_1.reset_wky)
-    inst bundleOut_0_member_allClocks_subsystem_sbus_1_reset_catcher aof ResetCatchAndSync_d3_2
+    inst bundleOut_0_member_allClocks_subsystem_sbus_1_reset_catcher of ResetCatchAndSync_d3_2
     bundleOut_0_member_allClocks_subsystem_sbus_1_reset_catcher.io is invalid
     bundleOut_0_member_allClocks_subsystem_sbus_1_reset_catcher.clock_wky <= bundleIn_0.member.allClocks_subsystem_sbus_1.clock_wky
     bundleOut_0_member_allClocks_subsystem_sbus_1_reset_catcher.reset_wky <= _bundleOut_0_member_allClocks_subsystem_sbus_1_reset_T
@@ -379075,7 +379075,7 @@ circuit TestHarness :
     bundleOut_0.member.allClocks_subsystem_sbus_1.reset_wky <= bundleOut_0_member_allClocks_subsystem_sbus_1_reset_catcher.io.sync_reset
     bundleOut_0.member.allClocks_subsystem_pbus_0.clock_wky <= bundleIn_0.member.allClocks_subsystem_pbus_0.clock_wky
     node _bundleOut_0_member_allClocks_subsystem_pbus_0_reset_T = asUInt(bundleIn_0.member.allClocks_subsystem_pbus_0.reset_wky)
-    inst bundleOut_0_member_allClocks_subsystem_pbus_0_reset_catcher aof ResetCatchAndSync_d3_3
+    inst bundleOut_0_member_allClocks_subsystem_pbus_0_reset_catcher of ResetCatchAndSync_d3_3
     bundleOut_0_member_allClocks_subsystem_pbus_0_reset_catcher.io is invalid
     bundleOut_0_member_allClocks_subsystem_pbus_0_reset_catcher.clock_wky <= bundleIn_0.member.allClocks_subsystem_pbus_0.clock_wky
     bundleOut_0_member_allClocks_subsystem_pbus_0_reset_catcher.reset_wky <= _bundleOut_0_member_allClocks_subsystem_pbus_0_reset_T
@@ -379089,7 +379089,7 @@ circuit TestHarness :
     bundleOut_0.member.allClocks_subsystem_pbus_0.reset_wky <= bundleOut_0_member_allClocks_subsystem_pbus_0_reset_catcher.io.sync_reset
     bundleOut_0.member.allClocks_subsystem_fbus_0.clock_wky <= bundleIn_0.member.allClocks_subsystem_fbus_0.clock_wky
     node _bundleOut_0_member_allClocks_subsystem_fbus_0_reset_T = asUInt(bundleIn_0.member.allClocks_subsystem_fbus_0.reset_wky)
-    inst bundleOut_0_member_allClocks_subsystem_fbus_0_reset_catcher aof ResetCatchAndSync_d3_4
+    inst bundleOut_0_member_allClocks_subsystem_fbus_0_reset_catcher of ResetCatchAndSync_d3_4
     bundleOut_0_member_allClocks_subsystem_fbus_0_reset_catcher.io is invalid
     bundleOut_0_member_allClocks_subsystem_fbus_0_reset_catcher.clock_wky <= bundleIn_0.member.allClocks_subsystem_fbus_0.clock_wky
     bundleOut_0_member_allClocks_subsystem_fbus_0_reset_catcher.reset_wky <= _bundleOut_0_member_allClocks_subsystem_fbus_0_reset_T
@@ -379103,7 +379103,7 @@ circuit TestHarness :
     bundleOut_0.member.allClocks_subsystem_fbus_0.reset_wky <= bundleOut_0_member_allClocks_subsystem_fbus_0_reset_catcher.io.sync_reset
     bundleOut_0.member.allClocks_subsystem_mbus_0.clock_wky <= bundleIn_0.member.allClocks_subsystem_mbus_0.clock_wky
     node _bundleOut_0_member_allClocks_subsystem_mbus_0_reset_T = asUInt(bundleIn_0.member.allClocks_subsystem_mbus_0.reset_wky)
-    inst bundleOut_0_member_allClocks_subsystem_mbus_0_reset_catcher aof ResetCatchAndSync_d3_5
+    inst bundleOut_0_member_allClocks_subsystem_mbus_0_reset_catcher of ResetCatchAndSync_d3_5
     bundleOut_0_member_allClocks_subsystem_mbus_0_reset_catcher.io is invalid
     bundleOut_0_member_allClocks_subsystem_mbus_0_reset_catcher.clock_wky <= bundleIn_0.member.allClocks_subsystem_mbus_0.clock_wky
     bundleOut_0_member_allClocks_subsystem_mbus_0_reset_catcher.reset_wky <= _bundleOut_0_member_allClocks_subsystem_mbus_0_reset_T
@@ -379117,7 +379117,7 @@ circuit TestHarness :
     bundleOut_0.member.allClocks_subsystem_mbus_0.reset_wky <= bundleOut_0_member_allClocks_subsystem_mbus_0_reset_catcher.io.sync_reset
     bundleOut_0.member.allClocks_subsystem_cbus_0.clock_wky <= bundleIn_0.member.allClocks_subsystem_cbus_0.clock_wky
     node _bundleOut_0_member_allClocks_subsystem_cbus_0_reset_T = asUInt(bundleIn_0.member.allClocks_subsystem_cbus_0.reset_wky)
-    inst bundleOut_0_member_allClocks_subsystem_cbus_0_reset_catcher aof ResetCatchAndSync_d3_6
+    inst bundleOut_0_member_allClocks_subsystem_cbus_0_reset_catcher of ResetCatchAndSync_d3_6
     bundleOut_0_member_allClocks_subsystem_cbus_0_reset_catcher.io is invalid
     bundleOut_0_member_allClocks_subsystem_cbus_0_reset_catcher.clock_wky <= bundleIn_0.member.allClocks_subsystem_cbus_0.clock_wky
     bundleOut_0_member_allClocks_subsystem_cbus_0_reset_catcher.reset_wky <= _bundleOut_0_member_allClocks_subsystem_cbus_0_reset_T
@@ -379165,7 +379165,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_40
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_40
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -379180,7 +379180,7 @@ circuit TestHarness :
     reset_wky is invalid
     io is invalid
     node post_psd_reset = mux(io.psd.test_mode, io.psd.test_mode_reset, reset_wky)
-    inst io_sync_reset_chain aof AsyncResetSynchronizerShiftReg_w1_d3_i0_40
+    inst io_sync_reset_chain of AsyncResetSynchronizerShiftReg_w1_d3_i0_40
     io_sync_reset_chain.clock_wky <= clock_wky
     io_sync_reset_chain.reset_wky <= post_psd_reset
     io_sync_reset_chain.io.d <= UInt<1>(1)
@@ -379207,7 +379207,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_41
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_41
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -379231,7 +379231,7 @@ circuit TestHarness :
     input reset_wky : Reset
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = bits(io.d, 0, 0)
-    inst output_chain aof InferredResetSynchronizerPrimitiveShiftReg_d3_i0
+    inst output_chain of InferredResetSynchronizerPrimitiveShiftReg_d3_i0
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= reset_wky
     output_chain.io.d <= _output_T
@@ -379378,7 +379378,7 @@ circuit TestHarness :
     node _childClock_T = asClock(UInt<1>(0))
     childClock <= _childClock_T
     childReset is invalid
-    inst system aof DigitalTop
+    inst system of DigitalTop
     system.clock_wky is invalid
     system.reset_wky is invalid
     system.auto is invalid
@@ -379395,19 +379395,19 @@ circuit TestHarness :
     system.uart_0 is invalid
     system.clock_wky <= childClock
     system.reset_wky <= childReset
-    inst aggregator aof ClockGroupAggregator_6
+    inst aggregator of ClockGroupAggregator_6
     aggregator.auto is invalid
-    inst dividerOnlyClockGenerator aof ClockGroup_6
+    inst dividerOnlyClockGenerator of ClockGroup_6
     dividerOnlyClockGenerator.auto is invalid
-    inst dividerOnlyClockGenerator_1 aof ClockGroupParameterModifier
+    inst dividerOnlyClockGenerator_1 of ClockGroupParameterModifier
     dividerOnlyClockGenerator_1.auto is invalid
-    inst dividerOnlyClkGenerator aof DividerOnlyClockGenerator
+    inst dividerOnlyClkGenerator of DividerOnlyClockGenerator
     dividerOnlyClkGenerator.auto is invalid
-    inst dividerOnlyClockGenerator_2 aof ClockGroupParameterModifier_1
+    inst dividerOnlyClockGenerator_2 of ClockGroupParameterModifier_1
     dividerOnlyClockGenerator_2.auto is invalid
-    inst dividerOnlyClockGenerator_3 aof ClockGroupResetSynchronizer
+    inst dividerOnlyClockGenerator_3 of ClockGroupResetSynchronizer
     dividerOnlyClockGenerator_3.auto is invalid
-    inst asyncResetBroadcast aof FixedClockBroadcast_7
+    inst asyncResetBroadcast of FixedClockBroadcast_7
     asyncResetBroadcast.auto is invalid
     wire bundleIn_0 : {clock_wky : Clock, reset_wky : Reset}
     bundleIn_0 is invalid
@@ -379443,7 +379443,7 @@ circuit TestHarness :
     node _system_resetctrl_hartIsInReset_0_T = asUInt(bundleIn_0.reset_wky)
     system.resetctrl.hartIsInReset[0] <= _system_resetctrl_hartIsInReset_0_T
     node _system_debug_systemjtag_reset_T = asUInt(bundleIn_0.reset_wky)
-    inst system_debug_systemjtag_reset_catcher aof ResetCatchAndSync_d3_7
+    inst system_debug_systemjtag_reset_catcher of ResetCatchAndSync_d3_7
     system_debug_systemjtag_reset_catcher.io is invalid
     system_debug_systemjtag_reset_catcher.clock_wky <= system.debug.systemjtag.jtag.TCK
     system_debug_systemjtag_reset_catcher.reset_wky <= _system_debug_systemjtag_reset_T
@@ -379462,7 +379462,7 @@ circuit TestHarness :
     node _dmi_reset_T_1 = or(UInt<1>(0), _dmi_reset_T)
     node dmi_reset = or(_dmi_reset_T_1, UInt<1>(0))
     wire debug_reset : UInt<1>
-    inst debug_reset_syncd_debug_reset_sync aof AsyncResetSynchronizerShiftReg_w1_d3_i0_41
+    inst debug_reset_syncd_debug_reset_sync of AsyncResetSynchronizerShiftReg_w1_d3_i0_41
     debug_reset_syncd_debug_reset_sync.clock_wky <= bundleIn_0.clock_wky
     debug_reset_syncd_debug_reset_sync.reset_wky <= dmi_reset
     debug_reset_syncd_debug_reset_sync.io.d <= UInt<1>(1)
@@ -379471,7 +379471,7 @@ circuit TestHarness :
     node debug_reset_syncd = not(_debug_reset_syncd_WIRE)
     debug_reset <= debug_reset_syncd
     node _T = asAsyncReset(debug_reset)
-    inst dmactiveAck_dmactiveAck aof ResetSynchronizerShiftReg_w1_d3_i0
+    inst dmactiveAck_dmactiveAck of ResetSynchronizerShiftReg_w1_d3_i0
     dmactiveAck_dmactiveAck.clock_wky <= bundleIn_0.clock_wky
     dmactiveAck_dmactiveAck.reset_wky <= _T
     dmactiveAck_dmactiveAck.io.d <= system.debug.dmactive
@@ -379479,7 +379479,7 @@ circuit TestHarness :
     dmactiveAck <= dmactiveAck_dmactiveAck.io.q
     reg clock_en : UInt<1>, bundleIn_0.clock_wky with : (reset => (_T, UInt<1>(1))) 
     clock_en <= dmactiveAck
-    inst gated_clock_debug_clock_gate aof EICG_wrapper
+    inst gated_clock_debug_clock_gate of EICG_wrapper
     gated_clock_debug_clock_gate.out_wky is invalid
     gated_clock_debug_clock_gate.en is invalid
     gated_clock_debug_clock_gate.test_en is invalid
@@ -379496,7 +379496,7 @@ circuit TestHarness :
     system.debug.systemjtag.jtag.TDI <= _WIRE.TDI
     _WIRE.TDO <= system.debug.systemjtag.jtag.TDO.data
     node _T_1 = bits(_WIRE.TDO, 0, 0)
-    inst iocell_jtag_TDO aof GenericDigitalOutIOCell
+    inst iocell_jtag_TDO of GenericDigitalOutIOCell
     iocell_jtag_TDO.oe is invalid
     iocell_jtag_TDO.o is invalid
     iocell_jtag_TDO.pad_wky is invalid
@@ -379504,7 +379504,7 @@ circuit TestHarness :
     iocell_jtag_TDO.oe <= UInt<1>(1)
     jtag.TDO <= iocell_jtag_TDO.pad_wky
     node _T_2 = bits(jtag.TDI, 0, 0)
-    inst iocell_jtag_TDI aof GenericDigitalInIOCell
+    inst iocell_jtag_TDI of GenericDigitalInIOCell
     iocell_jtag_TDI.ie is invalid
     iocell_jtag_TDI.i is invalid
     iocell_jtag_TDI.pad_wky is invalid
@@ -379512,14 +379512,14 @@ circuit TestHarness :
     iocell_jtag_TDI.ie <= UInt<1>(1)
     _WIRE.TDI <= iocell_jtag_TDI.i
     node _T_3 = bits(jtag.TMS, 0, 0)
-    inst iocell_jtag_TMS aof GenericDigitalInIOCell_1
+    inst iocell_jtag_TMS of GenericDigitalInIOCell_1
     iocell_jtag_TMS.ie is invalid
     iocell_jtag_TMS.i is invalid
     iocell_jtag_TMS.pad_wky is invalid
     iocell_jtag_TMS.pad_wky <= _T_3
     iocell_jtag_TMS.ie <= UInt<1>(1)
     _WIRE.TMS <= iocell_jtag_TMS.i
-    inst iocell_jtag_TCK aof GenericDigitalInIOCell_2
+    inst iocell_jtag_TCK of GenericDigitalInIOCell_2
     iocell_jtag_TCK.ie is invalid
     iocell_jtag_TCK.i is invalid
     iocell_jtag_TCK.pad_wky is invalid
@@ -379533,25 +379533,25 @@ circuit TestHarness :
     node _T_8 = bits(system.serial_tl.bits_wky.out_wky.bits_wky, 1, 1)
     node _T_9 = bits(system.serial_tl.bits_wky.out_wky.bits_wky, 2, 2)
     node _T_10 = bits(system.serial_tl.bits_wky.out_wky.bits_wky, 3, 3)
-    inst iocell_serial_tl_bits_out_bits aof GenericDigitalOutIOCell_1
+    inst iocell_serial_tl_bits_out_bits of GenericDigitalOutIOCell_1
     iocell_serial_tl_bits_out_bits.oe is invalid
     iocell_serial_tl_bits_out_bits.o is invalid
     iocell_serial_tl_bits_out_bits.pad_wky is invalid
     iocell_serial_tl_bits_out_bits.o <= _T_7
     iocell_serial_tl_bits_out_bits.oe <= UInt<1>(1)
-    inst iocell_serial_tl_bits_out_bits_1 aof GenericDigitalOutIOCell_2
+    inst iocell_serial_tl_bits_out_bits_1 of GenericDigitalOutIOCell_2
     iocell_serial_tl_bits_out_bits_1.oe is invalid
     iocell_serial_tl_bits_out_bits_1.o is invalid
     iocell_serial_tl_bits_out_bits_1.pad_wky is invalid
     iocell_serial_tl_bits_out_bits_1.o <= _T_8
     iocell_serial_tl_bits_out_bits_1.oe <= UInt<1>(1)
-    inst iocell_serial_tl_bits_out_bits_2 aof GenericDigitalOutIOCell_3
+    inst iocell_serial_tl_bits_out_bits_2 of GenericDigitalOutIOCell_3
     iocell_serial_tl_bits_out_bits_2.oe is invalid
     iocell_serial_tl_bits_out_bits_2.o is invalid
     iocell_serial_tl_bits_out_bits_2.pad_wky is invalid
     iocell_serial_tl_bits_out_bits_2.o <= _T_9
     iocell_serial_tl_bits_out_bits_2.oe <= UInt<1>(1)
-    inst iocell_serial_tl_bits_out_bits_3 aof GenericDigitalOutIOCell_4
+    inst iocell_serial_tl_bits_out_bits_3 of GenericDigitalOutIOCell_4
     iocell_serial_tl_bits_out_bits_3.oe is invalid
     iocell_serial_tl_bits_out_bits_3.o is invalid
     iocell_serial_tl_bits_out_bits_3.pad_wky is invalid
@@ -379562,7 +379562,7 @@ circuit TestHarness :
     node _serial_tl_bits_out_bits_T = cat(serial_tl_bits_out_bits_hi, serial_tl_bits_out_bits_lo)
     serial_tl.bits_wky.out_wky.bits_wky <= _serial_tl_bits_out_bits_T
     node _T_11 = bits(system.serial_tl.bits_wky.out_wky.valid, 0, 0)
-    inst iocell_serial_tl_bits_out_valid aof GenericDigitalOutIOCell_5
+    inst iocell_serial_tl_bits_out_valid of GenericDigitalOutIOCell_5
     iocell_serial_tl_bits_out_valid.oe is invalid
     iocell_serial_tl_bits_out_valid.o is invalid
     iocell_serial_tl_bits_out_valid.pad_wky is invalid
@@ -379570,7 +379570,7 @@ circuit TestHarness :
     iocell_serial_tl_bits_out_valid.oe <= UInt<1>(1)
     serial_tl.bits_wky.out_wky.valid <= iocell_serial_tl_bits_out_valid.pad_wky
     node _T_12 = bits(serial_tl.bits_wky.out_wky.ready, 0, 0)
-    inst iocell_serial_tl_bits_out_ready aof GenericDigitalInIOCell_3
+    inst iocell_serial_tl_bits_out_ready of GenericDigitalInIOCell_3
     iocell_serial_tl_bits_out_ready.ie is invalid
     iocell_serial_tl_bits_out_ready.i is invalid
     iocell_serial_tl_bits_out_ready.pad_wky is invalid
@@ -379581,25 +379581,25 @@ circuit TestHarness :
     node _T_14 = bits(serial_tl.bits_wky.in_wky.bits_wky, 1, 1)
     node _T_15 = bits(serial_tl.bits_wky.in_wky.bits_wky, 2, 2)
     node _T_16 = bits(serial_tl.bits_wky.in_wky.bits_wky, 3, 3)
-    inst iocell_serial_tl_bits_in_bits aof GenericDigitalInIOCell_4
+    inst iocell_serial_tl_bits_in_bits of GenericDigitalInIOCell_4
     iocell_serial_tl_bits_in_bits.ie is invalid
     iocell_serial_tl_bits_in_bits.i is invalid
     iocell_serial_tl_bits_in_bits.pad_wky is invalid
     iocell_serial_tl_bits_in_bits.pad_wky <= _T_13
     iocell_serial_tl_bits_in_bits.ie <= UInt<1>(1)
-    inst iocell_serial_tl_bits_in_bits_1 aof GenericDigitalInIOCell_5
+    inst iocell_serial_tl_bits_in_bits_1 of GenericDigitalInIOCell_5
     iocell_serial_tl_bits_in_bits_1.ie is invalid
     iocell_serial_tl_bits_in_bits_1.i is invalid
     iocell_serial_tl_bits_in_bits_1.pad_wky is invalid
     iocell_serial_tl_bits_in_bits_1.pad_wky <= _T_14
     iocell_serial_tl_bits_in_bits_1.ie <= UInt<1>(1)
-    inst iocell_serial_tl_bits_in_bits_2 aof GenericDigitalInIOCell_6
+    inst iocell_serial_tl_bits_in_bits_2 of GenericDigitalInIOCell_6
     iocell_serial_tl_bits_in_bits_2.ie is invalid
     iocell_serial_tl_bits_in_bits_2.i is invalid
     iocell_serial_tl_bits_in_bits_2.pad_wky is invalid
     iocell_serial_tl_bits_in_bits_2.pad_wky <= _T_15
     iocell_serial_tl_bits_in_bits_2.ie <= UInt<1>(1)
-    inst iocell_serial_tl_bits_in_bits_3 aof GenericDigitalInIOCell_7
+    inst iocell_serial_tl_bits_in_bits_3 of GenericDigitalInIOCell_7
     iocell_serial_tl_bits_in_bits_3.ie is invalid
     iocell_serial_tl_bits_in_bits_3.i is invalid
     iocell_serial_tl_bits_in_bits_3.pad_wky is invalid
@@ -379610,7 +379610,7 @@ circuit TestHarness :
     node _system_serial_tl_bits_in_bits_T = cat(system_serial_tl_bits_in_bits_hi, system_serial_tl_bits_in_bits_lo)
     system.serial_tl.bits_wky.in_wky.bits_wky <= _system_serial_tl_bits_in_bits_T
     node _T_17 = bits(serial_tl.bits_wky.in_wky.valid, 0, 0)
-    inst iocell_serial_tl_bits_in_valid aof GenericDigitalInIOCell_8
+    inst iocell_serial_tl_bits_in_valid of GenericDigitalInIOCell_8
     iocell_serial_tl_bits_in_valid.ie is invalid
     iocell_serial_tl_bits_in_valid.i is invalid
     iocell_serial_tl_bits_in_valid.pad_wky is invalid
@@ -379618,14 +379618,14 @@ circuit TestHarness :
     iocell_serial_tl_bits_in_valid.ie <= UInt<1>(1)
     system.serial_tl.bits_wky.in_wky.valid <= iocell_serial_tl_bits_in_valid.i
     node _T_18 = bits(system.serial_tl.bits_wky.in_wky.ready, 0, 0)
-    inst iocell_serial_tl_bits_in_ready aof GenericDigitalOutIOCell_6
+    inst iocell_serial_tl_bits_in_ready of GenericDigitalOutIOCell_6
     iocell_serial_tl_bits_in_ready.oe is invalid
     iocell_serial_tl_bits_in_ready.o is invalid
     iocell_serial_tl_bits_in_ready.pad_wky is invalid
     iocell_serial_tl_bits_in_ready.o <= _T_18
     iocell_serial_tl_bits_in_ready.oe <= UInt<1>(1)
     serial_tl.bits_wky.in_wky.ready <= iocell_serial_tl_bits_in_ready.pad_wky
-    inst iocell_serial_tl_clock aof GenericDigitalOutIOCell_7
+    inst iocell_serial_tl_clock of GenericDigitalOutIOCell_7
     iocell_serial_tl_clock.oe is invalid
     iocell_serial_tl_clock.o is invalid
     iocell_serial_tl_clock.pad_wky is invalid
@@ -379636,7 +379636,7 @@ circuit TestHarness :
     node _serial_tl_clock_T = asClock(iocell_serial_tl_clock.pad_wky)
     serial_tl.clock_wky <= _serial_tl_clock_T
     node _T_21 = bits(custom_boot, 0, 0)
-    inst iocell_custom_boot aof GenericDigitalInIOCell_9
+    inst iocell_custom_boot of GenericDigitalInIOCell_9
     iocell_custom_boot.ie is invalid
     iocell_custom_boot.i is invalid
     iocell_custom_boot.pad_wky is invalid
@@ -379647,7 +379647,7 @@ circuit TestHarness :
     axi4_mem_0.clock_wky <= bundleIn_0_1.clock_wky
     axi4_mem_0.reset_wky <= bundleIn_0_1.reset_wky
     node _T_22 = bits(uart_0.rxd, 0, 0)
-    inst iocell_uart_0_rxd aof GenericDigitalInIOCell_10
+    inst iocell_uart_0_rxd of GenericDigitalInIOCell_10
     iocell_uart_0_rxd.ie is invalid
     iocell_uart_0_rxd.i is invalid
     iocell_uart_0_rxd.pad_wky is invalid
@@ -379655,7 +379655,7 @@ circuit TestHarness :
     iocell_uart_0_rxd.ie <= UInt<1>(1)
     system.uart_0.rxd <= iocell_uart_0_rxd.i
     node _T_23 = bits(system.uart_0.txd, 0, 0)
-    inst iocell_uart_0_txd aof GenericDigitalOutIOCell_8
+    inst iocell_uart_0_txd of GenericDigitalOutIOCell_8
     iocell_uart_0_txd.oe is invalid
     iocell_uart_0_txd.o is invalid
     iocell_uart_0_txd.pad_wky is invalid
@@ -379664,7 +379664,7 @@ circuit TestHarness :
     uart_0.txd <= iocell_uart_0_txd.pad_wky
     wire _WIRE_1 : Clock
     wire _WIRE_2 : AsyncReset
-    inst iocell_reset aof GenericDigitalInIOCell_11
+    inst iocell_reset of GenericDigitalInIOCell_11
     iocell_reset.ie is invalid
     iocell_reset.i is invalid
     iocell_reset.pad_wky is invalid
@@ -379673,7 +379673,7 @@ circuit TestHarness :
     iocell_reset.ie <= UInt<1>(1)
     node _T_25 = asUInt(reset_wky)
     iocell_reset.pad_wky <= _T_25
-    inst iocell_clock aof GenericDigitalInIOCell_12
+    inst iocell_clock of GenericDigitalInIOCell_12
     iocell_clock.ie is invalid
     iocell_clock.i is invalid
     iocell_clock.pad_wky is invalid
@@ -379755,7 +379755,7 @@ circuit TestHarness :
     output io : { flip d : UInt<4>, q : UInt<4>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_42
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_42
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -379763,7 +379763,7 @@ circuit TestHarness :
     output_0 <= output_chain.io.q
     node _output_T_2 = asAsyncReset(reset_wky)
     node _output_T_3 = bits(io.d, 1, 1)
-    inst output_chain_1 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_43
+    inst output_chain_1 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_43
     output_chain_1.clock_wky <= clock_wky
     output_chain_1.reset_wky <= _output_T_2
     output_chain_1.io.d <= _output_T_3
@@ -379771,7 +379771,7 @@ circuit TestHarness :
     output_1 <= output_chain_1.io.q
     node _output_T_4 = asAsyncReset(reset_wky)
     node _output_T_5 = bits(io.d, 2, 2)
-    inst output_chain_2 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_44
+    inst output_chain_2 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_44
     output_chain_2.clock_wky <= clock_wky
     output_chain_2.reset_wky <= _output_T_4
     output_chain_2.io.d <= _output_T_5
@@ -379779,7 +379779,7 @@ circuit TestHarness :
     output_2 <= output_chain_2.io.q
     node _output_T_6 = asAsyncReset(reset_wky)
     node _output_T_7 = bits(io.d, 3, 3)
-    inst output_chain_3 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_45
+    inst output_chain_3 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_45
     output_chain_3.clock_wky <= clock_wky
     output_chain_3.reset_wky <= _output_T_6
     output_chain_3.io.d <= _output_T_7
@@ -379807,7 +379807,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_46
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_46
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -379818,7 +379818,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid_0 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_42
+    inst io_out_source_valid_0 of AsyncResetSynchronizerShiftReg_w1_d3_i0_42
     io_out_source_valid_0.clock_wky <= clock_wky
     io_out_source_valid_0.reset_wky <= reset_wky
     io_out_source_valid_0.io.d <= io.in_wky
@@ -379843,7 +379843,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_47
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_47
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -379854,7 +379854,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid_1 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_43
+    inst io_out_source_valid_1 of AsyncResetSynchronizerShiftReg_w1_d3_i0_43
     io_out_source_valid_1.clock_wky <= clock_wky
     io_out_source_valid_1.reset_wky <= reset_wky
     io_out_source_valid_1.io.d <= io.in_wky
@@ -379879,7 +379879,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_48
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_48
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -379890,7 +379890,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_extend aof AsyncResetSynchronizerShiftReg_w1_d3_i0_44
+    inst io_out_sink_extend of AsyncResetSynchronizerShiftReg_w1_d3_i0_44
     io_out_sink_extend.clock_wky <= clock_wky
     io_out_sink_extend.reset_wky <= reset_wky
     io_out_sink_extend.io.d <= io.in_wky
@@ -379915,7 +379915,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_49
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_49
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -379926,7 +379926,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid aof AsyncResetSynchronizerShiftReg_w1_d3_i0_45
+    inst io_out_sink_valid of AsyncResetSynchronizerShiftReg_w1_d3_i0_45
     io_out_sink_valid.clock_wky <= clock_wky
     io_out_sink_valid.reset_wky <= reset_wky
     io_out_sink_valid.io.d <= io.in_wky
@@ -379952,7 +379952,7 @@ circuit TestHarness :
     widx_incremented <= _widx_incremented_T_2
     node _widx_T_3 = shr(widx_incremented, 1)
     node widx = xor(widx_incremented, _widx_T_3)
-    inst ridx_ridx_gray aof AsyncResetSynchronizerShiftReg_w4_d3_i0
+    inst ridx_ridx_gray of AsyncResetSynchronizerShiftReg_w4_d3_i0
     ridx_ridx_gray.clock_wky <= clock_wky
     ridx_ridx_gray.reset_wky <= reset_wky
     ridx_ridx_gray.io.d <= io.async.ridx
@@ -379988,10 +379988,10 @@ circuit TestHarness :
     io.async.mem[5] <= mem[5]
     io.async.mem[6] <= mem[6]
     io.async.mem[7] <= mem[7]
-    inst source_valid_0 aof AsyncValidSync_24
-    inst source_valid_1 aof AsyncValidSync_25
-    inst sink_extend aof AsyncValidSync_26
-    inst sink_valid aof AsyncValidSync_27
+    inst source_valid_0 of AsyncValidSync_24
+    inst source_valid_1 of AsyncValidSync_25
+    inst sink_extend of AsyncValidSync_26
+    inst sink_valid of AsyncValidSync_27
     node _source_valid_0_reset_T = asUInt(reset_wky)
     node _source_valid_0_reset_T_1 = eq(io.async.safe.sink_reset_n, UInt<1>(0))
     node _source_valid_0_reset_T_2 = or(_source_valid_0_reset_T, _source_valid_0_reset_T_1)
@@ -380076,7 +380076,7 @@ circuit TestHarness :
     output io : { flip d : UInt<4>, q : UInt<4>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_50
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_50
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380084,7 +380084,7 @@ circuit TestHarness :
     output_0 <= output_chain.io.q
     node _output_T_2 = asAsyncReset(reset_wky)
     node _output_T_3 = bits(io.d, 1, 1)
-    inst output_chain_1 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_51
+    inst output_chain_1 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_51
     output_chain_1.clock_wky <= clock_wky
     output_chain_1.reset_wky <= _output_T_2
     output_chain_1.io.d <= _output_T_3
@@ -380092,7 +380092,7 @@ circuit TestHarness :
     output_1 <= output_chain_1.io.q
     node _output_T_4 = asAsyncReset(reset_wky)
     node _output_T_5 = bits(io.d, 2, 2)
-    inst output_chain_2 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_52
+    inst output_chain_2 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_52
     output_chain_2.clock_wky <= clock_wky
     output_chain_2.reset_wky <= _output_T_4
     output_chain_2.io.d <= _output_T_5
@@ -380100,7 +380100,7 @@ circuit TestHarness :
     output_2 <= output_chain_2.io.q
     node _output_T_6 = asAsyncReset(reset_wky)
     node _output_T_7 = bits(io.d, 3, 3)
-    inst output_chain_3 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_53
+    inst output_chain_3 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_53
     output_chain_3.clock_wky <= clock_wky
     output_chain_3.reset_wky <= _output_T_6
     output_chain_3.io.d <= _output_T_7
@@ -380139,7 +380139,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_54
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_54
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380150,7 +380150,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid_0 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_46
+    inst io_out_sink_valid_0 of AsyncResetSynchronizerShiftReg_w1_d3_i0_46
     io_out_sink_valid_0.clock_wky <= clock_wky
     io_out_sink_valid_0.reset_wky <= reset_wky
     io_out_sink_valid_0.io.d <= io.in_wky
@@ -380175,7 +380175,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_55
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_55
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380186,7 +380186,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid_1 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_47
+    inst io_out_sink_valid_1 of AsyncResetSynchronizerShiftReg_w1_d3_i0_47
     io_out_sink_valid_1.clock_wky <= clock_wky
     io_out_sink_valid_1.reset_wky <= reset_wky
     io_out_sink_valid_1.io.d <= io.in_wky
@@ -380211,7 +380211,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_56
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_56
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380222,7 +380222,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_extend aof AsyncResetSynchronizerShiftReg_w1_d3_i0_48
+    inst io_out_source_extend of AsyncResetSynchronizerShiftReg_w1_d3_i0_48
     io_out_source_extend.clock_wky <= clock_wky
     io_out_source_extend.reset_wky <= reset_wky
     io_out_source_extend.io.d <= io.in_wky
@@ -380247,7 +380247,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_57
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_57
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380258,7 +380258,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid aof AsyncResetSynchronizerShiftReg_w1_d3_i0_49
+    inst io_out_source_valid of AsyncResetSynchronizerShiftReg_w1_d3_i0_49
     io_out_source_valid.clock_wky <= clock_wky
     io_out_source_valid.reset_wky <= reset_wky
     io_out_source_valid.io.d <= io.in_wky
@@ -380283,7 +380283,7 @@ circuit TestHarness :
     ridx_incremented <= _ridx_incremented_T_2
     node _ridx_T_3 = shr(ridx_incremented, 1)
     node ridx = xor(ridx_incremented, _ridx_T_3)
-    inst widx_widx_gray aof AsyncResetSynchronizerShiftReg_w4_d3_i0_1
+    inst widx_widx_gray of AsyncResetSynchronizerShiftReg_w4_d3_i0_1
     widx_widx_gray.clock_wky <= clock_wky
     widx_widx_gray.reset_wky <= reset_wky
     widx_widx_gray.io.d <= io.async.widx
@@ -380295,7 +380295,7 @@ circuit TestHarness :
     node _index_T_1 = bits(ridx, 3, 3)
     node _index_T_2 = shl(_index_T_1, 2)
     node index = xor(_index_T, _index_T_2)
-    inst io_deq_bits_deq_bits_reg aof ClockCrossingReg_w4
+    inst io_deq_bits_deq_bits_reg of ClockCrossingReg_w4
     io_deq_bits_deq_bits_reg.clock_wky <= clock_wky
     io_deq_bits_deq_bits_reg.reset_wky <= reset_wky
     io_deq_bits_deq_bits_reg.io.d <= io.async.mem[index]
@@ -380312,10 +380312,10 @@ circuit TestHarness :
     reg ridx_gray : UInt<4>, clock_wky with : (reset => (_ridx_reg_T, UInt<1>(0))) 
     ridx_gray <= ridx
     io.async.ridx <= ridx_gray
-    inst sink_valid_0 aof AsyncValidSync_28
-    inst sink_valid_1 aof AsyncValidSync_29
-    inst source_extend aof AsyncValidSync_30
-    inst source_valid aof AsyncValidSync_31
+    inst sink_valid_0 of AsyncValidSync_28
+    inst sink_valid_1 of AsyncValidSync_29
+    inst source_extend of AsyncValidSync_30
+    inst source_valid of AsyncValidSync_31
     node _sink_valid_0_reset_T = asUInt(reset_wky)
     node _sink_valid_0_reset_T_1 = eq(io.async.safe.source_reset_n, UInt<1>(0))
     node _sink_valid_0_reset_T_2 = or(_sink_valid_0_reset_T, _sink_valid_0_reset_T_1)
@@ -380353,10 +380353,10 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     io is invalid
-    inst source aof AsyncQueueSource_3
+    inst source of AsyncQueueSource_3
     source.clock_wky <= clock_wky
     source.reset_wky <= reset_wky
-    inst sink aof AsyncQueueSink_3
+    inst sink of AsyncQueueSink_3
     sink.clock_wky <= clock_wky
     sink.reset_wky <= reset_wky
     source.clock_wky <= io.enq_clock
@@ -380437,7 +380437,7 @@ circuit TestHarness :
     output io : { flip d : UInt<4>, q : UInt<4>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_58
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_58
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380445,7 +380445,7 @@ circuit TestHarness :
     output_0 <= output_chain.io.q
     node _output_T_2 = asAsyncReset(reset_wky)
     node _output_T_3 = bits(io.d, 1, 1)
-    inst output_chain_1 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_59
+    inst output_chain_1 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_59
     output_chain_1.clock_wky <= clock_wky
     output_chain_1.reset_wky <= _output_T_2
     output_chain_1.io.d <= _output_T_3
@@ -380453,7 +380453,7 @@ circuit TestHarness :
     output_1 <= output_chain_1.io.q
     node _output_T_4 = asAsyncReset(reset_wky)
     node _output_T_5 = bits(io.d, 2, 2)
-    inst output_chain_2 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_60
+    inst output_chain_2 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_60
     output_chain_2.clock_wky <= clock_wky
     output_chain_2.reset_wky <= _output_T_4
     output_chain_2.io.d <= _output_T_5
@@ -380461,7 +380461,7 @@ circuit TestHarness :
     output_2 <= output_chain_2.io.q
     node _output_T_6 = asAsyncReset(reset_wky)
     node _output_T_7 = bits(io.d, 3, 3)
-    inst output_chain_3 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_61
+    inst output_chain_3 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_61
     output_chain_3.clock_wky <= clock_wky
     output_chain_3.reset_wky <= _output_T_6
     output_chain_3.io.d <= _output_T_7
@@ -380489,7 +380489,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_62
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_62
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380500,7 +380500,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid_0 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_50
+    inst io_out_source_valid_0 of AsyncResetSynchronizerShiftReg_w1_d3_i0_50
     io_out_source_valid_0.clock_wky <= clock_wky
     io_out_source_valid_0.reset_wky <= reset_wky
     io_out_source_valid_0.io.d <= io.in_wky
@@ -380525,7 +380525,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_63
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_63
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380536,7 +380536,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid_1 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_51
+    inst io_out_source_valid_1 of AsyncResetSynchronizerShiftReg_w1_d3_i0_51
     io_out_source_valid_1.clock_wky <= clock_wky
     io_out_source_valid_1.reset_wky <= reset_wky
     io_out_source_valid_1.io.d <= io.in_wky
@@ -380561,7 +380561,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_64
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_64
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380572,7 +380572,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_extend aof AsyncResetSynchronizerShiftReg_w1_d3_i0_52
+    inst io_out_sink_extend of AsyncResetSynchronizerShiftReg_w1_d3_i0_52
     io_out_sink_extend.clock_wky <= clock_wky
     io_out_sink_extend.reset_wky <= reset_wky
     io_out_sink_extend.io.d <= io.in_wky
@@ -380597,7 +380597,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_65
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_65
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380608,7 +380608,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid aof AsyncResetSynchronizerShiftReg_w1_d3_i0_53
+    inst io_out_sink_valid of AsyncResetSynchronizerShiftReg_w1_d3_i0_53
     io_out_sink_valid.clock_wky <= clock_wky
     io_out_sink_valid.reset_wky <= reset_wky
     io_out_sink_valid.io.d <= io.in_wky
@@ -380634,7 +380634,7 @@ circuit TestHarness :
     widx_incremented <= _widx_incremented_T_2
     node _widx_T_3 = shr(widx_incremented, 1)
     node widx = xor(widx_incremented, _widx_T_3)
-    inst ridx_ridx_gray aof AsyncResetSynchronizerShiftReg_w4_d3_i0_2
+    inst ridx_ridx_gray of AsyncResetSynchronizerShiftReg_w4_d3_i0_2
     ridx_ridx_gray.clock_wky <= clock_wky
     ridx_ridx_gray.reset_wky <= reset_wky
     ridx_ridx_gray.io.d <= io.async.ridx
@@ -380670,10 +380670,10 @@ circuit TestHarness :
     io.async.mem[5] <= mem[5]
     io.async.mem[6] <= mem[6]
     io.async.mem[7] <= mem[7]
-    inst source_valid_0 aof AsyncValidSync_32
-    inst source_valid_1 aof AsyncValidSync_33
-    inst sink_extend aof AsyncValidSync_34
-    inst sink_valid aof AsyncValidSync_35
+    inst source_valid_0 of AsyncValidSync_32
+    inst source_valid_1 of AsyncValidSync_33
+    inst sink_extend of AsyncValidSync_34
+    inst sink_valid of AsyncValidSync_35
     node _source_valid_0_reset_T = asUInt(reset_wky)
     node _source_valid_0_reset_T_1 = eq(io.async.safe.sink_reset_n, UInt<1>(0))
     node _source_valid_0_reset_T_2 = or(_source_valid_0_reset_T, _source_valid_0_reset_T_1)
@@ -380758,7 +380758,7 @@ circuit TestHarness :
     output io : { flip d : UInt<4>, q : UInt<4>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_66
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_66
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380766,7 +380766,7 @@ circuit TestHarness :
     output_0 <= output_chain.io.q
     node _output_T_2 = asAsyncReset(reset_wky)
     node _output_T_3 = bits(io.d, 1, 1)
-    inst output_chain_1 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_67
+    inst output_chain_1 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_67
     output_chain_1.clock_wky <= clock_wky
     output_chain_1.reset_wky <= _output_T_2
     output_chain_1.io.d <= _output_T_3
@@ -380774,7 +380774,7 @@ circuit TestHarness :
     output_1 <= output_chain_1.io.q
     node _output_T_4 = asAsyncReset(reset_wky)
     node _output_T_5 = bits(io.d, 2, 2)
-    inst output_chain_2 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_68
+    inst output_chain_2 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_68
     output_chain_2.clock_wky <= clock_wky
     output_chain_2.reset_wky <= _output_T_4
     output_chain_2.io.d <= _output_T_5
@@ -380782,7 +380782,7 @@ circuit TestHarness :
     output_2 <= output_chain_2.io.q
     node _output_T_6 = asAsyncReset(reset_wky)
     node _output_T_7 = bits(io.d, 3, 3)
-    inst output_chain_3 aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_69
+    inst output_chain_3 of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_69
     output_chain_3.clock_wky <= clock_wky
     output_chain_3.reset_wky <= _output_T_6
     output_chain_3.io.d <= _output_T_7
@@ -380821,7 +380821,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_70
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_70
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380832,7 +380832,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid_0 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_54
+    inst io_out_sink_valid_0 of AsyncResetSynchronizerShiftReg_w1_d3_i0_54
     io_out_sink_valid_0.clock_wky <= clock_wky
     io_out_sink_valid_0.reset_wky <= reset_wky
     io_out_sink_valid_0.io.d <= io.in_wky
@@ -380857,7 +380857,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_71
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_71
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380868,7 +380868,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_sink_valid_1 aof AsyncResetSynchronizerShiftReg_w1_d3_i0_55
+    inst io_out_sink_valid_1 of AsyncResetSynchronizerShiftReg_w1_d3_i0_55
     io_out_sink_valid_1.clock_wky <= clock_wky
     io_out_sink_valid_1.reset_wky <= reset_wky
     io_out_sink_valid_1.io.d <= io.in_wky
@@ -380893,7 +380893,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_72
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_72
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380904,7 +380904,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_extend aof AsyncResetSynchronizerShiftReg_w1_d3_i0_56
+    inst io_out_source_extend of AsyncResetSynchronizerShiftReg_w1_d3_i0_56
     io_out_source_extend.clock_wky <= clock_wky
     io_out_source_extend.reset_wky <= reset_wky
     io_out_source_extend.io.d <= io.in_wky
@@ -380929,7 +380929,7 @@ circuit TestHarness :
     output io : { flip d : UInt<1>, q : UInt<1>}
     node _output_T = asAsyncReset(reset_wky)
     node _output_T_1 = bits(io.d, 0, 0)
-    inst output_chain aof AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_73
+    inst output_chain of AsyncResetSynchronizerPrimitiveShiftReg_d3_i0_73
     output_chain.clock_wky <= clock_wky
     output_chain.reset_wky <= _output_T
     output_chain.io.d <= _output_T_1
@@ -380940,7 +380940,7 @@ circuit TestHarness :
     output io : { flip in_wky : UInt<1>, out_wky : UInt<1>}
     input clock_wky : Clock
     input reset_wky : AsyncReset
-    inst io_out_source_valid aof AsyncResetSynchronizerShiftReg_w1_d3_i0_57
+    inst io_out_source_valid of AsyncResetSynchronizerShiftReg_w1_d3_i0_57
     io_out_source_valid.clock_wky <= clock_wky
     io_out_source_valid.reset_wky <= reset_wky
     io_out_source_valid.io.d <= io.in_wky
@@ -380965,7 +380965,7 @@ circuit TestHarness :
     ridx_incremented <= _ridx_incremented_T_2
     node _ridx_T_3 = shr(ridx_incremented, 1)
     node ridx = xor(ridx_incremented, _ridx_T_3)
-    inst widx_widx_gray aof AsyncResetSynchronizerShiftReg_w4_d3_i0_3
+    inst widx_widx_gray of AsyncResetSynchronizerShiftReg_w4_d3_i0_3
     widx_widx_gray.clock_wky <= clock_wky
     widx_widx_gray.reset_wky <= reset_wky
     widx_widx_gray.io.d <= io.async.widx
@@ -380977,7 +380977,7 @@ circuit TestHarness :
     node _index_T_1 = bits(ridx, 3, 3)
     node _index_T_2 = shl(_index_T_1, 2)
     node index = xor(_index_T, _index_T_2)
-    inst io_deq_bits_deq_bits_reg aof ClockCrossingReg_w4_1
+    inst io_deq_bits_deq_bits_reg of ClockCrossingReg_w4_1
     io_deq_bits_deq_bits_reg.clock_wky <= clock_wky
     io_deq_bits_deq_bits_reg.reset_wky <= reset_wky
     io_deq_bits_deq_bits_reg.io.d <= io.async.mem[index]
@@ -380994,10 +380994,10 @@ circuit TestHarness :
     reg ridx_gray : UInt<4>, clock_wky with : (reset => (_ridx_reg_T, UInt<1>(0))) 
     ridx_gray <= ridx
     io.async.ridx <= ridx_gray
-    inst sink_valid_0 aof AsyncValidSync_36
-    inst sink_valid_1 aof AsyncValidSync_37
-    inst source_extend aof AsyncValidSync_38
-    inst source_valid aof AsyncValidSync_39
+    inst sink_valid_0 of AsyncValidSync_36
+    inst sink_valid_1 of AsyncValidSync_37
+    inst source_extend of AsyncValidSync_38
+    inst source_valid of AsyncValidSync_39
     node _sink_valid_0_reset_T = asUInt(reset_wky)
     node _sink_valid_0_reset_T_1 = eq(io.async.safe.source_reset_n, UInt<1>(0))
     node _sink_valid_0_reset_T_2 = or(_sink_valid_0_reset_T, _sink_valid_0_reset_T_1)
@@ -381035,10 +381035,10 @@ circuit TestHarness :
     clock_wky is invalid
     reset_wky is invalid
     io is invalid
-    inst source aof AsyncQueueSource_4
+    inst source of AsyncQueueSource_4
     source.clock_wky <= clock_wky
     source.reset_wky <= reset_wky
-    inst sink aof AsyncQueueSink_4
+    inst sink of AsyncQueueSink_4
     sink.clock_wky <= clock_wky
     sink.reset_wky <= reset_wky
     source.clock_wky <= io.enq_clock
@@ -383811,7 +383811,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_108
+    inst plusarg_reader of plusarg_reader_108
     plusarg_reader.out_wky is invalid
     node _T_1204 = orr(inflight)
     node _T_1205 = eq(_T_1204, UInt<1>(0))
@@ -384142,7 +384142,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_109
+    inst plusarg_reader_1 of plusarg_reader_109
     plusarg_reader_1.out_wky is invalid
     node _T_1273 = orr(inflight_1)
     node _T_1274 = eq(_T_1273, UInt<1>(0))
@@ -384396,7 +384396,7 @@ circuit TestHarness :
     client_tl is invalid
     wire manager_tl : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<1>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<1>, sink : UInt<2>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     manager_tl is invalid
-    inst monitor aof TLMonitor_53
+    inst monitor of TLMonitor_53
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= manager_tl.d.bits_wky.corrupt
@@ -384427,10 +384427,10 @@ circuit TestHarness :
     outChannels_2 is invalid
     wire outChannels_3 : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<4>, address : UInt<29>, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}}
     outChannels_3 is invalid
-    inst outArb aof HellaPeekingArbiter_1
+    inst outArb of HellaPeekingArbiter_1
     outArb.clock_wky <= clock_wky
     outArb.reset_wky <= reset_wky
-    inst outSer aof GenericSerializer_1
+    inst outSer of GenericSerializer_1
     outSer.clock_wky <= clock_wky
     outSer.reset_wky <= reset_wky
     wire _WIRE : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {chanId : UInt<3>, opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<4>, address : UInt<32>, data : UInt<64>, corrupt : UInt<1>, union : UInt<8>, last : UInt<1>}}
@@ -384696,7 +384696,7 @@ circuit TestHarness :
     io.ser.out_wky.bits_wky <= outSer.io.out_wky.bits_wky
     io.ser.out_wky.valid <= outSer.io.out_wky.valid
     outSer.io.out_wky.ready <= io.ser.out_wky.ready
-    inst inDes aof GenericDeserializer_1
+    inst inDes of GenericDeserializer_1
     inDes.clock_wky <= clock_wky
     inDes.reset_wky <= reset_wky
     inDes.io.in_wky.bits_wky <= io.ser.in_wky.bits_wky
@@ -386381,7 +386381,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_110
+    inst plusarg_reader of plusarg_reader_110
     plusarg_reader.out_wky is invalid
     node _T_665 = orr(inflight)
     node _T_666 = eq(_T_665, UInt<1>(0))
@@ -386712,7 +386712,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_111
+    inst plusarg_reader_1 of plusarg_reader_111
     plusarg_reader_1.out_wky is invalid
     node _T_734 = orr(inflight_1)
     node _T_735 = eq(_T_734, UInt<1>(0))
@@ -386749,7 +386749,7 @@ circuit TestHarness :
     auto is invalid
     wire in_wky : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<8>, address : UInt<29>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<8>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     in_wky is invalid
-    inst monitor aof TLMonitor_54
+    inst monitor of TLMonitor_54
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= in_wky.d.bits_wky.corrupt
@@ -388957,7 +388957,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_112
+    inst plusarg_reader of plusarg_reader_112
     plusarg_reader.out_wky is invalid
     node _T_652 = orr(inflight)
     node _T_653 = eq(_T_652, UInt<1>(0))
@@ -389275,7 +389275,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_113
+    inst plusarg_reader_1 of plusarg_reader_113
     plusarg_reader_1.out_wky is invalid
     node _T_716 = orr(inflight_1)
     node _T_717 = eq(_T_716, UInt<1>(0))
@@ -389312,7 +389312,7 @@ circuit TestHarness :
     auto is invalid
     wire in_wky : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<8>, address : UInt<18>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<8>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     in_wky is invalid
-    inst monitor aof TLMonitor_55
+    inst monitor of TLMonitor_55
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= in_wky.d.bits_wky.corrupt
@@ -390984,7 +390984,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_114
+    inst plusarg_reader of plusarg_reader_114
     plusarg_reader.out_wky is invalid
     node _T_722 = orr(inflight)
     node _T_723 = eq(_T_722, UInt<1>(0))
@@ -391302,7 +391302,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_115
+    inst plusarg_reader_1 of plusarg_reader_115
     plusarg_reader_1.out_wky is invalid
     node _T_786 = orr(inflight_1)
     node _T_787 = eq(_T_786, UInt<1>(0))
@@ -391339,7 +391339,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<4>, address : UInt<29>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<4>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_56
+    inst monitor of TLMonitor_56
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -393914,7 +393914,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_116
+    inst plusarg_reader of plusarg_reader_116
     plusarg_reader.out_wky is invalid
     node _T_665 = orr(inflight)
     node _T_666 = eq(_T_665, UInt<1>(0))
@@ -394245,7 +394245,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_117
+    inst plusarg_reader_1 of plusarg_reader_117
     plusarg_reader_1.out_wky is invalid
     node _T_734 = orr(inflight_1)
     node _T_735 = eq(_T_734, UInt<1>(0))
@@ -394418,7 +394418,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<2>, source : UInt<8>, address : UInt<29>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<2>, source : UInt<8>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_57
+    inst monitor of TLMonitor_57
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -394445,7 +394445,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_q aof Queue_33
+    inst bundleOut_0_a_q of Queue_33
     bundleOut_0_a_q.clock_wky <= clock_wky
     bundleOut_0_a_q.reset_wky <= reset_wky
     bundleOut_0_a_q.io.enq.valid <= bundleIn_0.a.valid
@@ -394459,7 +394459,7 @@ circuit TestHarness :
     bundleOut_0_a_q.io.enq.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     bundleIn_0.a.ready <= bundleOut_0_a_q.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_q.io.deq
-    inst bundleIn_0_d_q aof Queue_34
+    inst bundleIn_0_d_q of Queue_34
     bundleIn_0_d_q.clock_wky <= clock_wky
     bundleIn_0_d_q.reset_wky <= reset_wky
     bundleIn_0_d_q.io.enq.valid <= bundleOut_0.d.valid
@@ -396054,7 +396054,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_118
+    inst plusarg_reader of plusarg_reader_118
     plusarg_reader.out_wky is invalid
     node _T_665 = orr(inflight)
     node _T_666 = eq(_T_665, UInt<1>(0))
@@ -396385,7 +396385,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_119
+    inst plusarg_reader_1 of plusarg_reader_119
     plusarg_reader_1.out_wky is invalid
     node _T_734 = orr(inflight_1)
     node _T_735 = eq(_T_734, UInt<1>(0))
@@ -396466,7 +396466,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<4>, address : UInt<29>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<4>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_58
+    inst monitor of TLMonitor_58
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -396572,7 +396572,7 @@ circuit TestHarness :
     bundleIn_0.d.bits_wky.source <= _bundleIn_0_d_bits_source_T
     node _bundleIn_0_d_bits_size_T = mux(dFirst, dFirst_size, dOrig)
     bundleIn_0.d.bits_wky.size <= _bundleIn_0_d_bits_size_T
-    inst repeater aof Repeater_7
+    inst repeater of Repeater_7
     repeater.io is invalid
     repeater.clock_wky <= clock_wky
     repeater.reset_wky <= reset_wky
@@ -398245,7 +398245,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_120
+    inst plusarg_reader of plusarg_reader_120
     plusarg_reader.out_wky is invalid
     node _T_652 = orr(inflight)
     node _T_653 = eq(_T_652, UInt<1>(0))
@@ -398563,7 +398563,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_121
+    inst plusarg_reader_1 of plusarg_reader_121
     plusarg_reader_1.out_wky is invalid
     node _T_716 = orr(inflight_1)
     node _T_717 = eq(_T_716, UInt<1>(0))
@@ -398644,7 +398644,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<3>, source : UInt<4>, address : UInt<18>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<3>, source : UInt<4>, sink : UInt<1>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_59
+    inst monitor of TLMonitor_59
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -398750,7 +398750,7 @@ circuit TestHarness :
     bundleIn_0.d.bits_wky.source <= _bundleIn_0_d_bits_source_T
     node _bundleIn_0_d_bits_size_T = mux(dFirst, dFirst_size, dOrig)
     bundleIn_0.d.bits_wky.size <= _bundleIn_0_d_bits_size_T
-    inst repeater aof Repeater_8
+    inst repeater of Repeater_8
     repeater.io is invalid
     repeater.clock_wky <= clock_wky
     repeater.reset_wky <= reset_wky
@@ -400947,7 +400947,7 @@ circuit TestHarness :
     node _inflight_sizes_T_2 = and(_inflight_sizes_T, _inflight_sizes_T_1)
     inflight_sizes <= _inflight_sizes_T_2
     reg watchdog : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader aof plusarg_reader_122
+    inst plusarg_reader of plusarg_reader_122
     plusarg_reader.out_wky is invalid
     node _T_1204 = orr(inflight)
     node _T_1205 = eq(_T_1204, UInt<1>(0))
@@ -401278,7 +401278,7 @@ circuit TestHarness :
     node _inflight_sizes_T_5 = and(_inflight_sizes_T_3, _inflight_sizes_T_4)
     inflight_sizes_1 <= _inflight_sizes_T_5
     reg watchdog_1 : UInt<32>, clock_wky with : (reset => (reset_wky, UInt<32>(0))) 
-    inst plusarg_reader_1 aof plusarg_reader_123
+    inst plusarg_reader_1 of plusarg_reader_123
     plusarg_reader_1.out_wky is invalid
     node _T_1273 = orr(inflight_1)
     node _T_1274 = eq(_T_1273, UInt<1>(0))
@@ -401451,7 +401451,7 @@ circuit TestHarness :
     auto is invalid
     wire bundleIn_0 : {a : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<3>, size : UInt<4>, source : UInt<1>, address : UInt<32>, user : {}, echo : {}, mask : UInt<8>, data : UInt<64>, corrupt : UInt<1>}},  flip d : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {opcode : UInt<3>, param : UInt<2>, size : UInt<4>, source : UInt<1>, sink : UInt<2>, denied : UInt<1>, user : {}, echo : {}, data : UInt<64>, corrupt : UInt<1>}}}
     bundleIn_0 is invalid
-    inst monitor aof TLMonitor_60
+    inst monitor of TLMonitor_60
     monitor.clock_wky <= clock_wky
     monitor.reset_wky <= reset_wky
     monitor.io.in_wky.d.bits_wky.corrupt <= bundleIn_0.d.bits_wky.corrupt
@@ -401478,7 +401478,7 @@ circuit TestHarness :
     bundleOut_0 is invalid
     auto.out_wky <- bundleOut_0
     bundleIn_0 <- auto.in_wky
-    inst bundleOut_0_a_q aof Queue_35
+    inst bundleOut_0_a_q of Queue_35
     bundleOut_0_a_q.clock_wky <= clock_wky
     bundleOut_0_a_q.reset_wky <= reset_wky
     bundleOut_0_a_q.io.enq.valid <= bundleIn_0.a.valid
@@ -401492,7 +401492,7 @@ circuit TestHarness :
     bundleOut_0_a_q.io.enq.bits_wky.opcode <= bundleIn_0.a.bits_wky.opcode
     bundleIn_0.a.ready <= bundleOut_0_a_q.io.enq.ready
     bundleOut_0.a <- bundleOut_0_a_q.io.deq
-    inst bundleIn_0_d_q aof Queue_36
+    inst bundleIn_0_d_q of Queue_36
     bundleIn_0_d_q.clock_wky <= clock_wky
     bundleIn_0_d_q.reset_wky <= reset_wky
     bundleIn_0_d_q.io.enq.valid <= bundleOut_0.d.valid
@@ -401533,57 +401533,57 @@ circuit TestHarness :
     reset_wky is invalid
     auto is invalid
     io is invalid
-    inst adapter aof SerialAdapter
+    inst adapter of SerialAdapter
     adapter.clock_wky is invalid
     adapter.reset_wky is invalid
     adapter.auto is invalid
     adapter.io is invalid
     adapter.clock_wky <= clock_wky
     adapter.reset_wky <= reset_wky
-    inst serdesser aof TLSerdesser_1
+    inst serdesser of TLSerdesser_1
     serdesser.clock_wky is invalid
     serdesser.reset_wky is invalid
     serdesser.auto is invalid
     serdesser.io is invalid
     serdesser.clock_wky <= clock_wky
     serdesser.reset_wky <= reset_wky
-    inst srams aof TLRAM
+    inst srams of TLRAM
     srams.clock_wky is invalid
     srams.reset_wky is invalid
     srams.auto is invalid
     srams.clock_wky <= clock_wky
     srams.reset_wky <= reset_wky
-    inst rom aof TLROM_1
+    inst rom of TLROM_1
     rom.clock_wky is invalid
     rom.reset_wky is invalid
     rom.auto is invalid
     rom.clock_wky <= clock_wky
     rom.reset_wky <= reset_wky
-    inst xbar aof TLXbar_10
+    inst xbar of TLXbar_10
     xbar.clock_wky is invalid
     xbar.reset_wky is invalid
     xbar.auto is invalid
     xbar.clock_wky <= clock_wky
     xbar.reset_wky <= reset_wky
-    inst buffer aof TLBuffer_18
+    inst buffer of TLBuffer_18
     buffer.clock_wky is invalid
     buffer.reset_wky is invalid
     buffer.auto is invalid
     buffer.clock_wky <= clock_wky
     buffer.reset_wky <= reset_wky
-    inst fragmenter aof TLFragmenter_7
+    inst fragmenter of TLFragmenter_7
     fragmenter.clock_wky is invalid
     fragmenter.reset_wky is invalid
     fragmenter.auto is invalid
     fragmenter.clock_wky <= clock_wky
     fragmenter.reset_wky <= reset_wky
-    inst fragmenter_1 aof TLFragmenter_8
+    inst fragmenter_1 of TLFragmenter_8
     fragmenter_1.clock_wky is invalid
     fragmenter_1.reset_wky is invalid
     fragmenter_1.auto is invalid
     fragmenter_1.clock_wky <= clock_wky
     fragmenter_1.reset_wky <= reset_wky
-    inst buffer_1 aof TLBuffer_19
+    inst buffer_1 of TLBuffer_19
     buffer_1.clock_wky is invalid
     buffer_1.reset_wky is invalid
     buffer_1.auto is invalid
@@ -401737,10 +401737,10 @@ circuit TestHarness :
     input clock_wky : Clock
     input reset_wky : Reset
     output io : { flip uart : {txd : UInt<1>,  flip rxd : UInt<1>}}
-    inst txfifo aof Queue_37
+    inst txfifo of Queue_37
     txfifo.clock_wky <= clock_wky
     txfifo.reset_wky <= reset_wky
-    inst rxfifo aof Queue_38
+    inst rxfifo of Queue_38
     rxfifo.clock_wky <= clock_wky
     rxfifo.reset_wky <= reset_wky
     reg txState : UInt<2>, clock_wky with : (reset => (reset_wky, UInt<2>(0))) 
@@ -401947,7 +401947,7 @@ circuit TestHarness :
     node _T_30 = and(_T_29, rxBaudWrap)
     node _T_31 = and(_T_30, txfifo.io.enq.ready)
     rxfifo.io.deq.ready <= _T_31
-    inst sim aof SimUART
+    inst sim of SimUART
     sim.serial is invalid
     sim.reset_wky is invalid
     sim.clock_wky is invalid
@@ -401966,7 +401966,7 @@ circuit TestHarness :
     output io : {success : UInt<1>}
     wire buildtopClock : Clock
     wire buildtopReset : Reset
-    inst chiptop aof ChipTop
+    inst chiptop of ChipTop
     io.success <= UInt<1>(0)
     wire refClkBundle : {clock_wky : Clock, reset_wky : Reset}
     buildtopClock <= refClkBundle.clock_wky
@@ -401989,7 +401989,7 @@ circuit TestHarness :
     chiptop.jtag.TCK <= _WIRE_2.TCK
     chiptop.jtag.TMS <= _WIRE_2.TMS
     chiptop.jtag.TDI <= _WIRE_2.TDI
-    inst SimJTAG aof SimJTAG
+    inst SimJTAG of SimJTAG
     SimJTAG.exit is invalid
     SimJTAG.init_done is invalid
     SimJTAG.enable is invalid
@@ -402006,7 +402006,7 @@ circuit TestHarness :
     SimJTAG.jtag.TDO.data <= _WIRE_2.TDO.data
     SimJTAG.clock_wky <= buildtopClock
     SimJTAG.reset_wky <= _T
-    inst plusarg_reader aof plusarg_reader_107
+    inst plusarg_reader of plusarg_reader_107
     plusarg_reader.out_wky is invalid
     SimJTAG.enable <= plusarg_reader.out_wky
     SimJTAG.init_done <= _T_2
@@ -402031,7 +402031,7 @@ circuit TestHarness :
       skip
 }
     node _T_10 = asClock(UInt<1>(0))
-    inst AsyncQueue aof AsyncQueue
+    inst AsyncQueue of AsyncQueue
     AsyncQueue.clock_wky <= _T_10
     AsyncQueue.reset_wky <= UInt<1>(0)
     AsyncQueue.io.enq.bits_wky <= chiptop.serial_tl.bits_wky.out_wky.bits_wky
@@ -402043,7 +402043,7 @@ circuit TestHarness :
     AsyncQueue.io.deq_clock <= buildtopClock
     node _T_12 = asUInt(buildtopReset)
     AsyncQueue.io.deq_reset <= _T_12
-    inst AsyncQueue_1 aof AsyncQueue_1
+    inst AsyncQueue_1 of AsyncQueue_1
     AsyncQueue_1.clock_wky <= _T_10
     AsyncQueue_1.reset_wky <= UInt<1>(0)
     chiptop.serial_tl.bits_wky.in_wky.bits_wky <= AsyncQueue_1.io.deq.bits_wky
@@ -402062,7 +402062,7 @@ circuit TestHarness :
     _WIRE_3.out_wky.bits_wky <= AsyncQueue.io.deq.bits_wky
     _WIRE_3.out_wky.valid <= AsyncQueue.io.deq.valid
     AsyncQueue.io.deq.ready <= _WIRE_3.out_wky.ready
-    inst ram aof SerialRAM
+    inst ram of SerialRAM
     ram.clock_wky <= buildtopClock
     ram.reset_wky <= buildtopReset
     ram.io.ser.out_wky.bits_wky <= _WIRE_3.out_wky.bits_wky
@@ -402072,7 +402072,7 @@ circuit TestHarness :
     _WIRE_3.in_wky.valid <= ram.io.ser.in_wky.valid
     ram.io.ser.in_wky.ready <= _WIRE_3.in_wky.ready
     node _T_15 = asUInt(buildtopReset)
-    inst SimSerial aof SimSerial
+    inst SimSerial of SimSerial
     SimSerial.exit is invalid
     SimSerial.serial is invalid
     SimSerial.reset_wky is invalid
@@ -402091,14 +402091,14 @@ circuit TestHarness :
       skip
 }
     chiptop.custom_boot <= UInt<1>(0)
-    inst simdram aof SimDRAM
+    inst simdram of SimDRAM
     simdram.axi is invalid
     simdram.reset_wky is invalid
     simdram.clock_wky is invalid
     simdram.axi <- chiptop.axi4_mem_0.bits_wky
     simdram.clock_wky <= chiptop.axi4_mem_0.clock_wky
     simdram.reset_wky <= chiptop.axi4_mem_0.reset_wky
-    inst uart_sim_0 aof UARTAdapter
+    inst uart_sim_0 of UARTAdapter
     uart_sim_0.clock_wky <= clock_wky
     uart_sim_0.reset_wky <= reset_wky
     uart_sim_0.io.uart.txd <= chiptop.uart_0.txd

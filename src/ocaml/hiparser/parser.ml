@@ -23,7 +23,7 @@ let hiparse file =
   let lexbuf = Lexing.from_channel ch in
   lexbuf.lex_curr_p <- { lexbuf.lex_curr_p with pos_lnum = 1 };
   try
-    let ast = FirrtlParser.file FirrtlLexer.token lexbuf in
+    let ast = FirrtlParser.file (FirrtlLexer.token (ref false)) lexbuf in
     close_in ch;
     ast
   with

@@ -28,19 +28,22 @@ let comment_line = ('@'([^ '\n' ]+))|('#'([^ '\n' ]+))
 let comment_symbol = ['{' '}' '"' ':' '\'' ',' '~' '|' '>' '\n' '\r']
 let comment_line' = (comment_symbol|letter)*
 
-rule line_comment = parse
- ("\r\n"|'\n'|'\r')                     { reset_cnum(); incr lnum; token lexbuf }
-| _                                     { upd_cnum lexbuf; line_comment lexbuf }
+rule line_comment in_quote = parse
+ ("\r\n"|'\n'|'\r')                     { reset_cnum(); incr lnum; token in_quote lexbuf }
+| _                                     { upd_cnum lexbuf; line_comment in_quote lexbuf }
                                    
-and token = parse
+and token in_quote = parse
 
-| [' ' '\t']                            { upd_cnum lexbuf; token lexbuf }
-| ("\r\n"|'\n'|'\r')                    { reset_cnum(); incr lnum; token lexbuf }
-| '@'                                   { upd_cnum lexbuf; line_comment lexbuf }
-| ';'                                   { upd_cnum lexbuf; line_comment lexbuf }
-| "FIRRTL version"                      { upd_cnum lexbuf; line_comment lexbuf }
-| "%[[" comment_line' "]]"              { upd_cnum lexbuf; line_comment lexbuf }
+| [' ' '\t']                            { upd_cnum lexbuf; token in_quote lexbuf }
+| ("\r\n"|'\n'|'\r')                    { reset_cnum(); incr lnum; token in_quote lexbuf }
+| '@'                                   { upd_cnum lexbuf; line_comment in_quote lexbuf }
+| ';'                                   { upd_cnum lexbuf; line_comment in_quote lexbuf }
+| "printf"                              { upd_cnum lexbuf; line_comment in_quote lexbuf }
+| "FIRRTL version"                      { upd_cnum lexbuf; line_comment in_quote lexbuf }
+| "%[[" comment_line' "]]"              { upd_cnum lexbuf; line_comment in_quote lexbuf }
 | '('                                   { upd_cnum lexbuf; PAR_OPEN }
+| "assert"                              { upd_cnum lexbuf; ASSERT }
+| "assume"                              { upd_cnum lexbuf; ASSUME }
 | ')'                                   { upd_cnum lexbuf; PAR_CLOSE }
 | '<'                                   { upd_cnum lexbuf; ANG_OPEN }
 | '>'                                   { upd_cnum lexbuf; ANG_CLOSE }
@@ -48,19 +51,26 @@ and token = parse
 | ']'                                   { upd_cnum lexbuf; SQR_CLOSE }
 | '{'                                   { upd_cnum lexbuf; BRA_OPEN }
 | '}'                                   { upd_cnum lexbuf; BRA_CLOSE }
-| '"'                                   { upd_cnum lexbuf; QUOT } 
+| '"'                                   { upd_cnum lexbuf; in_quote := not !in_quote; QUOT } 
 | '_'                                   { upd_cnum lexbuf; UNDERSCORE }
 | "b" (binary_digit+ as str)            { upd_cnum lexbuf; BINARY str }
-| "b" (s_binary_digit+ as str)          { upd_cnum lexbuf; S_BINARY str }
+| "b" (s_binary_digit+ as str)            { upd_cnum lexbuf; S_BINARY str }
+(*| "-b" (binary_digit+ as str)          { upd_cnum lexbuf; S_BINARY0 str }
+| "0b" (binary_digit+ as str)           { upd_cnum lexbuf; BINARY0 str }*)
 | "o" (numeral+ as str)                 { upd_cnum lexbuf; OCTAL str }
 | "o" (s_numeral+ as str)               { upd_cnum lexbuf; S_OCTAL str }
-| "h" (hex+ as str)                     { upd_cnum lexbuf; HEX_DECIMAL str }
+| "h" (hex+ as str)                     { upd_cnum lexbuf;
+                                          if not !in_quote && str = "ead" then EXPR_HEAD
+                                          else HEX_DECIMAL str }
 | "h" (s_hex+ as str)                   { upd_cnum lexbuf; S_HEX_DECIMAL str }
 | ':'                                   { upd_cnum lexbuf; KEYWORD }
 | ','                                   { upd_cnum lexbuf; SPRT }
 | '.'                                   { upd_cnum lexbuf; FULL }
+(*| numeral '.' '0'* numeral as str     { upd_cnum lexbuf; DECIMAL str }*)
 | numeral as str                        { upd_cnum lexbuf; NUMERAL str }
 | s_numeral as str                      { upd_cnum lexbuf; S_NUMERAL str }
+(* | '"' (([^'"']|escape_space)* as str) '"'
+ *                                      { upd_cnum lexbuf; STRING str } *)
 | "circuit"                             { upd_cnum lexbuf; CIRCUIT }
 | "module"                              { upd_cnum lexbuf; STM_MODULE }
 | "public module"                       { upd_cnum lexbuf; STM_PUBMODULE }
@@ -97,7 +107,7 @@ and token = parse
 | "orr"                                 { upd_cnum lexbuf; EXPR_ORR}
 | "xorr"                                { upd_cnum lexbuf; EXPR_XORR}
 | "tail"                                { upd_cnum lexbuf; EXPR_TAIL}
-| "ahead"                               { upd_cnum lexbuf; EXPR_HEAD}
+| "head"                               { upd_cnum lexbuf; EXPR_HEAD}
 | "pad"                                 { upd_cnum lexbuf; EXPR_PAD}
 | "shl"                                 { upd_cnum lexbuf; EXPR_SHL}
 | "shr"                                 { upd_cnum lexbuf; EXPR_SHR}
@@ -109,6 +119,7 @@ and token = parse
 
 | "asUInt"                              { upd_cnum lexbuf;  EXPR_ASUINT}
 | "asSInt"                              { upd_cnum lexbuf; EXPR_ASSINT }
+(*| "asFixed"                           { upd_cnum lexbuf; EXPR_ASFIXED }*)
 | "asClock"                             { upd_cnum lexbuf; EXPR_ASCLOCK }
 | "asAsyncReset"                        { upd_cnum lexbuf; EXPR_ASASYNC }
 
@@ -121,9 +132,18 @@ and token = parse
 | "node"                                { upd_cnum lexbuf; STM_NODE }
 | "="                                   { upd_cnum lexbuf; STM_NASS }
 | "inst"                                { upd_cnum lexbuf; STM_INST }
-| "aof"                                 { upd_cnum lexbuf; KEYWORD_OF }
+| "of"                                 { upd_cnum lexbuf; KEYWORD_OF }
 | "is invalid"                          { upd_cnum lexbuf; STM_INVALID}
 | "invalidate"                          { upd_cnum lexbuf; STM_INVALID0}
+| "data-type"                           { upd_cnum lexbuf; STM_DATATYPE}
+| "depth"                               { upd_cnum lexbuf; STM_DEPTH}
+| "read-latency"                        { upd_cnum lexbuf; STM_READ_L}
+| "write-latency"                       { upd_cnum lexbuf; STM_WRITE_L}
+| "reader"                              { upd_cnum lexbuf; STM_READ}
+| "writer"                              { upd_cnum lexbuf; STM_WRITE}
+| "read-under-write"                    { upd_cnum lexbuf; STM_READWRITE}
+(*| "new"                                 { upd_cnum lexbuf; M_NEW}
+| "old"                                 { upd_cnum lexbuf; M_OLD}*)
 | "undefined"                           { upd_cnum lexbuf; M_UNDEFINED}
 
 | "gt"                                  { upd_cnum lexbuf; EXPR_GT }
@@ -134,19 +154,25 @@ and token = parse
 | "neq"                                 { upd_cnum lexbuf; EXPR_NEQ }
 
 
-| "cmem"                                { upd_cnum lexbuf; STM_MEM }
+| "cmem"                                { upd_cnum lexbuf; STM_CMEM }
 | "smem"                                { upd_cnum lexbuf; STM_SMEM }
-| "infer mport"                         { upd_cnum lexbuf; STM_MEM_INFER }
-| "read mport"                          { upd_cnum lexbuf; STM_MEM_READ }
-| "write mport"                         { upd_cnum lexbuf; STM_MEM_WRITE }
+| "mem"                                { upd_cnum lexbuf; STM_MEM }
+| "infer mport"                         { upd_cnum lexbuf; STM_CMEM_INFER }
+| "read mport"                          { upd_cnum lexbuf; STM_CMEM_READ }
+| "write mport"                         { upd_cnum lexbuf; STM_CMEM_WRITE }
  
 (* Types *)
 | "UInt"                                { upd_cnum lexbuf; UINT }
 | "SInt"                                { upd_cnum lexbuf; SINT }
 | "Int"                                 { upd_cnum lexbuf; SINT }
+(*
+| "Analog"                              { upd_cnum lexbuf; ANALOG } *)
 | "Clock"                               { upd_cnum lexbuf; CLOCK }
 | "AsyncReset"                          { upd_cnum lexbuf; ASYNC }
 | "Reset"                               { upd_cnum lexbuf; RESET }
+(* 
+| "Fixed"                               { upd_cnum lexbuf; FIXED }
+ *)
 | "flip"                                { upd_cnum lexbuf; FLIP }
 | symbol as str                         { upd_cnum lexbuf; SYMBOL str }
 | eof                                   { EOF }

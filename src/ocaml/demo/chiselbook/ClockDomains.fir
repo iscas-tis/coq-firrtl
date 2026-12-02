@@ -66,10 +66,10 @@ circuit ClockDomains :
     input reset_wky: UInt<1>
     output io : { errCnt : UInt<8>}
 
-    inst s aof SourceClock @[ClockDomains.scala 62:17]
+    inst s of SourceClock @[ClockDomains.scala 62:17]
     s.clock <= clock
     s.reset_wky <= reset_wky
-    inst d aof SinkClock @[ClockDomains.scala 63:17]
+    inst d of SinkClock @[ClockDomains.scala 63:17]
     d.clock <= clock
     d.reset_wky <= reset_wky
     d.io.c <= s.io.c @[ClockDomains.scala 65:10]

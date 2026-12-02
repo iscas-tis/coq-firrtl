@@ -92,10 +92,10 @@ circuit PopulationCount :
     input reset_wky: UInt<1>
     output io : { flip dinValid : UInt<1>, dinReady : UInt<1>, flip din : UInt<8>, popCntValid : UInt<1>, flip popCntReady : UInt<1>, popCnt : UInt<4>}
 
-    inst fsm aof PopCountFSM @[PopulationCount.scala 92:19]
+    inst fsm of PopCountFSM @[PopulationCount.scala 92:19]
     fsm.clock <= clock
     fsm.reset_wky <= reset_wky
-    inst data aof PopCountDataPath @[PopulationCount.scala 93:20]
+    inst data of PopCountDataPath @[PopulationCount.scala 93:20]
     data.clock <= clock
     data.reset_wky <= reset_wky
     fsm.io.dinValid <= io.dinValid @[PopulationCount.scala 95:19]

@@ -52,7 +52,7 @@ circuit RocketCore :
     take_pc_id is invalid
     node take_pc_mem_wb = or(take_pc_wb, take_pc_mem)
     node take_pc = or(take_pc_mem_wb, take_pc_id)
-    inst ibuf aof IBuf
+    inst ibuf of IBuf
     ibuf.io is invalid
     ibuf.clock <= clock
     ibuf.reset_wky <= reset_wky
@@ -605,7 +605,7 @@ circuit RocketCore :
     node _T_3445 = and(UInt<1>(0), _T_3444)
     node _T_3446 = and(_T_3445, id_ctrl.jal)
     take_pc_id <= _T_3446
-    inst csr aof CSRFile
+    inst csr of CSRFile
     csr.io is invalid
     csr.clock <= clock
     csr.reset_wky <= reset_wky
@@ -678,7 +678,7 @@ circuit RocketCore :
     node _T_3518 = or(_T_3515, _T_3517)
     node _T_3519 = and(id_mem_busy, _T_3518)
     node id_do_fence = or(_T_3513, _T_3519)
-    inst bpu aof BreakpointUnit
+    inst bpu of BreakpointUnit
     bpu.io is invalid
     bpu.clock <= clock
     bpu.reset_wky <= reset_wky
@@ -808,7 +808,7 @@ circuit RocketCore :
     node _T_3710 = mux(_T_3709, ex_imm, _T_3708)
     node _T_3711 = eq(UInt<2>(2), ex_ctrl.sel_alu2)
     node ex_op2 = mux(_T_3711, _T_3701, _T_3710)
-    inst alu aof ALU
+    inst alu of ALU
     alu.io is invalid
     alu.clock <= clock
     alu.reset_wky <= reset_wky
@@ -818,7 +818,7 @@ circuit RocketCore :
     alu.io.in2 <= _T_3712
     node _T_3713 = asUInt(ex_op1)
     alu.io.in1 <= _T_3713
-    inst div_wky aof MulDiv
+    inst div_wky of MulDiv
     div_wky.io is invalid
     div_wky.clock <= clock
     div_wky.reset_wky <= reset_wky
@@ -1954,7 +1954,7 @@ circuit RocketCore :
     node _T_511 = gt(nBufValid, UInt<1>(0))
     node _T_512 = mux(_T_511, buf.pc, io.imem.bits_wky.pc)
     io.pc <= _T_512
-    inst RVCExpander aof RVCExpander
+    inst RVCExpander of RVCExpander
     RVCExpander.io is invalid
     RVCExpander.clock <= clock
     RVCExpander.reset_wky <= reset_wky

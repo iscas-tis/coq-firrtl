@@ -36,9 +36,9 @@ circuit Block:
     input x : UInt<1>
     output y : UInt<1>
 
-    inst a aof A
+    inst a of A
     connect a.x, x
-    inst b aof B
+    inst b of B
     connect b.x, x
 
     connect y, and(a.y, b.y)

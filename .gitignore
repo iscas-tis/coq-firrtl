@@ -27,3 +27,5 @@ src/ocaml_try
 *.lo.fir
 *.cache
 src/semantic_operator/semantic_operator.v
+/src/ocaml/extraction/*
+!/src/ocaml/extraction/dune

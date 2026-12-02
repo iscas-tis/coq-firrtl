@@ -29,7 +29,7 @@ circuit SyncReset :
     reg syncReset : UInt<1>, clock with :
       reset => (UInt<1>("h0"), syncReset) @[SyncReset.scala 9:26]
     syncReset <= syncReset_REG @[SyncReset.scala 9:26]
-    inst cnt aof WhenCounter @[SyncReset.scala 10:19]
+    inst cnt of WhenCounter @[SyncReset.scala 10:19]
     cnt.clock <= clock
     cnt.reset_wky <= reset_wky
     cnt.reset_wky <= syncReset @[SyncReset.scala 11:13]

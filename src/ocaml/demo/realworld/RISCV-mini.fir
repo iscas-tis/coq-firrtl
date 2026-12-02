@@ -3646,7 +3646,7 @@ circuit CoreSoc :
     state_state.internal <= state_state_internal_internal @[RiscvCore.scala 82:20]
     reg state : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, clock with :
       reset => (reset_wky, state_state) @[RiscvCore.scala 172:22]
-    inst trans aof RiscvTrans @[RiscvCore.scala 173:21]
+    inst trans of RiscvTrans @[RiscvCore.scala 173:21]
     trans.clock <= clock
     trans.reset_wky <= reset_wky
     trans.io.inst_wky <= io.inst_wky @[RiscvCore.scala 175:18]
@@ -3737,7 +3737,7 @@ circuit CoreSoc :
     input reset_wky: Reset
     output io : { flip instCommit : { valid : UInt<1>, inst_wky : UInt<32>, pc : UInt<32>}, flip result : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, flip mem : { read : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}, write : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}}, flip event : { valid : UInt<1>, intrNO : UInt<32>, cause : UInt<32>, exceptionPC : UInt<32>, exceptionInst : UInt<32>}}
 
-    inst specCore aof RiscvCore @[Checker.scala 47:24]
+    inst specCore of RiscvCore @[Checker.scala 47:24]
     specCore.clock <= clock
     specCore.reset_wky <= reset_wky
     specCore.io.valid <= io.instCommit.valid @[Checker.scala 48:21]
@@ -4218,19 +4218,19 @@ circuit CoreSoc :
     input reset_wky: Reset
     output io : { host : { flip fromhost : { valid : UInt<1>, bits_wky : UInt<32>}, tohost : UInt<32>}, flip icache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits_wky : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits_wky : { data : UInt<32>}}}, flip dcache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits_wky : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits_wky : { data : UInt<32>}}}, flip ctrl : { flip inst_wky : UInt<32>, pc_sel : UInt<2>, inst_kill : UInt<1>, A_sel : UInt<1>, B_sel : UInt<1>, imm_sel : UInt<3>, alu_op : UInt<4>, br_type : UInt<3>, st_type : UInt<2>, ld_type : UInt<3>, wb_sel : UInt<2>, wb_en : UInt<1>, csr_cmd : UInt<3>, illegal : UInt<1>}}
 
-    inst csr aof CSR @[Datapath.scala 38:19]
+    inst csr of CSR @[Datapath.scala 38:19]
     csr.clock <= clock
     csr.reset_wky <= reset_wky
-    inst regFile aof RegFile @[Datapath.scala 39:23]
+    inst regFile of RegFile @[Datapath.scala 39:23]
     regFile.clock <= clock
     regFile.reset_wky <= reset_wky
-    inst alu aof AluArea @[Datapath.scala 40:19]
+    inst alu of AluArea @[Datapath.scala 40:19]
     alu.clock <= clock
     alu.reset_wky <= reset_wky
-    inst immGen aof ImmGenWire @[Datapath.scala 41:22]
+    inst immGen of ImmGenWire @[Datapath.scala 41:22]
     immGen.clock <= clock
     immGen.reset_wky <= reset_wky
-    inst brCond aof BrCondArea @[Datapath.scala 42:22]
+    inst brCond of BrCondArea @[Datapath.scala 42:22]
     brCond.clock <= clock
     brCond.reset_wky <= reset_wky
     wire _fe_reg_WIRE : { inst_wky : UInt<32>, pc : UInt<32>}
@@ -4569,7 +4569,7 @@ circuit CoreSoc :
     reg REG_4 : UInt, clock with :
       reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 300:32]
     REG_4 <= daddr @[Datapath.scala 300:32]
-    inst checker aof CheckerWithResult @[Datapath.scala 311:23]
+    inst checker of CheckerWithResult @[Datapath.scala 311:23]
     checker.clock <= clock
     checker.reset_wky <= reset_wky
     checker.io.instCommit.valid <= instCommit @[Datapath.scala 312:31]
@@ -5608,10 +5608,10 @@ circuit CoreSoc :
     output io : { host : { flip fromhost : { valid : UInt<1>, bits_wky : UInt<32>}, tohost : UInt<32>}, flip icache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits_wky : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits_wky : { data : UInt<32>}}}, flip dcache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits_wky : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits_wky : { data : UInt<32>}}}}
     output rvfi : { valid : UInt<1>, order : UInt<64>, insn : UInt<32>, trap : UInt<1>, halt : UInt<1>, intr : UInt<1>, mode : UInt<2>, ixl : UInt<2>, rs1_addr : UInt<5>, rs2_addr : UInt<5>, rs1_rdata : UInt<32>, rs2_rdata : UInt<32>, rd_addr : UInt<5>, rd_wdata : UInt<32>, pc_rdata : UInt<32>, pc_wdata : UInt<32>, mem_addr : UInt<32>, mem_rmask : UInt<4>, mem_wmask : UInt<4>, mem_rdata : UInt<32>, mem_wdata : UInt<32>}
 
-    inst dpath aof Datapath @[Core.scala 98:21]
+    inst dpath of Datapath @[Core.scala 98:21]
     dpath.clock <= clock
     dpath.reset_wky <= reset_wky
-    inst ctrl aof Control @[Core.scala 99:20]
+    inst ctrl of Control @[Core.scala 99:20]
     ctrl.clock <= clock
     ctrl.reset_wky <= reset_wky
     io.host.tohost <= dpath.io.host.tohost @[Core.scala 102:11]
@@ -5846,7 +5846,7 @@ circuit CoreSoc :
     input reset_wky: UInt<1>
     output rvfi : { valid : UInt<1>, order : UInt<64>, insn : UInt<32>, trap : UInt<1>, halt : UInt<1>, intr : UInt<1>, mode : UInt<2>, ixl : UInt<2>, rs1_addr : UInt<5>, rs2_addr : UInt<5>, rs1_rdata : UInt<32>, rs2_rdata : UInt<32>, rd_addr : UInt<5>, rd_wdata : UInt<32>, pc_rdata : UInt<32>, pc_wdata : UInt<32>, mem_addr : UInt<32>, mem_rmask : UInt<4>, mem_wmask : UInt<4>, mem_rdata : UInt<32>, mem_wdata : UInt<32>}
 
-    inst dut aof Core @[Core.scala 46:19]
+    inst dut of Core @[Core.scala 46:19]
     dut.clock <= clock
     dut.reset_wky <= reset_wky
     dut.io.host.fromhost.bits_wky is invalid @[Core.scala 48:29]
