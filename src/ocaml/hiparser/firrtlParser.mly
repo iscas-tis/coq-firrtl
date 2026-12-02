@@ -329,6 +329,8 @@ symbol
   | EXPR_MUX                            { "mux" }
   | ASSERT                              { "assert" }
   | ASSUME                              { "assume" }
+  | KEYWORD_OF                          { "of" }
+  | STM_SKIP                            { "skip" }
 ;
   
 /*ref

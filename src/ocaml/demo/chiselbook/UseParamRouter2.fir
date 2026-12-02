@@ -1,7 +1,7 @@
 circuit UseParamRouter2 :
   module NocRouter2 :
     input clock: Clock
-    input reset_wky: Reset
+    input reset: Reset
     output io : { flip inPort : { address : UInt<8>, data : { data : UInt<16>, flag : UInt<1>}}[2], outPort : { address : UInt<8>, data : { data : UInt<16>, flag : UInt<1>}}[2]}
 
     io.outPort[0] <= io.inPort[1] @[NocRouter.scala 78:17]
@@ -9,12 +9,12 @@ circuit UseParamRouter2 :
 
   module UseParamRouter2 :
     input clock: Clock
-    input reset_wky: UInt<1>
+    input reset: UInt<1>
     output io : { flip in : { data : UInt<16>, flag : UInt<1>}, flip inAddr : UInt<8>, outA : { data : UInt<16>, flag : UInt<1>}, outB : { data : UInt<16>, flag : UInt<1>}}
 
     inst router of NocRouter2 @[NocRouter.scala 91:22]
     router.clock <= clock
-    router.reset_wky <= reset_wky
+    router.reset <= reset
     router.io.inPort[0].data.flag <= io.in.flag @[NocRouter.scala 95:28]
     router.io.inPort[0].data.data <= io.in.data @[NocRouter.scala 95:28]
     router.io.inPort[0].address <= io.inAddr @[NocRouter.scala 96:31]

@@ -1,7 +1,7 @@
 circuit BcdTable :
   module BcdTable :
-    input clock_wky: Clock
-    input reset_wky: UInt<1>
+    input clock: Clock
+    input reset: UInt<1>
     output io : { flip address : UInt<8>, data : UInt<8>}
 
     wire table : UInt<8>[100] @[BcdTable.scala 10:19]

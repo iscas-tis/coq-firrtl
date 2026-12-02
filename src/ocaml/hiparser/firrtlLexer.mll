@@ -53,7 +53,9 @@ and token in_quote = parse
 | '}'                                   { upd_cnum lexbuf; BRA_CLOSE }
 | '"'                                   { upd_cnum lexbuf; in_quote := not !in_quote; QUOT } 
 | '_'                                   { upd_cnum lexbuf; UNDERSCORE }
-| "b" (binary_digit+ as str)            { upd_cnum lexbuf; BINARY str }
+| "b" (binary_digit+ as str)            { upd_cnum lexbuf;
+                                          if !in_quote then BINARY str
+                                          else SYMBOL ("b" ^ str) }
 | "b" (s_binary_digit+ as str)            { upd_cnum lexbuf; S_BINARY str }
 (*| "-b" (binary_digit+ as str)          { upd_cnum lexbuf; S_BINARY0 str }
 | "0b" (binary_digit+ as str)           { upd_cnum lexbuf; BINARY0 str }*)

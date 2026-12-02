@@ -1,6 +1,6 @@
 circuit GenHardware :
   module GenHardware :
-    input clock_wky: Clock
+    input clock: Clock
     input reset1 : UInt<1>
     output io : { data : UInt<8>[12], len : UInt<8>, flip squareIn : UInt<8>, squareOut : UInt<8>}
 

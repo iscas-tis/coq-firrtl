@@ -1,11 +1,11 @@
 circuit PopulationCount :
   module PopCountFSM :
     input clock: Clock
-    input reset_wky: Reset
+    input reset: Reset
     output io : { flip dinValid : UInt<1>, dinReady : UInt<1>, popCntValid : UInt<1>, flip popCntReady : UInt<1>, load : UInt<1>, flip done : UInt<1>}
 
     reg stateReg : UInt<2>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[PopulationCount.scala 19:25]
+      reset => (reset, UInt<1>("h0")) @[PopulationCount.scala 19:25]
     io.load <= UInt<1>("h0") @[PopulationCount.scala 20:11]
     io.dinReady <= UInt<1>("h0") @[PopulationCount.scala 21:15]
     io.popCntValid <= UInt<1>("h0") @[PopulationCount.scala 22:18]
@@ -52,15 +52,15 @@ circuit PopulationCount :
 
   module PopCountDataPath :
     input clock: Clock
-    input reset_wky: Reset
+    input reset: Reset
     output io : { flip din : UInt<8>, flip load : UInt<1>, popCnt : UInt<4>, done : UInt<1>}
 
     reg dataReg : UInt<8>, clock with :
-      reset => (reset_wky, UInt<8>("h0")) @[PopulationCount.scala 54:24]
+      reset => (reset, UInt<8>("h0")) @[PopulationCount.scala 54:24]
     reg popCntReg : UInt<8>, clock with :
-      reset => (reset_wky, UInt<8>("h0")) @[PopulationCount.scala 55:26]
+      reset => (reset, UInt<8>("h0")) @[PopulationCount.scala 55:26]
     reg counterReg : UInt<4>, clock with :
-      reset => (reset_wky, UInt<4>("h0")) @[PopulationCount.scala 56:26]
+      reset => (reset, UInt<4>("h0")) @[PopulationCount.scala 56:26]
     node _dataReg_T = bits(dataReg, 7, 1) @[PopulationCount.scala 58:28]
     node _dataReg_T_1 = cat(UInt<1>("h0"), _dataReg_T) @[PopulationCount.scala 58:18]
     dataReg <= _dataReg_T_1 @[PopulationCount.scala 58:11]
@@ -82,22 +82,22 @@ circuit PopulationCount :
       popCntReg <= UInt<1>("h0") @[PopulationCount.scala 68:15]
       counterReg <= UInt<4>("h8") @[PopulationCount.scala 69:16]
     }
-    node _T_1 = asUInt(reset_wky) @[PopulationCount.scala 73:9]
+    node _T_1 = asUInt(reset) @[PopulationCount.scala 73:9]
     node _T_2 = eq(_T_1, UInt<1>("h0")) @[PopulationCount.scala 73:9]
     io.popCnt <= popCntReg @[PopulationCount.scala 75:13]
     io.done <= done @[PopulationCount.scala 76:11]
 
   module PopulationCount :
     input clock: Clock
-    input reset_wky: UInt<1>
+    input reset: UInt<1>
     output io : { flip dinValid : UInt<1>, dinReady : UInt<1>, flip din : UInt<8>, popCntValid : UInt<1>, flip popCntReady : UInt<1>, popCnt : UInt<4>}
 
     inst fsm of PopCountFSM @[PopulationCount.scala 92:19]
     fsm.clock <= clock
-    fsm.reset_wky <= reset_wky
+    fsm.reset <= reset
     inst data of PopCountDataPath @[PopulationCount.scala 93:20]
     data.clock <= clock
-    data.reset_wky <= reset_wky
+    data.reset <= reset
     fsm.io.dinValid <= io.dinValid @[PopulationCount.scala 95:19]
     io.dinReady <= fsm.io.dinReady @[PopulationCount.scala 96:15]
     io.popCntValid <= fsm.io.popCntValid @[PopulationCount.scala 97:18]

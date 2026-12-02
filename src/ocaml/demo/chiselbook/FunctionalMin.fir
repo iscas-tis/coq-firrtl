@@ -1,8 +1,8 @@
 circuit FunctionalMin :
   module FunctionalMin :
     input clock: Clock
-    input reset_wky: UInt<1>
-    output io : { flip in : UInt<8>[5], min_wky : UInt<8>, resA : UInt<8>, idxA : UInt<8>, resB : UInt<8>, idxB : UInt<8>, resC : UInt<8>, idxC : UInt<8>}
+    input reset: UInt<1>
+    output io : { flip in : UInt<8>[5], min : UInt<8>, resA : UInt<8>, idxA : UInt<8>, resB : UInt<8>, idxB : UInt<8>, resC : UInt<8>, idxC : UInt<8>}
 
     node _min_T = lt(io.in[3], io.in[4]) @[functional.scala 107:44]
     node _min_T_1 = mux(_min_T, io.in[3], io.in[4]) @[functional.scala 107:41]
@@ -11,7 +11,7 @@ circuit FunctionalMin :
     node _min_T_4 = lt(io.in[2], _min_T_1) @[functional.scala 107:44]
     node _min_T_5 = mux(_min_T_4, io.in[2], _min_T_1) @[functional.scala 107:41]
     node _min_T_6 = lt(_min_T_3, _min_T_5) @[functional.scala 107:44]
-    node min_wky = mux(_min_T_6, _min_T_3, _min_T_5) @[functional.scala 107:41]
+    node min = mux(_min_T_6, _min_T_3, _min_T_5) @[functional.scala 107:41]
     wire vecTwo : { v : UInt<8>, idx : UInt<8>}[5] @[functional.scala 116:20]
     vecTwo[0].v <= io.in[0] @[functional.scala 118:17]
     vecTwo[0].idx <= UInt<1>("h0") @[functional.scala 119:19]
@@ -76,7 +76,7 @@ circuit FunctionalMin :
     node _resFun2_T_5 = mux(_resFun2_T_4, resFun2_qual1[2], _resFun2_T_1) @[functional.scala 142:30]
     node _resFun2_T_6 = lt(_resFun2_T_3._0, _resFun2_T_5._0) @[functional.scala 142:36]
     node resFun2 = mux(_resFun2_T_6, _resFun2_T_3, _resFun2_T_5) @[functional.scala 142:30]
-    io.min_wky <= min_wky @[functional.scala 148:10]
+    io.min <= min @[functional.scala 148:10]
     io.resA <= res.v @[functional.scala 150:11]
     io.idxA <= res.idx @[functional.scala 151:11]
     io.resB <= _T_13 @[functional.scala 153:11]

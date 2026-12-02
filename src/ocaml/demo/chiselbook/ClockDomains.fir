@@ -1,15 +1,15 @@
 circuit ClockDomains :
   module SourceClock :
     input clock: Clock
-    input reset_wky: Reset
+    input reset: Reset
     output io : { c : { data : UInt<32>, valid : UInt<1>}}
 
     reg valid : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[ClockDomains.scala 12:22]
+      reset => (reset, UInt<1>("h0")) @[ClockDomains.scala 12:22]
     reg cntReg : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[ClockDomains.scala 13:23]
+      reset => (reset, UInt<32>("h0")) @[ClockDomains.scala 13:23]
     reg xReg : UInt<2>, clock with :
-      reset => (reset_wky, UInt<2>("h0")) @[ClockDomains.scala 14:21]
+      reset => (reset, UInt<2>("h0")) @[ClockDomains.scala 14:21]
     node _xReg_T = add(xReg, UInt<1>("h1")) @[ClockDomains.scala 15:16]
     node _xReg_T_1 = tail(_xReg_T, 1) @[ClockDomains.scala 15:16]
     xReg <= _xReg_T_1 @[ClockDomains.scala 15:8]
@@ -31,15 +31,15 @@ circuit ClockDomains :
 
   module SinkClock :
     input clock: Clock
-    input reset_wky: Reset
+    input reset: Reset
     output io : { flip c : { data : UInt<32>, valid : UInt<1>}, errorCnt : UInt<8>}
 
     reg expectedCntReg : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[ClockDomains.scala 36:31]
+      reset => (reset, UInt<32>("h0")) @[ClockDomains.scala 36:31]
     reg errCntReg : UInt<8>, clock with :
-      reset => (reset_wky, UInt<8>("h0")) @[ClockDomains.scala 37:26]
+      reset => (reset, UInt<8>("h0")) @[ClockDomains.scala 37:26]
     reg sampleReg : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[ClockDomains.scala 38:26]
+      reset => (reset, UInt<32>("h0")) @[ClockDomains.scala 38:26]
     reg rising_REG : UInt<1>, clock with :
       reset => (UInt<1>("h0"), rising_REG) @[ClockDomains.scala 40:37]
     rising_REG <= io.c.valid @[ClockDomains.scala 40:37]
@@ -63,15 +63,15 @@ circuit ClockDomains :
 
   module ClockDomains :
     input clock: Clock
-    input reset_wky: UInt<1>
+    input reset: UInt<1>
     output io : { errCnt : UInt<8>}
 
     inst s of SourceClock @[ClockDomains.scala 62:17]
     s.clock <= clock
-    s.reset_wky <= reset_wky
+    s.reset <= reset
     inst d of SinkClock @[ClockDomains.scala 63:17]
     d.clock <= clock
-    d.reset_wky <= reset_wky
+    d.reset <= reset
     d.io.c <= s.io.c @[ClockDomains.scala 65:10]
     io.errCnt <= d.io.errorCnt @[ClockDomains.scala 66:13]
 

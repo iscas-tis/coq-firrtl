@@ -1,7 +1,7 @@
 circuit CarryLookaheadAdder :
   module CarryLookaheadAdder :
-    input clock_wky: Clock
-    input reset_wky: UInt<1>
+    input clock: Clock
+    input reset: UInt<1>
     output io : { flip a : UInt<32>, flip b : UInt<32>, flip cin : UInt<1>, c : UInt<32>, cout : UInt<1>}
 
     wire aOp : UInt<4>[8] @[Adders.scala 18:13]

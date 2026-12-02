@@ -1,6 +1,6 @@
 circuit BasicExercise :
   module BasicExercise :
-    input clock_wky: Clock
+    input clock: Clock
     input reset1 : UInt<1>
     output io : { flip sw : UInt<2>, led : UInt<1>}
 

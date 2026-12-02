@@ -1,12 +1,12 @@
 circuit Flasher2 :
   module Flasher2 :
     input clock: Clock
-    input reset_wky: UInt<1>
+    input reset: UInt<1>
     output io : { flip start : UInt<1>, light : UInt<1>}
 
     node start = bits(io.start, 0, 0) @[Flasher.scala 90:24]
     reg stateReg : UInt<2>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Flasher.scala 98:25]
+      reset => (reset, UInt<1>("h0")) @[Flasher.scala 98:25]
     wire light : UInt<1> @[Flasher.scala 100:26]
     light <= UInt<1>("h0") @[Flasher.scala 100:26]
     wire timerLoad : UInt<1> @[Flasher.scala 103:30]
@@ -70,7 +70,7 @@ circuit Flasher2 :
     }
     }
     reg cntReg : UInt<2>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Flasher.scala 134:23]
+      reset => (reset, UInt<1>("h0")) @[Flasher.scala 134:23]
     node _cntDone_T = eq(cntReg, UInt<1>("h0")) @[Flasher.scala 135:21]
     cntDone <= _cntDone_T @[Flasher.scala 135:11]
     when cntLoad : @[Flasher.scala 138:17]
@@ -84,7 +84,7 @@ circuit Flasher2 :
       cntReg <= _cntReg_T_1 @[Flasher.scala 139:26]
     }
     reg timerReg : UInt<3>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Flasher.scala 142:25]
+      reset => (reset, UInt<1>("h0")) @[Flasher.scala 142:25]
     node _timerDone_T = eq(timerReg, UInt<1>("h0")) @[Flasher.scala 143:25]
     timerDone <= _timerDone_T @[Flasher.scala 143:13]
     node _T_12 = eq(timerDone, UInt<1>("h0")) @[Flasher.scala 146:8]

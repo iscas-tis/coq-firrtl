@@ -1,7 +1,7 @@
 circuit RegisterFile :
   module RegisterFile :
     input clock: Clock
-    input reset_wky: UInt<1>
+    input reset: UInt<1>
     output io : { flip rs1 : UInt<5>, flip rs2 : UInt<5>, flip rd : UInt<5>, flip wrData : UInt<32>, flip wrEna : UInt<1>, rs1Val : UInt<32>, rs2Val : UInt<32>, dbgPort : UInt<32>[32]}
 
     wire _regfile_WIRE : UInt<32>[32] @[RegisterFile.scala 15:32]
@@ -38,7 +38,7 @@ circuit RegisterFile :
     _regfile_WIRE[30] <= UInt<32>("h0") @[RegisterFile.scala 15:32]
     _regfile_WIRE[31] <= UInt<32>("h0") @[RegisterFile.scala 15:32]
     reg regfile : UInt<32>[32], clock with :
-      reset => (reset_wky, _regfile_WIRE) @[RegisterFile.scala 15:24]
+      reset => (reset, _regfile_WIRE) @[RegisterFile.scala 15:24]
     io.rs1Val <= regfile[io.rs1] @[RegisterFile.scala 16:13]
     io.rs2Val <= regfile[io.rs2] @[RegisterFile.scala 17:13]
     when io.wrEna : @[RegisterFile.scala 18:18]

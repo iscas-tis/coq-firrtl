@@ -1,6 +1,6 @@
 circuit Arbiter3 :
   module Arbiter3 :
-    input clock_wky: Clock
+    input clock: Clock
     input reset1 : UInt<1>
     output io : { flip request : UInt<3>, grant : UInt<3>}
 

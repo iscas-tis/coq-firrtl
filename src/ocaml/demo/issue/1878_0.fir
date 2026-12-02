@@ -1,15 +1,15 @@
 circuit CountAndDriver :
   module CountAndDriver :
     input clock : Clock
-    input reset_wky : UInt<1>
+    input reset : UInt<1>
     output io : { flip default_value : UInt<1>, flip count : UInt<16>, driven_value : UInt<1>}
 
     clock is invalid
-    reset_wky is invalid
+    reset is invalid
     io is invalid
     io.driven_value <= UInt<1>("h1") 
     reg counter : UInt<16>, clock with :
-      reset => (reset_wky, UInt<16>("h0")) 
+      reset => (reset, UInt<16>("h0")) 
     node _T = not(io.default_value) 
     when _T : 
     {

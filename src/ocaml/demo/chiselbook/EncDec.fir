@@ -1,7 +1,7 @@
 circuit EncDec :
   module EncDec :
     input clock: Clock
-    input reset_wky: UInt<1>
+    input reset: UInt<1>
     output io : { flip decin : UInt<2>, decout : UInt<4>, flip encin : UInt<4>, encout : UInt<2>, flip largeEncIn : UInt<16>, largeEncOut : UInt<4>}
 
     wire result : UInt<4> @[EncDec.scala 19:20]

@@ -1,7 +1,7 @@
 circuit Debounce :
   module Debounce :
     input clock: Clock
-    input reset_wky: UInt<1>
+    input reset: UInt<1>
     output io : { flip btnU : UInt<1>, led : UInt<8>}
 
     reg btnSync_REG : UInt<1>, clock with :
@@ -13,7 +13,7 @@ circuit Debounce :
     reg btnDebReg : UInt<1>, clock with :
       reset => (UInt<1>("h0"), btnDebReg) @[Debounce.scala 24:22]
     reg cntReg : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[Debounce.scala 26:23]
+      reset => (reset, UInt<32>("h0")) @[Debounce.scala 26:23]
     node tick = eq(cntReg, UInt<20>("hf423f")) @[Debounce.scala 27:21]
     node _cntReg_T = add(cntReg, UInt<1>("h1")) @[Debounce.scala 29:20]
     node _cntReg_T_1 = tail(_cntReg_T, 1) @[Debounce.scala 29:20]
@@ -24,7 +24,7 @@ circuit Debounce :
       btnDebReg <= btnSync @[Debounce.scala 32:15]
     }
     reg shiftReg : UInt<3>, clock with :
-      reset => (reset_wky, UInt<3>("h0")) @[Debounce.scala 37:25]
+      reset => (reset, UInt<3>("h0")) @[Debounce.scala 37:25]
     when tick : @[Debounce.scala 38:15]
     {
       node _shiftReg_T = bits(shiftReg, 1, 0) @[Debounce.scala 40:25]
@@ -47,13 +47,13 @@ circuit Debounce :
     risingEdge_REG <= btnClean @[Debounce.scala 47:39]
     node _risingEdge_T = eq(risingEdge_REG, UInt<1>("h0")) @[Debounce.scala 47:31]
     node risingEdge = and(btnClean, _risingEdge_T) @[Debounce.scala 47:29]
-    reg reg_wky: UInt<8>, clock with :
-      reset => (reset_wky, UInt<8>("h0")) @[Debounce.scala 51:20]
+    reg reg: UInt<8>, clock with :
+      reset => (reset, UInt<8>("h0")) @[Debounce.scala 51:20]
     when risingEdge : @[Debounce.scala 52:21]
     {
-      node _reg_T = add(reg_wky, UInt<1>("h1")) @[Debounce.scala 53:16]
+      node _reg_T = add(reg, UInt<1>("h1")) @[Debounce.scala 53:16]
       node _reg_T_1 = tail(_reg_T, 1) @[Debounce.scala 53:16]
-      reg_wky <= _reg_T_1 @[Debounce.scala 53:9]
+      reg <= _reg_T_1 @[Debounce.scala 53:9]
     }
-    io.led <= reg_wky @[Debounce.scala 57:10]
+    io.led <= reg @[Debounce.scala 57:10]
 

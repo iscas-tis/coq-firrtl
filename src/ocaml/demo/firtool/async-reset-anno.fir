@@ -9,7 +9,7 @@ circuit test :
   ; COMMON-LABEL: module @test
   module test :
     input clock : Clock
-    input reset_wky: AsyncReset
+    input reset: AsyncReset
     ; POST-INFER-RESETS: [{class = "circt.FullResetAnnotation", resetType = "async"}]
     ; POST-SFC-COMPAT-NOT: [{class = "circt.FullResetAnnotation", resetType = "async"}]
     input in : { foo : UInt<8>, bar : UInt<8>}
@@ -19,7 +19,7 @@ circuit test :
   ; COMMON-LABEL: module private @foo
   module foo :
     input clock : Clock
-    input reset_wky: AsyncReset
+    input reset: AsyncReset
     input in : { foo : UInt<8>, bar : UInt<8>}
     output out : { foo : UInt<8>, bar : UInt<8>}
 

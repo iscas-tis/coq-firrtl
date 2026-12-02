@@ -1,7 +1,7 @@
 circuit FileReader :
   module FileReader :
     input clock: Clock
-    input reset_wky: UInt<1>
+    input reset: UInt<1>
     output io : { flip address : UInt<8>, data : UInt<8>}
 
     wire table : UInt<8>[256] @[FileReader.scala 23:22]

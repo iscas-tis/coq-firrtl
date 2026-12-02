@@ -1,14 +1,14 @@
 circuit ArbiterTreeExperiments :
   module ArbiterTreeExperiments :
     input clock: Clock
-    input reset_wky: UInt<1>
-    output io : { flip in : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<8>}[7], out : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<8>}}
+    input reset: UInt<1>
+    output io : { flip in : { flip ready : UInt<1>, valid : UInt<1>, bits : UInt<8>}[7], out : { flip ready : UInt<1>, valid : UInt<1>, bits : UInt<8>}}
 
     reg io_out_regData : UInt<8>, clock with :
       reset => (UInt<1>("h0"), io_out_regData) @[ArbiterTreeExperiements.scala 107:22]
     reg io_out_regState : UInt<2>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
-    wire io_out_out : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
+      reset => (reset, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
+    wire io_out_out : { flip ready : UInt<1>, valid : UInt<1>, bits : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
     node _io_out_io_in_1_ready_T = eq(io_out_regState, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 111:25]
     io.in[1].ready <= _io_out_io_in_1_ready_T @[ArbiterTreeExperiements.scala 111:13]
     node _io_out_io_in_2_ready_T = eq(io_out_regState, UInt<1>("h1")) @[ArbiterTreeExperiements.scala 112:25]
@@ -24,7 +24,7 @@ circuit ArbiterTreeExperiments :
     {
       when io.in[1].valid : @[ArbiterTreeExperiements.scala 117:24]
       {
-        io_out_regData <= io.in[1].bits_wky @[ArbiterTreeExperiements.scala 118:19]
+        io_out_regData <= io.in[1].bits @[ArbiterTreeExperiements.scala 118:19]
         io_out_regState <= UInt<2>("h2") @[ArbiterTreeExperiements.scala 119:20]
       }
       else :
@@ -41,7 +41,7 @@ circuit ArbiterTreeExperiments :
       {
         when io.in[2].valid : @[ArbiterTreeExperiements.scala 125:24]
         {
-          io_out_regData <= io.in[2].bits_wky @[ArbiterTreeExperiements.scala 126:19]
+          io_out_regData <= io.in[2].bits @[ArbiterTreeExperiements.scala 126:19]
           io_out_regState <= UInt<2>("h3") @[ArbiterTreeExperiements.scala 127:20]
         }
         else :
@@ -76,12 +76,12 @@ circuit ArbiterTreeExperiments :
     }
     }
     }
-    io_out_out.bits_wky <= io_out_regData @[ArbiterTreeExperiements.scala 144:14]
+    io_out_out.bits <= io_out_regData @[ArbiterTreeExperiements.scala 144:14]
     reg io_out_regData_1 : UInt<8>, clock with :
       reset => (UInt<1>("h0"), io_out_regData_1) @[ArbiterTreeExperiements.scala 107:22]
     reg io_out_regState_1 : UInt<2>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
-    wire io_out_out_1 : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
+      reset => (reset, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
+    wire io_out_out_1 : { flip ready : UInt<1>, valid : UInt<1>, bits : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
     node _io_out_io_in_3_ready_T = eq(io_out_regState_1, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 111:25]
     io.in[3].ready <= _io_out_io_in_3_ready_T @[ArbiterTreeExperiements.scala 111:13]
     node _io_out_io_in_4_ready_T = eq(io_out_regState_1, UInt<1>("h1")) @[ArbiterTreeExperiements.scala 112:25]
@@ -97,7 +97,7 @@ circuit ArbiterTreeExperiments :
     {
       when io.in[3].valid : @[ArbiterTreeExperiements.scala 117:24]
       {
-        io_out_regData_1 <= io.in[3].bits_wky @[ArbiterTreeExperiements.scala 118:19]
+        io_out_regData_1 <= io.in[3].bits @[ArbiterTreeExperiements.scala 118:19]
         io_out_regState_1 <= UInt<2>("h2") @[ArbiterTreeExperiements.scala 119:20]
       }
       else :
@@ -114,7 +114,7 @@ circuit ArbiterTreeExperiments :
       {
         when io.in[4].valid : @[ArbiterTreeExperiements.scala 125:24]
         {
-          io_out_regData_1 <= io.in[4].bits_wky @[ArbiterTreeExperiements.scala 126:19]
+          io_out_regData_1 <= io.in[4].bits @[ArbiterTreeExperiements.scala 126:19]
           io_out_regState_1 <= UInt<2>("h3") @[ArbiterTreeExperiements.scala 127:20]
         }
         else :
@@ -149,12 +149,12 @@ circuit ArbiterTreeExperiments :
     }
     }
     }
-    io_out_out_1.bits_wky <= io_out_regData_1 @[ArbiterTreeExperiements.scala 144:14]
+    io_out_out_1.bits <= io_out_regData_1 @[ArbiterTreeExperiements.scala 144:14]
     reg io_out_regData_2 : UInt<8>, clock with :
       reset => (UInt<1>("h0"), io_out_regData_2) @[ArbiterTreeExperiements.scala 107:22]
     reg io_out_regState_2 : UInt<2>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
-    wire io_out_out_2 : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
+      reset => (reset, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
+    wire io_out_out_2 : { flip ready : UInt<1>, valid : UInt<1>, bits : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
     node _io_out_io_in_5_ready_T = eq(io_out_regState_2, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 111:25]
     io.in[5].ready <= _io_out_io_in_5_ready_T @[ArbiterTreeExperiements.scala 111:13]
     node _io_out_io_in_6_ready_T = eq(io_out_regState_2, UInt<1>("h1")) @[ArbiterTreeExperiements.scala 112:25]
@@ -170,7 +170,7 @@ circuit ArbiterTreeExperiments :
     {
       when io.in[5].valid : @[ArbiterTreeExperiements.scala 117:24]
       {
-        io_out_regData_2 <= io.in[5].bits_wky @[ArbiterTreeExperiements.scala 118:19]
+        io_out_regData_2 <= io.in[5].bits @[ArbiterTreeExperiements.scala 118:19]
         io_out_regState_2 <= UInt<2>("h2") @[ArbiterTreeExperiements.scala 119:20]
       }
       else :
@@ -187,7 +187,7 @@ circuit ArbiterTreeExperiments :
       {
         when io.in[6].valid : @[ArbiterTreeExperiements.scala 125:24]
         {
-          io_out_regData_2 <= io.in[6].bits_wky @[ArbiterTreeExperiements.scala 126:19]
+          io_out_regData_2 <= io.in[6].bits @[ArbiterTreeExperiements.scala 126:19]
           io_out_regState_2 <= UInt<2>("h3") @[ArbiterTreeExperiements.scala 127:20]
         }
         else :
@@ -222,12 +222,12 @@ circuit ArbiterTreeExperiments :
     }
     }
     }
-    io_out_out_2.bits_wky <= io_out_regData_2 @[ArbiterTreeExperiements.scala 144:14]
+    io_out_out_2.bits <= io_out_regData_2 @[ArbiterTreeExperiements.scala 144:14]
     reg io_out_regData_3 : UInt<8>, clock with :
       reset => (UInt<1>("h0"), io_out_regData_3) @[ArbiterTreeExperiements.scala 107:22]
     reg io_out_regState_3 : UInt<2>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
-    wire io_out_out_3 : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
+      reset => (reset, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
+    wire io_out_out_3 : { flip ready : UInt<1>, valid : UInt<1>, bits : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
     node _io_out_io_in_0_ready_T = eq(io_out_regState_3, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 111:25]
     io.in[0].ready <= _io_out_io_in_0_ready_T @[ArbiterTreeExperiements.scala 111:13]
     node _io_out_out_ready_T = eq(io_out_regState_3, UInt<1>("h1")) @[ArbiterTreeExperiements.scala 112:25]
@@ -243,7 +243,7 @@ circuit ArbiterTreeExperiments :
     {
       when io.in[0].valid : @[ArbiterTreeExperiements.scala 117:24]
       {
-        io_out_regData_3 <= io.in[0].bits_wky @[ArbiterTreeExperiements.scala 118:19]
+        io_out_regData_3 <= io.in[0].bits @[ArbiterTreeExperiements.scala 118:19]
         io_out_regState_3 <= UInt<2>("h2") @[ArbiterTreeExperiements.scala 119:20]
       }
       else :
@@ -260,7 +260,7 @@ circuit ArbiterTreeExperiments :
       {
         when io_out_out.valid : @[ArbiterTreeExperiements.scala 125:24]
         {
-          io_out_regData_3 <= io_out_out.bits_wky @[ArbiterTreeExperiements.scala 126:19]
+          io_out_regData_3 <= io_out_out.bits @[ArbiterTreeExperiements.scala 126:19]
           io_out_regState_3 <= UInt<2>("h3") @[ArbiterTreeExperiements.scala 127:20]
         }
         else :
@@ -295,12 +295,12 @@ circuit ArbiterTreeExperiments :
     }
     }
     }
-    io_out_out_3.bits_wky <= io_out_regData_3 @[ArbiterTreeExperiements.scala 144:14]
+    io_out_out_3.bits <= io_out_regData_3 @[ArbiterTreeExperiements.scala 144:14]
     reg io_out_regData_4 : UInt<8>, clock with :
       reset => (UInt<1>("h0"), io_out_regData_4) @[ArbiterTreeExperiements.scala 107:22]
     reg io_out_regState_4 : UInt<2>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
-    wire io_out_out_4 : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
+      reset => (reset, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
+    wire io_out_out_4 : { flip ready : UInt<1>, valid : UInt<1>, bits : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
     node _io_out_out_ready_T_1 = eq(io_out_regState_4, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 111:25]
     io_out_out_1.ready <= _io_out_out_ready_T_1 @[ArbiterTreeExperiements.scala 111:13]
     node _io_out_out_ready_T_2 = eq(io_out_regState_4, UInt<1>("h1")) @[ArbiterTreeExperiements.scala 112:25]
@@ -316,7 +316,7 @@ circuit ArbiterTreeExperiments :
     {
       when io_out_out_1.valid : @[ArbiterTreeExperiements.scala 117:24]
       {
-        io_out_regData_4 <= io_out_out_1.bits_wky @[ArbiterTreeExperiements.scala 118:19]
+        io_out_regData_4 <= io_out_out_1.bits @[ArbiterTreeExperiements.scala 118:19]
         io_out_regState_4 <= UInt<2>("h2") @[ArbiterTreeExperiements.scala 119:20]
       }
       else :
@@ -333,7 +333,7 @@ circuit ArbiterTreeExperiments :
       {
         when io_out_out_2.valid : @[ArbiterTreeExperiements.scala 125:24]
         {
-          io_out_regData_4 <= io_out_out_2.bits_wky @[ArbiterTreeExperiements.scala 126:19]
+          io_out_regData_4 <= io_out_out_2.bits @[ArbiterTreeExperiements.scala 126:19]
           io_out_regState_4 <= UInt<2>("h3") @[ArbiterTreeExperiements.scala 127:20]
         }
         else :
@@ -368,12 +368,12 @@ circuit ArbiterTreeExperiments :
     }
     }
     }
-    io_out_out_4.bits_wky <= io_out_regData_4 @[ArbiterTreeExperiements.scala 144:14]
+    io_out_out_4.bits <= io_out_regData_4 @[ArbiterTreeExperiements.scala 144:14]
     reg io_out_regData_5 : UInt<8>, clock with :
       reset => (UInt<1>("h0"), io_out_regData_5) @[ArbiterTreeExperiements.scala 107:22]
     reg io_out_regState_5 : UInt<2>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
-    wire io_out_out_5 : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
+      reset => (reset, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 108:27]
+    wire io_out_out_5 : { flip ready : UInt<1>, valid : UInt<1>, bits : UInt<8>} @[ArbiterTreeExperiements.scala 109:19]
     node _io_out_out_ready_T_3 = eq(io_out_regState_5, UInt<1>("h0")) @[ArbiterTreeExperiements.scala 111:25]
     io_out_out_3.ready <= _io_out_out_ready_T_3 @[ArbiterTreeExperiements.scala 111:13]
     node _io_out_out_ready_T_4 = eq(io_out_regState_5, UInt<1>("h1")) @[ArbiterTreeExperiements.scala 112:25]
@@ -389,7 +389,7 @@ circuit ArbiterTreeExperiments :
     {
       when io_out_out_3.valid : @[ArbiterTreeExperiements.scala 117:24]
       {
-        io_out_regData_5 <= io_out_out_3.bits_wky @[ArbiterTreeExperiements.scala 118:19]
+        io_out_regData_5 <= io_out_out_3.bits @[ArbiterTreeExperiements.scala 118:19]
         io_out_regState_5 <= UInt<2>("h2") @[ArbiterTreeExperiements.scala 119:20]
       }
       else :
@@ -406,7 +406,7 @@ circuit ArbiterTreeExperiments :
       {
         when io_out_out_4.valid : @[ArbiterTreeExperiements.scala 125:24]
         {
-          io_out_regData_5 <= io_out_out_4.bits_wky @[ArbiterTreeExperiements.scala 126:19]
+          io_out_regData_5 <= io_out_out_4.bits @[ArbiterTreeExperiements.scala 126:19]
           io_out_regState_5 <= UInt<2>("h3") @[ArbiterTreeExperiements.scala 127:20]
         }
         else :
@@ -441,6 +441,6 @@ circuit ArbiterTreeExperiments :
     }
     }
     }
-    io_out_out_5.bits_wky <= io_out_regData_5 @[ArbiterTreeExperiements.scala 144:14]
+    io_out_out_5.bits <= io_out_regData_5 @[ArbiterTreeExperiements.scala 144:14]
     io.out <= io_out_out_5 @[ArbiterTreeExperiements.scala 159:10]
 

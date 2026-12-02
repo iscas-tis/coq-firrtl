@@ -2,13 +2,13 @@
 circuit Rob :
   module Rob : 
     input clk : Clock
-    input reset_wky: UInt<1>
-    output io : {flip dis_valids : UInt<1>[2], flip dis_uops : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}[2], flip dis_has_br_or_jalr_in_packet : UInt<1>, flip dis_partial_stall : UInt<1>, flip dis_new_packet : UInt<1>, curr_rob_tail : UInt<6>, flip wb_resps : {valid : UInt<1>, bits_wky : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, data : UInt<65>, fflags : {valid : UInt<1>, bits_wky : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, flags : UInt<5>}}}}[3], flip debug_wb_valids : UInt<1>[3], flip debug_wb_wdata : UInt<64>[3], flip fflags : {valid : UInt<1>, bits_wky : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, flags : UInt<5>}}[2], flip lxcpt : {valid : UInt<1>, bits_wky : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, cause : UInt<4>, badvaddr : UInt<40>}}, flip bxcpt : {valid : UInt<1>, bits_wky : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, cause : UInt<4>, badvaddr : UInt<40>}}, flip cxcpt : {valid : UInt<1>, bits_wky : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, cause : UInt<4>, badvaddr : UInt<40>}}, com_valids : UInt<1>[2], com_uops : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}[2], com_fflags_val : UInt<1>, com_fflags : UInt<5>, com_st_mask : UInt<1>[2], com_ld_mask : UInt<1>[2], flip lsu_clr_bsy_valid : UInt<1>, flip lsu_clr_bsy_rob_idx : UInt<6>, com_load_is_at_rob_head : UInt<1>, com_exception : UInt<1>, com_exc_cause : UInt<64>, com_handling_exc : UInt<1>, com_rbk_valids : UInt<1>[2], com_badvaddr : UInt<64>, flip brinfo : {valid : UInt<1>, mispredict : UInt<1>, mask : UInt<8>, tag : UInt<3>, exe_mask : UInt<8>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, taken : UInt<1>, is_jr : UInt<1>, btb_made_pred : UInt<1>, btb_mispredict : UInt<1>, bpd_made_pred : UInt<1>, bpd_mispredict : UInt<1>}, get_pc : {flip rob_idx : UInt<6>, curr_pc : UInt<40>, curr_brob_idx : UInt<5>, next_val : UInt<1>, next_pc : UInt<40>}, lsu_misspec : UInt<1>, flush_take_pc : UInt<1>, flush_pc : UInt<40>, flush_pipeline : UInt<1>, flush_brob : UInt<1>, empty : UInt<1>, ready : UInt<1>, brob_deallocate : {valid : UInt<1>, bits_wky : {brob_idx : UInt<5>}}, debug : {state : UInt, rob_head : UInt<6>, xcpt_val : UInt<1>, xcpt_uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, xcpt_badvaddr : UInt<64>}, flip debug_tsc : UInt<64>}
+    input reset: UInt<1>
+    output io : {flip dis_valids : UInt<1>[2], flip dis_uops : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}[2], flip dis_has_br_or_jalr_in_packet : UInt<1>, flip dis_partial_stall : UInt<1>, flip dis_new_packet : UInt<1>, curr_rob_tail : UInt<6>, flip wb_resps : {valid : UInt<1>, bits : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, data : UInt<65>, fflags : {valid : UInt<1>, bits : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, flags : UInt<5>}}}}[3], flip debug_wb_valids : UInt<1>[3], flip debug_wb_wdata : UInt<64>[3], flip fflags : {valid : UInt<1>, bits : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, flags : UInt<5>}}[2], flip lxcpt : {valid : UInt<1>, bits : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, cause : UInt<4>, badvaddr : UInt<40>}}, flip bxcpt : {valid : UInt<1>, bits : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, cause : UInt<4>, badvaddr : UInt<40>}}, flip cxcpt : {valid : UInt<1>, bits : {uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, cause : UInt<4>, badvaddr : UInt<40>}}, com_valids : UInt<1>[2], com_uops : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}[2], com_fflags_val : UInt<1>, com_fflags : UInt<5>, com_st_mask : UInt<1>[2], com_ld_mask : UInt<1>[2], flip lsu_clr_bsy_valid : UInt<1>, flip lsu_clr_bsy_rob_idx : UInt<6>, com_load_is_at_rob_head : UInt<1>, com_exception : UInt<1>, com_exc_cause : UInt<64>, com_handling_exc : UInt<1>, com_rbk_valids : UInt<1>[2], com_badvaddr : UInt<64>, flip brinfo : {valid : UInt<1>, mispredict : UInt<1>, mask : UInt<8>, tag : UInt<3>, exe_mask : UInt<8>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, taken : UInt<1>, is_jr : UInt<1>, btb_made_pred : UInt<1>, btb_mispredict : UInt<1>, bpd_made_pred : UInt<1>, bpd_mispredict : UInt<1>}, get_pc : {flip rob_idx : UInt<6>, curr_pc : UInt<40>, curr_brob_idx : UInt<5>, next_val : UInt<1>, next_pc : UInt<40>}, lsu_misspec : UInt<1>, flush_take_pc : UInt<1>, flush_pc : UInt<40>, flush_pipeline : UInt<1>, flush_brob : UInt<1>, empty : UInt<1>, ready : UInt<1>, brob_deallocate : {valid : UInt<1>, bits : {brob_idx : UInt<5>}}, debug : {state : UInt, rob_head : UInt<6>, xcpt_val : UInt<1>, xcpt_uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, xcpt_badvaddr : UInt<64>}, flip debug_tsc : UInt<64>}
     
     io is invalid
-    reg rob_state : UInt<2>, clk with : (reset => (reset_wky, UInt<2>("h00")))
-    reg rob_head : UInt<5>, clk with : (reset => (reset_wky, UInt<5>("h00")))
-    reg rob_tail : UInt<5>, clk with : (reset => (reset_wky, UInt<5>("h00")))
+    reg rob_state : UInt<2>, clk with : (reset => (reset, UInt<2>("h00")))
+    reg rob_head : UInt<5>, clk with : (reset => (reset, UInt<5>("h00")))
+    reg rob_tail : UInt<5>, clk with : (reset => (reset, UInt<5>("h00")))
     node rob_tail_idx = dshl(rob_tail, UInt<1>("h01")) @[rob.scala 192:32] 
     wire will_commit : UInt<1>[2] @[rob.scala 194:34] 
     will_commit is invalid @[rob.scala 194:34] 
@@ -30,10 +30,10 @@ circuit Rob :
     rob_brt_vals is invalid @[rob.scala 206:34] 
     wire refetch_inst : UInt<1> @[rob.scala 208:31] 
     refetch_inst is invalid @[rob.scala 208:31] 
-    reg r_xcpt_val : UInt<1>, clk with : (reset => (reset_wky, UInt<1>("h00")))
-    reg r_xcpt_uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, clk
+    reg r_xcpt_val : UInt<1>, clk with : (reset => (reset, UInt<1>("h00")))
+    reg r_xcpt_uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, clk
     reg r_xcpt_badvaddr : UInt<40>, clk
-    wire debug_entry : {valid : UInt<1>, busy : UInt<1>, uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, exception : UInt<1>}[48] @[rob.scala 240:26] 
+    wire debug_entry : {valid : UInt<1>, busy : UInt<1>, uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}, exception : UInt<1>}[48] @[rob.scala 240:26] 
     debug_entry is invalid @[rob.scala 240:26] 
     cmem T_23555 : UInt<37>[12] @[rob.scala 893:22] 
     cmem T_23558 : UInt<37>[12] @[rob.scala 894:22] 
@@ -125,7 +125,7 @@ circuit Rob :
     io.get_pc.next_pc <= T_23644 @[rob.scala 280:22] 
     wire finished_committing_row : UInt<1> @[rob.scala 291:38] 
     finished_committing_row is invalid @[rob.scala 291:38] 
-    reg r_partial_row : UInt<1>, clk with : (reset => (reset_wky, UInt<1>("h00")))
+    reg r_partial_row : UInt<1>, clk with : (reset => (reset, UInt<1>("h00")))
     cmem row_metadata_brob_idx : UInt<5>[24] @[rob.scala 295:35] 
     cmem row_metadata_has_brorjalr : UInt<1>[24] @[rob.scala 296:38] 
     node T_23651 = or(io.dis_valids[0], io.dis_valids[1]) @[rob.scala 297:32] 
@@ -159,7 +159,7 @@ circuit Rob :
     node T_23665 = and(finished_committing_row, T_23664) @[rob.scala 315:56] 
     io.brob_deallocate.valid <= T_23665 @[rob.scala 315:29] 
     infer mport T_23666 = row_metadata_brob_idx[rob_head], clk
-    io.brob_deallocate.bits_wky.brob_idx <= T_23666 @[rob.scala 316:37] 
+    io.brob_deallocate.bits.brob_idx <= T_23666 @[rob.scala 316:37] 
     node T_23668 = dshr(io.get_pc.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
     infer mport T_23669 = row_metadata_brob_idx[T_23668], clk
     io.get_pc.curr_brob_idx <= T_23669 @[rob.scala 318:28] 
@@ -193,9 +193,9 @@ circuit Rob :
     T_23702[21] <= UInt<1>("h00") @[rob.scala 334:60] 
     T_23702[22] <= UInt<1>("h00") @[rob.scala 334:60] 
     T_23702[23] <= UInt<1>("h00") @[rob.scala 334:60] 
-    reg T_23706 : UInt<1>[24], clk with : (reset => (reset_wky, T_23702))
+    reg T_23706 : UInt<1>[24], clk with : (reset => (reset, T_23702))
     cmem T_23710 : UInt<1>[24] @[rob.scala 335:30] 
-    reg T_26182 : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}[24], clk
+    reg T_26182 : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}[24], clk
     cmem T_28311 : UInt<1>[24] @[rob.scala 339:30] 
     cmem T_28314 : UInt<5>[24] @[rob.scala 340:30] 
     when io.dis_valids[0] : @[rob.scala 346:7] 
@@ -221,11 +221,11 @@ circuit Rob :
     node T_28502 = and(T_28501, T_28499) @[rob.scala 356:7] 
     when T_28502 : @[rob.scala 356:7] 
     {
-      T_26182[rob_tail].inst_wky <= UInt<32>("h04033") @[rob.scala 357:33] 
+      T_26182[rob_tail].inst <= UInt<32>("h04033") @[rob.scala 357:33] 
       skip @[rob.scala 356:7] 
     }
-    node T_28589 = dshr(io.wb_resps[0].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_28590 = bits(io.wb_resps[0].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_28589 = dshr(io.wb_resps[0].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_28590 = bits(io.wb_resps[0].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_28592 = eq(T_28590, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_28593 = and(io.wb_resps[0].valid, T_28592) @[rob.scala 368:30] 
     when T_28593 : @[rob.scala 369:10] 
@@ -234,8 +234,8 @@ circuit Rob :
       T_28594 <= UInt<1>("h00") @[rob.scala 370:30] 
       skip @[rob.scala 369:10] 
     }
-    node T_28597 = dshr(io.wb_resps[1].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_28598 = bits(io.wb_resps[1].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_28597 = dshr(io.wb_resps[1].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_28598 = bits(io.wb_resps[1].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_28600 = eq(T_28598, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_28601 = and(io.wb_resps[1].valid, T_28600) @[rob.scala 368:30] 
     when T_28601 : @[rob.scala 369:10] 
@@ -244,8 +244,8 @@ circuit Rob :
       T_28602 <= UInt<1>("h00") @[rob.scala 370:30] 
       skip @[rob.scala 369:10] 
     }
-    node T_28605 = dshr(io.wb_resps[2].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_28606 = bits(io.wb_resps[2].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_28605 = dshr(io.wb_resps[2].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_28606 = bits(io.wb_resps[2].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_28608 = eq(T_28606, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_28609 = and(io.wb_resps[2].valid, T_28608) @[rob.scala 368:30] 
     when T_28609 : @[rob.scala 369:10] 
@@ -281,42 +281,42 @@ circuit Rob :
       T_26182[T_28973].stat_bpd_made_pred <= io.brinfo.bpd_made_pred @[rob.scala 406:72] 
       skip @[rob.scala 401:7] 
     }
-    node T_29059 = bits(io.fflags[0].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_29059 = bits(io.fflags[0].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_29061 = eq(T_29059, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_29062 = and(io.fflags[0].valid, T_29061) @[rob.scala 415:35] 
     when T_29062 : @[rob.scala 416:10] 
     {
-      node T_29064 = dshr(io.fflags[0].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_29064 = dshr(io.fflags[0].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       infer mport T_29065 = T_28314[T_29064], clk
-      T_29065 <= io.fflags[0].bits_wky.flags @[rob.scala 417:54] 
+      T_29065 <= io.fflags[0].bits.flags @[rob.scala 417:54] 
       skip @[rob.scala 416:10] 
     }
-    node T_29066 = bits(io.fflags[1].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_29066 = bits(io.fflags[1].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_29068 = eq(T_29066, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_29069 = and(io.fflags[1].valid, T_29068) @[rob.scala 415:35] 
     when T_29069 : @[rob.scala 416:10] 
     {
-      node T_29071 = dshr(io.fflags[1].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_29071 = dshr(io.fflags[1].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       infer mport T_29072 = T_28314[T_29071], clk
-      T_29072 <= io.fflags[1].bits_wky.flags @[rob.scala 417:54] 
+      T_29072 <= io.fflags[1].bits.flags @[rob.scala 417:54] 
       skip @[rob.scala 416:10] 
     }
-    node T_29073 = bits(io.lxcpt.bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_29073 = bits(io.lxcpt.bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_29075 = eq(T_29073, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_29076 = and(io.lxcpt.valid, T_29075) @[rob.scala 425:28] 
     when T_29076 : @[rob.scala 426:7] 
     {
-      node T_29078 = dshr(io.lxcpt.bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_29078 = dshr(io.lxcpt.bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       infer mport T_29079 = T_28311[T_29078], clk
       T_29079 <= UInt<1>("h01") @[rob.scala 427:62] 
       skip @[rob.scala 426:7] 
     }
-    node T_29081 = bits(io.bxcpt.bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_29081 = bits(io.bxcpt.bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_29083 = eq(T_29081, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_29084 = and(io.bxcpt.valid, T_29083) @[rob.scala 429:28] 
     when T_29084 : @[rob.scala 430:7] 
     {
-      node T_29086 = dshr(io.bxcpt.bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_29086 = dshr(io.bxcpt.bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       infer mport T_29087 = T_28311[T_29086], clk
       T_29087 <= UInt<1>("h01") @[rob.scala 431:62] 
       skip @[rob.scala 430:7] 
@@ -363,7 +363,7 @@ circuit Rob :
     when T_29370 : @[rob.scala 485:10] 
     {
       T_23706[0] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<1>("h00")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<1>("h00")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_29459 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -386,7 +386,7 @@ circuit Rob :
     when T_29472 : @[rob.scala 485:10] 
     {
       T_23706[1] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<1>("h01")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<1>("h01")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_29561 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -409,7 +409,7 @@ circuit Rob :
     when T_29574 : @[rob.scala 485:10] 
     {
       T_23706[2] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<2>("h02")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<2>("h02")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_29663 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -432,7 +432,7 @@ circuit Rob :
     when T_29676 : @[rob.scala 485:10] 
     {
       T_23706[3] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<2>("h03")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<2>("h03")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_29765 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -455,7 +455,7 @@ circuit Rob :
     when T_29778 : @[rob.scala 485:10] 
     {
       T_23706[4] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<3>("h04")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<3>("h04")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_29867 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -478,7 +478,7 @@ circuit Rob :
     when T_29880 : @[rob.scala 485:10] 
     {
       T_23706[5] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<3>("h05")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<3>("h05")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_29969 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -501,7 +501,7 @@ circuit Rob :
     when T_29982 : @[rob.scala 485:10] 
     {
       T_23706[6] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<3>("h06")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<3>("h06")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_30071 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -524,7 +524,7 @@ circuit Rob :
     when T_30084 : @[rob.scala 485:10] 
     {
       T_23706[7] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<3>("h07")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<3>("h07")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_30173 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -547,7 +547,7 @@ circuit Rob :
     when T_30186 : @[rob.scala 485:10] 
     {
       T_23706[8] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<4>("h08")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<4>("h08")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_30275 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -570,7 +570,7 @@ circuit Rob :
     when T_30288 : @[rob.scala 485:10] 
     {
       T_23706[9] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<4>("h09")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<4>("h09")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_30377 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -593,7 +593,7 @@ circuit Rob :
     when T_30390 : @[rob.scala 485:10] 
     {
       T_23706[10] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<4>("h0a")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<4>("h0a")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_30479 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -616,7 +616,7 @@ circuit Rob :
     when T_30492 : @[rob.scala 485:10] 
     {
       T_23706[11] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<4>("h0b")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<4>("h0b")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_30581 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -639,7 +639,7 @@ circuit Rob :
     when T_30594 : @[rob.scala 485:10] 
     {
       T_23706[12] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<4>("h0c")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<4>("h0c")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_30683 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -662,7 +662,7 @@ circuit Rob :
     when T_30696 : @[rob.scala 485:10] 
     {
       T_23706[13] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<4>("h0d")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<4>("h0d")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_30785 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -685,7 +685,7 @@ circuit Rob :
     when T_30798 : @[rob.scala 485:10] 
     {
       T_23706[14] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<4>("h0e")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<4>("h0e")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_30887 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -708,7 +708,7 @@ circuit Rob :
     when T_30900 : @[rob.scala 485:10] 
     {
       T_23706[15] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<4>("h0f")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<4>("h0f")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_30989 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -731,7 +731,7 @@ circuit Rob :
     when T_31002 : @[rob.scala 485:10] 
     {
       T_23706[16] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<5>("h010")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<5>("h010")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_31091 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -754,7 +754,7 @@ circuit Rob :
     when T_31104 : @[rob.scala 485:10] 
     {
       T_23706[17] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<5>("h011")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<5>("h011")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_31193 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -777,7 +777,7 @@ circuit Rob :
     when T_31206 : @[rob.scala 485:10] 
     {
       T_23706[18] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<5>("h012")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<5>("h012")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_31295 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -800,7 +800,7 @@ circuit Rob :
     when T_31308 : @[rob.scala 485:10] 
     {
       T_23706[19] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<5>("h013")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<5>("h013")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_31397 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -823,7 +823,7 @@ circuit Rob :
     when T_31410 : @[rob.scala 485:10] 
     {
       T_23706[20] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<5>("h014")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<5>("h014")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_31499 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -846,7 +846,7 @@ circuit Rob :
     when T_31512 : @[rob.scala 485:10] 
     {
       T_23706[21] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<5>("h015")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<5>("h015")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_31601 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -869,7 +869,7 @@ circuit Rob :
     when T_31614 : @[rob.scala 485:10] 
     {
       T_23706[22] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<5>("h016")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<5>("h016")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_31703 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -892,7 +892,7 @@ circuit Rob :
     when T_31716 : @[rob.scala 485:10] 
     {
       T_23706[23] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_26182[UInt<5>("h017")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_26182[UInt<5>("h017")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_31805 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -925,7 +925,7 @@ circuit Rob :
     rob_brt_vals[0] <= T_23706[T_31993] @[rob.scala 509:28] 
     when will_commit[0] : @[rob.scala 514:7] 
     {
-      T_26182[rob_head].inst_wky <= UInt<32>("h04033") @[rob.scala 515:33] 
+      T_26182[rob_head].inst <= UInt<32>("h04033") @[rob.scala 515:33] 
       skip @[rob.scala 514:7] 
     }
     node T_32079 = eq(rob_state, UInt<2>("h02")) @[rob.scala 517:28] 
@@ -933,112 +933,112 @@ circuit Rob :
     node T_32082 = and(T_32081, T_32079) @[rob.scala 518:7] 
     when T_32082 : @[rob.scala 518:7] 
     {
-      T_26182[rob_tail].inst_wky <= UInt<32>("h04033") @[rob.scala 519:33] 
+      T_26182[rob_tail].inst <= UInt<32>("h04033") @[rob.scala 519:33] 
       skip @[rob.scala 518:7] 
     }
-    node T_32168 = bits(io.wb_resps[0].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_32168 = bits(io.wb_resps[0].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_32170 = eq(T_32168, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_32171 = and(io.debug_wb_valids[0], T_32170) @[rob.scala 529:38] 
     when T_32171 : @[rob.scala 530:10] 
     {
-      node T_32173 = dshr(io.wb_resps[0].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_32173 = dshr(io.wb_resps[0].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       T_26182[T_32173].debug_wdata <= io.debug_wb_wdata[0] @[rob.scala 531:53] 
       skip @[rob.scala 530:10] 
     }
-    node T_32260 = dshr(io.wb_resps[0].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_32346 = bits(io.wb_resps[0].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_32260 = dshr(io.wb_resps[0].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_32346 = bits(io.wb_resps[0].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_32348 = eq(T_32346, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_32349 = and(io.wb_resps[0].valid, T_32348) @[rob.scala 535:41] 
-    node T_32351 = dshr(io.wb_resps[0].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_32351 = dshr(io.wb_resps[0].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
     node T_32353 = eq(T_23706[T_32351], UInt<1>("h00")) @[rob.scala 536:22] 
     node T_32354 = and(T_32349, T_32353) @[rob.scala 535:75] 
     node T_32356 = eq(T_32354, UInt<1>("h00")) @[rob.scala 535:18] 
-    node T_32357 = or(T_32356, reset_wky) @[rob.scala 535:17] 
+    node T_32357 = or(T_32356, reset) @[rob.scala 535:17] 
     node T_32359 = eq(T_32357, UInt<1>("h00")) @[rob.scala 535:17] 
     when T_32359 : @[rob.scala 535:17] 
     {
       skip @[rob.scala 535:17] 
     }
-    node T_32360 = bits(io.wb_resps[0].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_32360 = bits(io.wb_resps[0].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_32362 = eq(T_32360, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_32363 = and(io.wb_resps[0].valid, T_32362) @[rob.scala 538:41] 
     node T_32364 = and(T_32363, T_26182[T_32260].ldst_val) @[rob.scala 538:75] 
-    node T_32365 = neq(T_26182[T_32260].pdst, io.wb_resps[0].bits_wky.uop.pdst) @[rob.scala 539:54] 
+    node T_32365 = neq(T_26182[T_32260].pdst, io.wb_resps[0].bits.uop.pdst) @[rob.scala 539:54] 
     node T_32366 = and(T_32364, T_32365) @[rob.scala 539:37] 
     node T_32368 = eq(T_32366, UInt<1>("h00")) @[rob.scala 538:18] 
-    node T_32369 = or(T_32368, reset_wky) @[rob.scala 538:17] 
+    node T_32369 = or(T_32368, reset) @[rob.scala 538:17] 
     node T_32371 = eq(T_32369, UInt<1>("h00")) @[rob.scala 538:17] 
     when T_32371 : @[rob.scala 538:17] 
     {
       skip @[rob.scala 538:17] 
     }
-    node T_32372 = bits(io.wb_resps[1].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_32372 = bits(io.wb_resps[1].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_32374 = eq(T_32372, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_32375 = and(io.debug_wb_valids[1], T_32374) @[rob.scala 529:38] 
     when T_32375 : @[rob.scala 530:10] 
     {
-      node T_32377 = dshr(io.wb_resps[1].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_32377 = dshr(io.wb_resps[1].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       T_26182[T_32377].debug_wdata <= io.debug_wb_wdata[1] @[rob.scala 531:53] 
       skip @[rob.scala 530:10] 
     }
-    node T_32464 = dshr(io.wb_resps[1].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_32550 = bits(io.wb_resps[1].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_32464 = dshr(io.wb_resps[1].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_32550 = bits(io.wb_resps[1].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_32552 = eq(T_32550, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_32553 = and(io.wb_resps[1].valid, T_32552) @[rob.scala 535:41] 
-    node T_32555 = dshr(io.wb_resps[1].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_32555 = dshr(io.wb_resps[1].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
     node T_32557 = eq(T_23706[T_32555], UInt<1>("h00")) @[rob.scala 536:22] 
     node T_32558 = and(T_32553, T_32557) @[rob.scala 535:75] 
     node T_32560 = eq(T_32558, UInt<1>("h00")) @[rob.scala 535:18] 
-    node T_32561 = or(T_32560, reset_wky) @[rob.scala 535:17] 
+    node T_32561 = or(T_32560, reset) @[rob.scala 535:17] 
     node T_32563 = eq(T_32561, UInt<1>("h00")) @[rob.scala 535:17] 
     when T_32563 : @[rob.scala 535:17] 
     {
       skip @[rob.scala 535:17] 
     }
-    node T_32564 = bits(io.wb_resps[1].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_32564 = bits(io.wb_resps[1].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_32566 = eq(T_32564, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_32567 = and(io.wb_resps[1].valid, T_32566) @[rob.scala 538:41] 
     node T_32568 = and(T_32567, T_26182[T_32464].ldst_val) @[rob.scala 538:75] 
-    node T_32569 = neq(T_26182[T_32464].pdst, io.wb_resps[1].bits_wky.uop.pdst) @[rob.scala 539:54] 
+    node T_32569 = neq(T_26182[T_32464].pdst, io.wb_resps[1].bits.uop.pdst) @[rob.scala 539:54] 
     node T_32570 = and(T_32568, T_32569) @[rob.scala 539:37] 
     node T_32572 = eq(T_32570, UInt<1>("h00")) @[rob.scala 538:18] 
-    node T_32573 = or(T_32572, reset_wky) @[rob.scala 538:17] 
+    node T_32573 = or(T_32572, reset) @[rob.scala 538:17] 
     node T_32575 = eq(T_32573, UInt<1>("h00")) @[rob.scala 538:17] 
     when T_32575 : @[rob.scala 538:17] 
     {
       skip @[rob.scala 538:17] 
     }
-    node T_32576 = bits(io.wb_resps[2].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_32576 = bits(io.wb_resps[2].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_32578 = eq(T_32576, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_32579 = and(io.debug_wb_valids[2], T_32578) @[rob.scala 529:38] 
     when T_32579 : @[rob.scala 530:10] 
     {
-      node T_32581 = dshr(io.wb_resps[2].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_32581 = dshr(io.wb_resps[2].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       T_26182[T_32581].debug_wdata <= io.debug_wb_wdata[2] @[rob.scala 531:53] 
       skip @[rob.scala 530:10] 
     }
-    node T_32668 = dshr(io.wb_resps[2].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_32754 = bits(io.wb_resps[2].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_32668 = dshr(io.wb_resps[2].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_32754 = bits(io.wb_resps[2].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_32756 = eq(T_32754, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_32757 = and(io.wb_resps[2].valid, T_32756) @[rob.scala 535:41] 
-    node T_32759 = dshr(io.wb_resps[2].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_32759 = dshr(io.wb_resps[2].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
     node T_32761 = eq(T_23706[T_32759], UInt<1>("h00")) @[rob.scala 536:22] 
     node T_32762 = and(T_32757, T_32761) @[rob.scala 535:75] 
     node T_32764 = eq(T_32762, UInt<1>("h00")) @[rob.scala 535:18] 
-    node T_32765 = or(T_32764, reset_wky) @[rob.scala 535:17] 
+    node T_32765 = or(T_32764, reset) @[rob.scala 535:17] 
     node T_32767 = eq(T_32765, UInt<1>("h00")) @[rob.scala 535:17] 
     when T_32767 : @[rob.scala 535:17] 
     {
       skip @[rob.scala 535:17] 
     }
-    node T_32768 = bits(io.wb_resps[2].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_32768 = bits(io.wb_resps[2].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_32770 = eq(T_32768, UInt<1>("h00")) @[rob.scala 331:55] 
     node T_32771 = and(io.wb_resps[2].valid, T_32770) @[rob.scala 538:41] 
     node T_32772 = and(T_32771, T_26182[T_32668].ldst_val) @[rob.scala 538:75] 
-    node T_32773 = neq(T_26182[T_32668].pdst, io.wb_resps[2].bits_wky.uop.pdst) @[rob.scala 539:54] 
+    node T_32773 = neq(T_26182[T_32668].pdst, io.wb_resps[2].bits.uop.pdst) @[rob.scala 539:54] 
     node T_32774 = and(T_32772, T_32773) @[rob.scala 539:37] 
     node T_32776 = eq(T_32774, UInt<1>("h00")) @[rob.scala 538:18] 
-    node T_32777 = or(T_32776, reset_wky) @[rob.scala 538:17] 
+    node T_32777 = or(T_32776, reset) @[rob.scala 538:17] 
     node T_32779 = eq(T_32777, UInt<1>("h00")) @[rob.scala 538:17] 
     when T_32779 : @[rob.scala 538:17] 
     {
@@ -1743,9 +1743,9 @@ circuit Rob :
     T_35630[21] <= UInt<1>("h00") @[rob.scala 334:60] 
     T_35630[22] <= UInt<1>("h00") @[rob.scala 334:60] 
     T_35630[23] <= UInt<1>("h00") @[rob.scala 334:60] 
-    reg T_35634 : UInt<1>[24], clk with : (reset => (reset_wky, T_35630))
+    reg T_35634 : UInt<1>[24], clk with : (reset => (reset, T_35630))
     cmem T_35638 : UInt<1>[24] @[rob.scala 335:30] 
-    reg T_38110 : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}[24], clk
+    reg T_38110 : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}}[24], clk
     cmem T_40239 : UInt<1>[24] @[rob.scala 339:30] 
     cmem T_40242 : UInt<5>[24] @[rob.scala 340:30] 
     when io.dis_valids[1] : @[rob.scala 346:7] 
@@ -1771,11 +1771,11 @@ circuit Rob :
     node T_40430 = and(T_40429, T_40427) @[rob.scala 356:7] 
     when T_40430 : @[rob.scala 356:7] 
     {
-      T_38110[rob_tail].inst_wky <= UInt<32>("h04033") @[rob.scala 357:33] 
+      T_38110[rob_tail].inst <= UInt<32>("h04033") @[rob.scala 357:33] 
       skip @[rob.scala 356:7] 
     }
-    node T_40517 = dshr(io.wb_resps[0].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_40518 = bits(io.wb_resps[0].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_40517 = dshr(io.wb_resps[0].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_40518 = bits(io.wb_resps[0].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_40520 = eq(T_40518, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_40521 = and(io.wb_resps[0].valid, T_40520) @[rob.scala 368:30] 
     when T_40521 : @[rob.scala 369:10] 
@@ -1784,8 +1784,8 @@ circuit Rob :
       T_40522 <= UInt<1>("h00") @[rob.scala 370:30] 
       skip @[rob.scala 369:10] 
     }
-    node T_40525 = dshr(io.wb_resps[1].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_40526 = bits(io.wb_resps[1].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_40525 = dshr(io.wb_resps[1].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_40526 = bits(io.wb_resps[1].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_40528 = eq(T_40526, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_40529 = and(io.wb_resps[1].valid, T_40528) @[rob.scala 368:30] 
     when T_40529 : @[rob.scala 369:10] 
@@ -1794,8 +1794,8 @@ circuit Rob :
       T_40530 <= UInt<1>("h00") @[rob.scala 370:30] 
       skip @[rob.scala 369:10] 
     }
-    node T_40533 = dshr(io.wb_resps[2].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_40534 = bits(io.wb_resps[2].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_40533 = dshr(io.wb_resps[2].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_40534 = bits(io.wb_resps[2].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_40536 = eq(T_40534, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_40537 = and(io.wb_resps[2].valid, T_40536) @[rob.scala 368:30] 
     when T_40537 : @[rob.scala 369:10] 
@@ -1831,42 +1831,42 @@ circuit Rob :
       T_38110[T_40901].stat_bpd_made_pred <= io.brinfo.bpd_made_pred @[rob.scala 406:72] 
       skip @[rob.scala 401:7] 
     }
-    node T_40987 = bits(io.fflags[0].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_40987 = bits(io.fflags[0].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_40989 = eq(T_40987, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_40990 = and(io.fflags[0].valid, T_40989) @[rob.scala 415:35] 
     when T_40990 : @[rob.scala 416:10] 
     {
-      node T_40992 = dshr(io.fflags[0].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_40992 = dshr(io.fflags[0].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       infer mport T_40993 = T_40242[T_40992], clk
-      T_40993 <= io.fflags[0].bits_wky.flags @[rob.scala 417:54] 
+      T_40993 <= io.fflags[0].bits.flags @[rob.scala 417:54] 
       skip @[rob.scala 416:10] 
     }
-    node T_40994 = bits(io.fflags[1].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_40994 = bits(io.fflags[1].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_40996 = eq(T_40994, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_40997 = and(io.fflags[1].valid, T_40996) @[rob.scala 415:35] 
     when T_40997 : @[rob.scala 416:10] 
     {
-      node T_40999 = dshr(io.fflags[1].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_40999 = dshr(io.fflags[1].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       infer mport T_41000 = T_40242[T_40999], clk
-      T_41000 <= io.fflags[1].bits_wky.flags @[rob.scala 417:54] 
+      T_41000 <= io.fflags[1].bits.flags @[rob.scala 417:54] 
       skip @[rob.scala 416:10] 
     }
-    node T_41001 = bits(io.lxcpt.bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_41001 = bits(io.lxcpt.bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_41003 = eq(T_41001, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_41004 = and(io.lxcpt.valid, T_41003) @[rob.scala 425:28] 
     when T_41004 : @[rob.scala 426:7] 
     {
-      node T_41006 = dshr(io.lxcpt.bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_41006 = dshr(io.lxcpt.bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       infer mport T_41007 = T_40239[T_41006], clk
       T_41007 <= UInt<1>("h01") @[rob.scala 427:62] 
       skip @[rob.scala 426:7] 
     }
-    node T_41009 = bits(io.bxcpt.bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_41009 = bits(io.bxcpt.bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_41011 = eq(T_41009, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_41012 = and(io.bxcpt.valid, T_41011) @[rob.scala 429:28] 
     when T_41012 : @[rob.scala 430:7] 
     {
-      node T_41014 = dshr(io.bxcpt.bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_41014 = dshr(io.bxcpt.bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       infer mport T_41015 = T_40239[T_41014], clk
       T_41015 <= UInt<1>("h01") @[rob.scala 431:62] 
       skip @[rob.scala 430:7] 
@@ -1913,7 +1913,7 @@ circuit Rob :
     when T_41298 : @[rob.scala 485:10] 
     {
       T_35634[0] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<1>("h00")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<1>("h00")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_41387 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -1936,7 +1936,7 @@ circuit Rob :
     when T_41400 : @[rob.scala 485:10] 
     {
       T_35634[1] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<1>("h01")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<1>("h01")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_41489 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -1959,7 +1959,7 @@ circuit Rob :
     when T_41502 : @[rob.scala 485:10] 
     {
       T_35634[2] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<2>("h02")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<2>("h02")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_41591 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -1982,7 +1982,7 @@ circuit Rob :
     when T_41604 : @[rob.scala 485:10] 
     {
       T_35634[3] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<2>("h03")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<2>("h03")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_41693 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2005,7 +2005,7 @@ circuit Rob :
     when T_41706 : @[rob.scala 485:10] 
     {
       T_35634[4] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<3>("h04")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<3>("h04")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_41795 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2028,7 +2028,7 @@ circuit Rob :
     when T_41808 : @[rob.scala 485:10] 
     {
       T_35634[5] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<3>("h05")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<3>("h05")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_41897 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2051,7 +2051,7 @@ circuit Rob :
     when T_41910 : @[rob.scala 485:10] 
     {
       T_35634[6] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<3>("h06")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<3>("h06")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_41999 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2074,7 +2074,7 @@ circuit Rob :
     when T_42012 : @[rob.scala 485:10] 
     {
       T_35634[7] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<3>("h07")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<3>("h07")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_42101 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2097,7 +2097,7 @@ circuit Rob :
     when T_42114 : @[rob.scala 485:10] 
     {
       T_35634[8] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<4>("h08")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<4>("h08")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_42203 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2120,7 +2120,7 @@ circuit Rob :
     when T_42216 : @[rob.scala 485:10] 
     {
       T_35634[9] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<4>("h09")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<4>("h09")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_42305 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2143,7 +2143,7 @@ circuit Rob :
     when T_42318 : @[rob.scala 485:10] 
     {
       T_35634[10] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<4>("h0a")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<4>("h0a")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_42407 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2166,7 +2166,7 @@ circuit Rob :
     when T_42420 : @[rob.scala 485:10] 
     {
       T_35634[11] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<4>("h0b")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<4>("h0b")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_42509 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2189,7 +2189,7 @@ circuit Rob :
     when T_42522 : @[rob.scala 485:10] 
     {
       T_35634[12] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<4>("h0c")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<4>("h0c")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_42611 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2212,7 +2212,7 @@ circuit Rob :
     when T_42624 : @[rob.scala 485:10] 
     {
       T_35634[13] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<4>("h0d")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<4>("h0d")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_42713 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2235,7 +2235,7 @@ circuit Rob :
     when T_42726 : @[rob.scala 485:10] 
     {
       T_35634[14] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<4>("h0e")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<4>("h0e")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_42815 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2258,7 +2258,7 @@ circuit Rob :
     when T_42828 : @[rob.scala 485:10] 
     {
       T_35634[15] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<4>("h0f")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<4>("h0f")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_42917 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2281,7 +2281,7 @@ circuit Rob :
     when T_42930 : @[rob.scala 485:10] 
     {
       T_35634[16] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<5>("h010")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<5>("h010")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_43019 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2304,7 +2304,7 @@ circuit Rob :
     when T_43032 : @[rob.scala 485:10] 
     {
       T_35634[17] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<5>("h011")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<5>("h011")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_43121 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2327,7 +2327,7 @@ circuit Rob :
     when T_43134 : @[rob.scala 485:10] 
     {
       T_35634[18] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<5>("h012")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<5>("h012")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_43223 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2350,7 +2350,7 @@ circuit Rob :
     when T_43236 : @[rob.scala 485:10] 
     {
       T_35634[19] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<5>("h013")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<5>("h013")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_43325 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2373,7 +2373,7 @@ circuit Rob :
     when T_43338 : @[rob.scala 485:10] 
     {
       T_35634[20] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<5>("h014")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<5>("h014")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_43427 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2396,7 +2396,7 @@ circuit Rob :
     when T_43440 : @[rob.scala 485:10] 
     {
       T_35634[21] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<5>("h015")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<5>("h015")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_43529 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2419,7 +2419,7 @@ circuit Rob :
     when T_43542 : @[rob.scala 485:10] 
     {
       T_35634[22] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<5>("h016")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<5>("h016")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_43631 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2442,7 +2442,7 @@ circuit Rob :
     when T_43644 : @[rob.scala 485:10] 
     {
       T_35634[23] <= UInt<1>("h00") @[rob.scala 486:24] 
-      T_38110[UInt<5>("h017")].inst_wky <= UInt<32>("h04033") @[rob.scala 487:35] 
+      T_38110[UInt<5>("h017")].inst <= UInt<32>("h04033") @[rob.scala 487:35] 
       skip @[rob.scala 485:10] 
     }
     node T_43733 = eq(io.brinfo.mispredict, UInt<1>("h00")) @[rob.scala 489:40] 
@@ -2475,7 +2475,7 @@ circuit Rob :
     rob_brt_vals[1] <= T_35634[T_43921] @[rob.scala 509:28] 
     when will_commit[1] : @[rob.scala 514:7] 
     {
-      T_38110[rob_head].inst_wky <= UInt<32>("h04033") @[rob.scala 515:33] 
+      T_38110[rob_head].inst <= UInt<32>("h04033") @[rob.scala 515:33] 
       skip @[rob.scala 514:7] 
     }
     node T_44007 = eq(rob_state, UInt<2>("h02")) @[rob.scala 517:28] 
@@ -2483,112 +2483,112 @@ circuit Rob :
     node T_44010 = and(T_44009, T_44007) @[rob.scala 518:7] 
     when T_44010 : @[rob.scala 518:7] 
     {
-      T_38110[rob_tail].inst_wky <= UInt<32>("h04033") @[rob.scala 519:33] 
+      T_38110[rob_tail].inst <= UInt<32>("h04033") @[rob.scala 519:33] 
       skip @[rob.scala 518:7] 
     }
-    node T_44096 = bits(io.wb_resps[0].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_44096 = bits(io.wb_resps[0].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_44098 = eq(T_44096, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_44099 = and(io.debug_wb_valids[0], T_44098) @[rob.scala 529:38] 
     when T_44099 : @[rob.scala 530:10] 
     {
-      node T_44101 = dshr(io.wb_resps[0].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_44101 = dshr(io.wb_resps[0].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       T_38110[T_44101].debug_wdata <= io.debug_wb_wdata[0] @[rob.scala 531:53] 
       skip @[rob.scala 530:10] 
     }
-    node T_44188 = dshr(io.wb_resps[0].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_44274 = bits(io.wb_resps[0].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_44188 = dshr(io.wb_resps[0].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_44274 = bits(io.wb_resps[0].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_44276 = eq(T_44274, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_44277 = and(io.wb_resps[0].valid, T_44276) @[rob.scala 535:41] 
-    node T_44279 = dshr(io.wb_resps[0].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_44279 = dshr(io.wb_resps[0].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
     node T_44281 = eq(T_35634[T_44279], UInt<1>("h00")) @[rob.scala 536:22] 
     node T_44282 = and(T_44277, T_44281) @[rob.scala 535:75] 
     node T_44284 = eq(T_44282, UInt<1>("h00")) @[rob.scala 535:18] 
-    node T_44285 = or(T_44284, reset_wky) @[rob.scala 535:17] 
+    node T_44285 = or(T_44284, reset) @[rob.scala 535:17] 
     node T_44287 = eq(T_44285, UInt<1>("h00")) @[rob.scala 535:17] 
     when T_44287 : @[rob.scala 535:17] 
     {
       skip @[rob.scala 535:17] 
     }
-    node T_44288 = bits(io.wb_resps[0].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_44288 = bits(io.wb_resps[0].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_44290 = eq(T_44288, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_44291 = and(io.wb_resps[0].valid, T_44290) @[rob.scala 538:41] 
     node T_44292 = and(T_44291, T_38110[T_44188].ldst_val) @[rob.scala 538:75] 
-    node T_44293 = neq(T_38110[T_44188].pdst, io.wb_resps[0].bits_wky.uop.pdst) @[rob.scala 539:54] 
+    node T_44293 = neq(T_38110[T_44188].pdst, io.wb_resps[0].bits.uop.pdst) @[rob.scala 539:54] 
     node T_44294 = and(T_44292, T_44293) @[rob.scala 539:37] 
     node T_44296 = eq(T_44294, UInt<1>("h00")) @[rob.scala 538:18] 
-    node T_44297 = or(T_44296, reset_wky) @[rob.scala 538:17] 
+    node T_44297 = or(T_44296, reset) @[rob.scala 538:17] 
     node T_44299 = eq(T_44297, UInt<1>("h00")) @[rob.scala 538:17] 
     when T_44299 : @[rob.scala 538:17] 
     {
       skip @[rob.scala 538:17] 
     }
-    node T_44300 = bits(io.wb_resps[1].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_44300 = bits(io.wb_resps[1].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_44302 = eq(T_44300, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_44303 = and(io.debug_wb_valids[1], T_44302) @[rob.scala 529:38] 
     when T_44303 : @[rob.scala 530:10] 
     {
-      node T_44305 = dshr(io.wb_resps[1].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_44305 = dshr(io.wb_resps[1].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       T_38110[T_44305].debug_wdata <= io.debug_wb_wdata[1] @[rob.scala 531:53] 
       skip @[rob.scala 530:10] 
     }
-    node T_44392 = dshr(io.wb_resps[1].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_44478 = bits(io.wb_resps[1].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_44392 = dshr(io.wb_resps[1].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_44478 = bits(io.wb_resps[1].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_44480 = eq(T_44478, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_44481 = and(io.wb_resps[1].valid, T_44480) @[rob.scala 535:41] 
-    node T_44483 = dshr(io.wb_resps[1].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_44483 = dshr(io.wb_resps[1].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
     node T_44485 = eq(T_35634[T_44483], UInt<1>("h00")) @[rob.scala 536:22] 
     node T_44486 = and(T_44481, T_44485) @[rob.scala 535:75] 
     node T_44488 = eq(T_44486, UInt<1>("h00")) @[rob.scala 535:18] 
-    node T_44489 = or(T_44488, reset_wky) @[rob.scala 535:17] 
+    node T_44489 = or(T_44488, reset) @[rob.scala 535:17] 
     node T_44491 = eq(T_44489, UInt<1>("h00")) @[rob.scala 535:17] 
     when T_44491 : @[rob.scala 535:17] 
     {
       skip @[rob.scala 535:17] 
     }
-    node T_44492 = bits(io.wb_resps[1].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_44492 = bits(io.wb_resps[1].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_44494 = eq(T_44492, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_44495 = and(io.wb_resps[1].valid, T_44494) @[rob.scala 538:41] 
     node T_44496 = and(T_44495, T_38110[T_44392].ldst_val) @[rob.scala 538:75] 
-    node T_44497 = neq(T_38110[T_44392].pdst, io.wb_resps[1].bits_wky.uop.pdst) @[rob.scala 539:54] 
+    node T_44497 = neq(T_38110[T_44392].pdst, io.wb_resps[1].bits.uop.pdst) @[rob.scala 539:54] 
     node T_44498 = and(T_44496, T_44497) @[rob.scala 539:37] 
     node T_44500 = eq(T_44498, UInt<1>("h00")) @[rob.scala 538:18] 
-    node T_44501 = or(T_44500, reset_wky) @[rob.scala 538:17] 
+    node T_44501 = or(T_44500, reset) @[rob.scala 538:17] 
     node T_44503 = eq(T_44501, UInt<1>("h00")) @[rob.scala 538:17] 
     when T_44503 : @[rob.scala 538:17] 
     {
       skip @[rob.scala 538:17] 
     }
-    node T_44504 = bits(io.wb_resps[2].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_44504 = bits(io.wb_resps[2].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_44506 = eq(T_44504, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_44507 = and(io.debug_wb_valids[2], T_44506) @[rob.scala 529:38] 
     when T_44507 : @[rob.scala 530:10] 
     {
-      node T_44509 = dshr(io.wb_resps[2].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+      node T_44509 = dshr(io.wb_resps[2].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
       T_38110[T_44509].debug_wdata <= io.debug_wb_wdata[2] @[rob.scala 531:53] 
       skip @[rob.scala 530:10] 
     }
-    node T_44596 = dshr(io.wb_resps[2].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
-    node T_44682 = bits(io.wb_resps[2].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_44596 = dshr(io.wb_resps[2].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_44682 = bits(io.wb_resps[2].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_44684 = eq(T_44682, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_44685 = and(io.wb_resps[2].valid, T_44684) @[rob.scala 535:41] 
-    node T_44687 = dshr(io.wb_resps[2].bits_wky.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
+    node T_44687 = dshr(io.wb_resps[2].bits.uop.rob_idx, UInt<1>("h01")) @[rob.scala 222:27] 
     node T_44689 = eq(T_35634[T_44687], UInt<1>("h00")) @[rob.scala 536:22] 
     node T_44690 = and(T_44685, T_44689) @[rob.scala 535:75] 
     node T_44692 = eq(T_44690, UInt<1>("h00")) @[rob.scala 535:18] 
-    node T_44693 = or(T_44692, reset_wky) @[rob.scala 535:17] 
+    node T_44693 = or(T_44692, reset) @[rob.scala 535:17] 
     node T_44695 = eq(T_44693, UInt<1>("h00")) @[rob.scala 535:17] 
     when T_44695 : @[rob.scala 535:17] 
     {
       skip @[rob.scala 535:17] 
     }
-    node T_44696 = bits(io.wb_resps[2].bits_wky.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
+    node T_44696 = bits(io.wb_resps[2].bits.uop.rob_idx, 0, 0) @[rob.scala 227:38] 
     node T_44698 = eq(T_44696, UInt<1>("h01")) @[rob.scala 331:55] 
     node T_44699 = and(io.wb_resps[2].valid, T_44698) @[rob.scala 538:41] 
     node T_44700 = and(T_44699, T_38110[T_44596].ldst_val) @[rob.scala 538:75] 
-    node T_44701 = neq(T_38110[T_44596].pdst, io.wb_resps[2].bits_wky.uop.pdst) @[rob.scala 539:54] 
+    node T_44701 = neq(T_38110[T_44596].pdst, io.wb_resps[2].bits.uop.pdst) @[rob.scala 539:54] 
     node T_44702 = and(T_44700, T_44701) @[rob.scala 539:37] 
     node T_44704 = eq(T_44702, UInt<1>("h00")) @[rob.scala 538:18] 
-    node T_44705 = or(T_44704, reset_wky) @[rob.scala 538:17] 
+    node T_44705 = or(T_44704, reset) @[rob.scala 538:17] 
     node T_44707 = eq(T_44705, UInt<1>("h00")) @[rob.scala 538:17] 
     when T_44707 : @[rob.scala 538:17] 
     {
@@ -3369,7 +3369,7 @@ circuit Rob :
     node T_47642 = neq(rob_head_fflags[0], UInt<1>("h00")) @[rob.scala 632:35] 
     node T_47643 = and(T_47640, T_47642) @[rob.scala 631:39] 
     node T_47645 = eq(T_47643, UInt<1>("h00")) @[rob.scala 630:15] 
-    node T_47646 = or(T_47645, reset_wky) @[rob.scala 630:14] 
+    node T_47646 = or(T_47645, reset) @[rob.scala 630:14] 
     node T_47648 = eq(T_47646, UInt<1>("h00")) @[rob.scala 630:14] 
     when T_47648 : @[rob.scala 630:14] 
     {
@@ -3381,7 +3381,7 @@ circuit Rob :
     node T_47653 = neq(rob_head_fflags[0], UInt<1>("h00")) @[rob.scala 637:35] 
     node T_47654 = and(T_47651, T_47653) @[rob.scala 636:68] 
     node T_47656 = eq(T_47654, UInt<1>("h00")) @[rob.scala 634:15] 
-    node T_47657 = or(T_47656, reset_wky) @[rob.scala 634:14] 
+    node T_47657 = or(T_47656, reset) @[rob.scala 634:14] 
     node T_47659 = eq(T_47657, UInt<1>("h00")) @[rob.scala 634:14] 
     when T_47659 : @[rob.scala 634:14] 
     {
@@ -3399,7 +3399,7 @@ circuit Rob :
     node T_47671 = neq(rob_head_fflags[1], UInt<1>("h00")) @[rob.scala 632:35] 
     node T_47672 = and(T_47669, T_47671) @[rob.scala 631:39] 
     node T_47674 = eq(T_47672, UInt<1>("h00")) @[rob.scala 630:15] 
-    node T_47675 = or(T_47674, reset_wky) @[rob.scala 630:14] 
+    node T_47675 = or(T_47674, reset) @[rob.scala 630:14] 
     node T_47677 = eq(T_47675, UInt<1>("h00")) @[rob.scala 630:14] 
     when T_47677 : @[rob.scala 630:14] 
     {
@@ -3411,7 +3411,7 @@ circuit Rob :
     node T_47682 = neq(rob_head_fflags[1], UInt<1>("h00")) @[rob.scala 637:35] 
     node T_47683 = and(T_47680, T_47682) @[rob.scala 636:68] 
     node T_47685 = eq(T_47683, UInt<1>("h00")) @[rob.scala 634:15] 
-    node T_47686 = or(T_47685, reset_wky) @[rob.scala 634:14] 
+    node T_47686 = or(T_47685, reset) @[rob.scala 634:14] 
     node T_47688 = eq(T_47686, UInt<1>("h00")) @[rob.scala 634:14] 
     when T_47688 : @[rob.scala 634:14] 
     {
@@ -3421,7 +3421,7 @@ circuit Rob :
     io.com_fflags_val <= T_47689 @[rob.scala 640:22] 
     node T_47690 = or(fflags[0], fflags[1]) @[rob.scala 641:40] 
     io.com_fflags <= T_47690 @[rob.scala 641:22] 
-    wire next_xcpt_uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst_wky : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}} @[rob.scala 651:28] 
+    wire next_xcpt_uop : {valid : UInt<1>, iw_state : UInt<2>, uopc : UInt<9>, inst : UInt<32>, pc : UInt<40>, fu_code : UInt<8>, ctrl : {br_type : UInt<4>, op1_sel : UInt<2>, op2_sel : UInt<3>, imm_sel : UInt<3>, op_fcn : UInt<4>, fcn_dw : UInt<1>, rf_wen : UInt<1>, csr_cmd : UInt<3>, is_load : UInt<1>, is_sta : UInt<1>, is_std : UInt<1>}, wakeup_delay : UInt<2>, allocate_brtag : UInt<1>, is_br_or_jmp : UInt<1>, is_jump : UInt<1>, is_jal : UInt<1>, is_ret : UInt<1>, is_call : UInt<1>, br_mask : UInt<8>, br_tag : UInt<3>, br_prediction : {bpd_predict_val : UInt<1>, bpd_predict_taken : UInt<1>, btb_hit : UInt<1>, btb_predicted : UInt<1>, is_br_or_jalr : UInt<1>}, stat_brjmp_mispredicted : UInt<1>, stat_btb_made_pred : UInt<1>, stat_btb_mispredicted : UInt<1>, stat_bpd_made_pred : UInt<1>, stat_bpd_mispredicted : UInt<1>, fetch_pc_lob : UInt<3>, imm_packed : UInt<20>, csr_addr : UInt<12>, rob_idx : UInt<6>, ldq_idx : UInt<4>, stq_idx : UInt<4>, brob_idx : UInt<5>, pdst : UInt<7>, pop1 : UInt<7>, pop2 : UInt<7>, pop3 : UInt<7>, prs1_busy : UInt<1>, prs2_busy : UInt<1>, prs3_busy : UInt<1>, stale_pdst : UInt<7>, exception : UInt<1>, exc_cause : UInt<64>, bypassable : UInt<1>, mem_cmd : UInt<4>, mem_typ : UInt<3>, is_fence : UInt<1>, is_fencei : UInt<1>, is_store : UInt<1>, is_amo : UInt<1>, is_load : UInt<1>, is_unique : UInt<1>, flush_on_commit : UInt<1>, ldst : UInt<6>, lrs1 : UInt<6>, lrs2 : UInt<6>, lrs3 : UInt<6>, ldst_val : UInt<1>, dst_rtype : UInt<2>, lrs1_rtype : UInt<2>, lrs2_rtype : UInt<2>, frs3_en : UInt<1>, fp_val : UInt<1>, fp_single : UInt<1>, xcpt_if : UInt<1>, replay_if : UInt<1>, debug_wdata : UInt<64>, debug_events : {fetch_seq : UInt<32>}} @[rob.scala 651:28] 
     next_xcpt_uop is invalid @[rob.scala 651:28] 
     next_xcpt_uop <= r_xcpt_uop @[rob.scala 652:18] 
     wire dis_xcpts : UInt<1>[2] @[rob.scala 653:24] 
@@ -3442,14 +3442,14 @@ circuit Rob :
         node T_47878 = eq(io.bxcpt.valid, UInt<1>("h00")) @[rob.scala 663:49] 
         node T_47879 = and(io.lxcpt.valid, T_47878) @[rob.scala 663:46] 
         node T_47880 = and(io.lxcpt.valid, io.bxcpt.valid) @[rob.scala 664:46] 
-        node T_47881 = leq(io.lxcpt.bits_wky.uop.rob_idx, rob_tail_idx) @[rob.scala 650:58] 
-        node T_47882 = cat(T_47881, io.lxcpt.bits_wky.uop.rob_idx) @[Cat.scala 20:58] 
-        node T_47883 = leq(io.bxcpt.bits_wky.uop.rob_idx, rob_tail_idx) @[rob.scala 650:80] 
-        node T_47884 = cat(T_47883, io.bxcpt.bits_wky.uop.rob_idx) @[Cat.scala 20:58] 
+        node T_47881 = leq(io.lxcpt.bits.uop.rob_idx, rob_tail_idx) @[rob.scala 650:58] 
+        node T_47882 = cat(T_47881, io.lxcpt.bits.uop.rob_idx) @[Cat.scala 20:58] 
+        node T_47883 = leq(io.bxcpt.bits.uop.rob_idx, rob_tail_idx) @[rob.scala 650:80] 
+        node T_47884 = cat(T_47883, io.bxcpt.bits.uop.rob_idx) @[Cat.scala 20:58] 
         node T_47885 = lt(T_47882, T_47884) @[rob.scala 650:71] 
         node T_47886 = and(T_47880, T_47885) @[rob.scala 664:64] 
         node T_47887 = or(T_47879, T_47886) @[rob.scala 663:66] 
-        node T_47888 = mux(T_47887, io.lxcpt.bits_wky.uop, io.bxcpt.bits_wky.uop) @[rob.scala 666:32] 
+        node T_47888 = mux(T_47887, io.lxcpt.bits.uop, io.bxcpt.bits.uop) @[rob.scala 666:32] 
         node T_47975 = eq(r_xcpt_val, UInt<1>("h00")) @[rob.scala 667:16] 
         node T_47976 = leq(T_47888.rob_idx, rob_tail_idx) @[rob.scala 650:58] 
         node T_47977 = cat(T_47976, T_47888.rob_idx) @[Cat.scala 20:58] 
@@ -3461,9 +3461,9 @@ circuit Rob :
         {
           r_xcpt_val <= UInt<1>("h01") @[rob.scala 669:37] 
           next_xcpt_uop <= T_47888 @[rob.scala 670:37] 
-          node T_47983 = mux(io.lxcpt.valid, io.lxcpt.bits_wky.cause, io.bxcpt.bits_wky.cause) @[rob.scala 671:43] 
+          node T_47983 = mux(io.lxcpt.valid, io.lxcpt.bits.cause, io.bxcpt.bits.cause) @[rob.scala 671:43] 
           next_xcpt_uop.exc_cause <= T_47983 @[rob.scala 671:37] 
-          node T_47984 = mux(io.lxcpt.valid, io.lxcpt.bits_wky.badvaddr, io.bxcpt.bits_wky.badvaddr) @[rob.scala 672:43] 
+          node T_47984 = mux(io.lxcpt.valid, io.lxcpt.bits.badvaddr, io.bxcpt.bits.badvaddr) @[rob.scala 672:43] 
           r_xcpt_badvaddr <= T_47984 @[rob.scala 672:37] 
           skip @[rob.scala 668:10] 
         }
@@ -3507,7 +3507,7 @@ circuit Rob :
     node T_48099 = eq(r_xcpt_val, UInt<1>("h00")) @[rob.scala 693:53] 
     node T_48100 = and(T_48097, T_48099) @[rob.scala 693:50] 
     node T_48102 = eq(T_48100, UInt<1>("h00")) @[rob.scala 693:12] 
-    node T_48103 = or(T_48102, reset_wky) @[rob.scala 693:11] 
+    node T_48103 = or(T_48102, reset) @[rob.scala 693:11] 
     node T_48105 = eq(T_48103, UInt<1>("h00")) @[rob.scala 693:11] 
     when T_48105 : @[rob.scala 693:11] 
     {
@@ -3515,7 +3515,7 @@ circuit Rob :
     }
     node T_48106 = and(io.empty, r_xcpt_val) @[rob.scala 696:23] 
     node T_48108 = eq(T_48106, UInt<1>("h00")) @[rob.scala 696:12] 
-    node T_48109 = or(T_48108, reset_wky) @[rob.scala 696:11] 
+    node T_48109 = or(T_48108, reset) @[rob.scala 696:11] 
     node T_48111 = eq(T_48109, UInt<1>("h00")) @[rob.scala 696:11] 
     when T_48111 : @[rob.scala 696:11] 
     {
@@ -3525,7 +3525,7 @@ circuit Rob :
     node T_48114 = neq(T_48113, rob_head) @[rob.scala 699:69] 
     node T_48115 = and(will_throw_exception, T_48114) @[rob.scala 699:35] 
     node T_48117 = eq(T_48115, UInt<1>("h00")) @[rob.scala 699:12] 
-    node T_48118 = or(T_48117, reset_wky) @[rob.scala 699:11] 
+    node T_48118 = or(T_48117, reset) @[rob.scala 699:11] 
     node T_48120 = eq(T_48118, UInt<1>("h00")) @[rob.scala 699:11] 
     when T_48120 : @[rob.scala 699:11] 
     {
@@ -3688,7 +3688,7 @@ circuit Rob :
     io.debug.xcpt_uop <= r_xcpt_uop @[rob.scala 881:22] 
     io.debug.xcpt_badvaddr <= r_xcpt_badvaddr @[rob.scala 882:27] 
     node T_48223 = mux(r_xcpt_val, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 946:18] 
-    node T_48225 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 945:13] 
+    node T_48225 = eq(reset, UInt<1>("h00")) @[rob.scala 945:13] 
     when T_48225 : @[rob.scala 945:13] 
     {
       skip @[rob.scala 945:13] 
@@ -3701,7 +3701,7 @@ circuit Rob :
     node T_48240 = mux(T_48237, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_48241 = mux(T_48234, UInt<8>("h048"), T_48240) @[rob.scala 971:18] 
     node T_48242 = mux(T_48231, UInt<8>("h042"), T_48241) @[rob.scala 970:18] 
-    node T_48244 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_48244 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_48244 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -3721,7 +3721,7 @@ circuit Rob :
     node T_48271 = mux(T_48266, UInt<8>("h020"), T_48270) @[rob.scala 1002:21] 
     node T_48274 = mux(debug_entry[0].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_48277 = mux(debug_entry[1].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_48279 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_48279 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_48279 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -3734,7 +3734,7 @@ circuit Rob :
     node T_48290 = mux(T_48284, UInt<8>("h066"), T_48289) @[rob.scala 1050:21] 
     node T_48291 = mux(T_48282, UInt<8>("h043"), T_48290) @[rob.scala 1049:21] 
     node T_48292 = mux(T_48280, UInt<8>("h058"), T_48291) @[rob.scala 1048:21] 
-    node T_48294 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48294 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48294 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -3747,12 +3747,12 @@ circuit Rob :
     node T_48305 = mux(T_48299, UInt<8>("h066"), T_48304) @[rob.scala 1050:21] 
     node T_48306 = mux(T_48297, UInt<8>("h043"), T_48305) @[rob.scala 1049:21] 
     node T_48307 = mux(T_48295, UInt<8>("h058"), T_48306) @[rob.scala 1048:21] 
-    node T_48309 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48309 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48309 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_48311 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_48311 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_48311 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -3765,7 +3765,7 @@ circuit Rob :
     node T_48326 = mux(T_48323, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_48327 = mux(T_48320, UInt<8>("h048"), T_48326) @[rob.scala 971:18] 
     node T_48328 = mux(T_48317, UInt<8>("h042"), T_48327) @[rob.scala 970:18] 
-    node T_48330 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_48330 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_48330 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -3785,7 +3785,7 @@ circuit Rob :
     node T_48357 = mux(T_48352, UInt<8>("h020"), T_48356) @[rob.scala 1002:21] 
     node T_48360 = mux(debug_entry[2].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_48363 = mux(debug_entry[3].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_48365 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_48365 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_48365 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -3798,7 +3798,7 @@ circuit Rob :
     node T_48376 = mux(T_48370, UInt<8>("h066"), T_48375) @[rob.scala 1050:21] 
     node T_48377 = mux(T_48368, UInt<8>("h043"), T_48376) @[rob.scala 1049:21] 
     node T_48378 = mux(T_48366, UInt<8>("h058"), T_48377) @[rob.scala 1048:21] 
-    node T_48380 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48380 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48380 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -3811,12 +3811,12 @@ circuit Rob :
     node T_48391 = mux(T_48385, UInt<8>("h066"), T_48390) @[rob.scala 1050:21] 
     node T_48392 = mux(T_48383, UInt<8>("h043"), T_48391) @[rob.scala 1049:21] 
     node T_48393 = mux(T_48381, UInt<8>("h058"), T_48392) @[rob.scala 1048:21] 
-    node T_48395 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48395 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48395 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_48397 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_48397 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_48397 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -3829,7 +3829,7 @@ circuit Rob :
     node T_48412 = mux(T_48409, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_48413 = mux(T_48406, UInt<8>("h048"), T_48412) @[rob.scala 971:18] 
     node T_48414 = mux(T_48403, UInt<8>("h042"), T_48413) @[rob.scala 970:18] 
-    node T_48416 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_48416 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_48416 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -3849,7 +3849,7 @@ circuit Rob :
     node T_48443 = mux(T_48438, UInt<8>("h020"), T_48442) @[rob.scala 1002:21] 
     node T_48446 = mux(debug_entry[4].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_48449 = mux(debug_entry[5].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_48451 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_48451 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_48451 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -3862,7 +3862,7 @@ circuit Rob :
     node T_48462 = mux(T_48456, UInt<8>("h066"), T_48461) @[rob.scala 1050:21] 
     node T_48463 = mux(T_48454, UInt<8>("h043"), T_48462) @[rob.scala 1049:21] 
     node T_48464 = mux(T_48452, UInt<8>("h058"), T_48463) @[rob.scala 1048:21] 
-    node T_48466 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48466 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48466 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -3875,12 +3875,12 @@ circuit Rob :
     node T_48477 = mux(T_48471, UInt<8>("h066"), T_48476) @[rob.scala 1050:21] 
     node T_48478 = mux(T_48469, UInt<8>("h043"), T_48477) @[rob.scala 1049:21] 
     node T_48479 = mux(T_48467, UInt<8>("h058"), T_48478) @[rob.scala 1048:21] 
-    node T_48481 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48481 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48481 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_48483 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_48483 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_48483 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -3893,7 +3893,7 @@ circuit Rob :
     node T_48498 = mux(T_48495, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_48499 = mux(T_48492, UInt<8>("h048"), T_48498) @[rob.scala 971:18] 
     node T_48500 = mux(T_48489, UInt<8>("h042"), T_48499) @[rob.scala 970:18] 
-    node T_48502 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_48502 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_48502 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -3913,7 +3913,7 @@ circuit Rob :
     node T_48529 = mux(T_48524, UInt<8>("h020"), T_48528) @[rob.scala 1002:21] 
     node T_48532 = mux(debug_entry[6].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_48535 = mux(debug_entry[7].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_48537 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_48537 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_48537 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -3926,7 +3926,7 @@ circuit Rob :
     node T_48548 = mux(T_48542, UInt<8>("h066"), T_48547) @[rob.scala 1050:21] 
     node T_48549 = mux(T_48540, UInt<8>("h043"), T_48548) @[rob.scala 1049:21] 
     node T_48550 = mux(T_48538, UInt<8>("h058"), T_48549) @[rob.scala 1048:21] 
-    node T_48552 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48552 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48552 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -3939,12 +3939,12 @@ circuit Rob :
     node T_48563 = mux(T_48557, UInt<8>("h066"), T_48562) @[rob.scala 1050:21] 
     node T_48564 = mux(T_48555, UInt<8>("h043"), T_48563) @[rob.scala 1049:21] 
     node T_48565 = mux(T_48553, UInt<8>("h058"), T_48564) @[rob.scala 1048:21] 
-    node T_48567 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48567 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48567 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_48569 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_48569 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_48569 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -3957,7 +3957,7 @@ circuit Rob :
     node T_48584 = mux(T_48581, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_48585 = mux(T_48578, UInt<8>("h048"), T_48584) @[rob.scala 971:18] 
     node T_48586 = mux(T_48575, UInt<8>("h042"), T_48585) @[rob.scala 970:18] 
-    node T_48588 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_48588 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_48588 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -3977,7 +3977,7 @@ circuit Rob :
     node T_48615 = mux(T_48610, UInt<8>("h020"), T_48614) @[rob.scala 1002:21] 
     node T_48618 = mux(debug_entry[8].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_48621 = mux(debug_entry[9].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_48623 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_48623 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_48623 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -3990,7 +3990,7 @@ circuit Rob :
     node T_48634 = mux(T_48628, UInt<8>("h066"), T_48633) @[rob.scala 1050:21] 
     node T_48635 = mux(T_48626, UInt<8>("h043"), T_48634) @[rob.scala 1049:21] 
     node T_48636 = mux(T_48624, UInt<8>("h058"), T_48635) @[rob.scala 1048:21] 
-    node T_48638 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48638 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48638 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4003,12 +4003,12 @@ circuit Rob :
     node T_48649 = mux(T_48643, UInt<8>("h066"), T_48648) @[rob.scala 1050:21] 
     node T_48650 = mux(T_48641, UInt<8>("h043"), T_48649) @[rob.scala 1049:21] 
     node T_48651 = mux(T_48639, UInt<8>("h058"), T_48650) @[rob.scala 1048:21] 
-    node T_48653 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48653 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48653 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_48655 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_48655 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_48655 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4021,7 +4021,7 @@ circuit Rob :
     node T_48670 = mux(T_48667, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_48671 = mux(T_48664, UInt<8>("h048"), T_48670) @[rob.scala 971:18] 
     node T_48672 = mux(T_48661, UInt<8>("h042"), T_48671) @[rob.scala 970:18] 
-    node T_48674 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_48674 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_48674 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4041,7 +4041,7 @@ circuit Rob :
     node T_48701 = mux(T_48696, UInt<8>("h020"), T_48700) @[rob.scala 1002:21] 
     node T_48704 = mux(debug_entry[10].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_48707 = mux(debug_entry[11].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_48709 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_48709 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_48709 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4054,7 +4054,7 @@ circuit Rob :
     node T_48720 = mux(T_48714, UInt<8>("h066"), T_48719) @[rob.scala 1050:21] 
     node T_48721 = mux(T_48712, UInt<8>("h043"), T_48720) @[rob.scala 1049:21] 
     node T_48722 = mux(T_48710, UInt<8>("h058"), T_48721) @[rob.scala 1048:21] 
-    node T_48724 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48724 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48724 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4067,12 +4067,12 @@ circuit Rob :
     node T_48735 = mux(T_48729, UInt<8>("h066"), T_48734) @[rob.scala 1050:21] 
     node T_48736 = mux(T_48727, UInt<8>("h043"), T_48735) @[rob.scala 1049:21] 
     node T_48737 = mux(T_48725, UInt<8>("h058"), T_48736) @[rob.scala 1048:21] 
-    node T_48739 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48739 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48739 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_48741 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_48741 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_48741 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4085,7 +4085,7 @@ circuit Rob :
     node T_48756 = mux(T_48753, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_48757 = mux(T_48750, UInt<8>("h048"), T_48756) @[rob.scala 971:18] 
     node T_48758 = mux(T_48747, UInt<8>("h042"), T_48757) @[rob.scala 970:18] 
-    node T_48760 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_48760 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_48760 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4105,7 +4105,7 @@ circuit Rob :
     node T_48787 = mux(T_48782, UInt<8>("h020"), T_48786) @[rob.scala 1002:21] 
     node T_48790 = mux(debug_entry[12].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_48793 = mux(debug_entry[13].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_48795 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_48795 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_48795 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4118,7 +4118,7 @@ circuit Rob :
     node T_48806 = mux(T_48800, UInt<8>("h066"), T_48805) @[rob.scala 1050:21] 
     node T_48807 = mux(T_48798, UInt<8>("h043"), T_48806) @[rob.scala 1049:21] 
     node T_48808 = mux(T_48796, UInt<8>("h058"), T_48807) @[rob.scala 1048:21] 
-    node T_48810 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48810 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48810 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4131,12 +4131,12 @@ circuit Rob :
     node T_48821 = mux(T_48815, UInt<8>("h066"), T_48820) @[rob.scala 1050:21] 
     node T_48822 = mux(T_48813, UInt<8>("h043"), T_48821) @[rob.scala 1049:21] 
     node T_48823 = mux(T_48811, UInt<8>("h058"), T_48822) @[rob.scala 1048:21] 
-    node T_48825 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48825 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48825 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_48827 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_48827 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_48827 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4149,7 +4149,7 @@ circuit Rob :
     node T_48842 = mux(T_48839, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_48843 = mux(T_48836, UInt<8>("h048"), T_48842) @[rob.scala 971:18] 
     node T_48844 = mux(T_48833, UInt<8>("h042"), T_48843) @[rob.scala 970:18] 
-    node T_48846 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_48846 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_48846 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4169,7 +4169,7 @@ circuit Rob :
     node T_48873 = mux(T_48868, UInt<8>("h020"), T_48872) @[rob.scala 1002:21] 
     node T_48876 = mux(debug_entry[14].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_48879 = mux(debug_entry[15].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_48881 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_48881 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_48881 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4182,7 +4182,7 @@ circuit Rob :
     node T_48892 = mux(T_48886, UInt<8>("h066"), T_48891) @[rob.scala 1050:21] 
     node T_48893 = mux(T_48884, UInt<8>("h043"), T_48892) @[rob.scala 1049:21] 
     node T_48894 = mux(T_48882, UInt<8>("h058"), T_48893) @[rob.scala 1048:21] 
-    node T_48896 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48896 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48896 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4195,12 +4195,12 @@ circuit Rob :
     node T_48907 = mux(T_48901, UInt<8>("h066"), T_48906) @[rob.scala 1050:21] 
     node T_48908 = mux(T_48899, UInt<8>("h043"), T_48907) @[rob.scala 1049:21] 
     node T_48909 = mux(T_48897, UInt<8>("h058"), T_48908) @[rob.scala 1048:21] 
-    node T_48911 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48911 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48911 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_48913 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_48913 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_48913 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4213,7 +4213,7 @@ circuit Rob :
     node T_48928 = mux(T_48925, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_48929 = mux(T_48922, UInt<8>("h048"), T_48928) @[rob.scala 971:18] 
     node T_48930 = mux(T_48919, UInt<8>("h042"), T_48929) @[rob.scala 970:18] 
-    node T_48932 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_48932 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_48932 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4233,7 +4233,7 @@ circuit Rob :
     node T_48959 = mux(T_48954, UInt<8>("h020"), T_48958) @[rob.scala 1002:21] 
     node T_48962 = mux(debug_entry[16].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_48965 = mux(debug_entry[17].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_48967 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_48967 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_48967 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4246,7 +4246,7 @@ circuit Rob :
     node T_48978 = mux(T_48972, UInt<8>("h066"), T_48977) @[rob.scala 1050:21] 
     node T_48979 = mux(T_48970, UInt<8>("h043"), T_48978) @[rob.scala 1049:21] 
     node T_48980 = mux(T_48968, UInt<8>("h058"), T_48979) @[rob.scala 1048:21] 
-    node T_48982 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48982 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48982 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4259,12 +4259,12 @@ circuit Rob :
     node T_48993 = mux(T_48987, UInt<8>("h066"), T_48992) @[rob.scala 1050:21] 
     node T_48994 = mux(T_48985, UInt<8>("h043"), T_48993) @[rob.scala 1049:21] 
     node T_48995 = mux(T_48983, UInt<8>("h058"), T_48994) @[rob.scala 1048:21] 
-    node T_48997 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_48997 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_48997 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_48999 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_48999 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_48999 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4277,7 +4277,7 @@ circuit Rob :
     node T_49014 = mux(T_49011, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49015 = mux(T_49008, UInt<8>("h048"), T_49014) @[rob.scala 971:18] 
     node T_49016 = mux(T_49005, UInt<8>("h042"), T_49015) @[rob.scala 970:18] 
-    node T_49018 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49018 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49018 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4297,7 +4297,7 @@ circuit Rob :
     node T_49045 = mux(T_49040, UInt<8>("h020"), T_49044) @[rob.scala 1002:21] 
     node T_49048 = mux(debug_entry[18].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49051 = mux(debug_entry[19].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49053 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49053 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49053 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4310,7 +4310,7 @@ circuit Rob :
     node T_49064 = mux(T_49058, UInt<8>("h066"), T_49063) @[rob.scala 1050:21] 
     node T_49065 = mux(T_49056, UInt<8>("h043"), T_49064) @[rob.scala 1049:21] 
     node T_49066 = mux(T_49054, UInt<8>("h058"), T_49065) @[rob.scala 1048:21] 
-    node T_49068 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49068 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49068 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4323,12 +4323,12 @@ circuit Rob :
     node T_49079 = mux(T_49073, UInt<8>("h066"), T_49078) @[rob.scala 1050:21] 
     node T_49080 = mux(T_49071, UInt<8>("h043"), T_49079) @[rob.scala 1049:21] 
     node T_49081 = mux(T_49069, UInt<8>("h058"), T_49080) @[rob.scala 1048:21] 
-    node T_49083 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49083 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49083 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_49085 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_49085 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_49085 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4341,7 +4341,7 @@ circuit Rob :
     node T_49100 = mux(T_49097, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49101 = mux(T_49094, UInt<8>("h048"), T_49100) @[rob.scala 971:18] 
     node T_49102 = mux(T_49091, UInt<8>("h042"), T_49101) @[rob.scala 970:18] 
-    node T_49104 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49104 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49104 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4361,7 +4361,7 @@ circuit Rob :
     node T_49131 = mux(T_49126, UInt<8>("h020"), T_49130) @[rob.scala 1002:21] 
     node T_49134 = mux(debug_entry[20].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49137 = mux(debug_entry[21].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49139 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49139 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49139 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4374,7 +4374,7 @@ circuit Rob :
     node T_49150 = mux(T_49144, UInt<8>("h066"), T_49149) @[rob.scala 1050:21] 
     node T_49151 = mux(T_49142, UInt<8>("h043"), T_49150) @[rob.scala 1049:21] 
     node T_49152 = mux(T_49140, UInt<8>("h058"), T_49151) @[rob.scala 1048:21] 
-    node T_49154 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49154 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49154 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4387,12 +4387,12 @@ circuit Rob :
     node T_49165 = mux(T_49159, UInt<8>("h066"), T_49164) @[rob.scala 1050:21] 
     node T_49166 = mux(T_49157, UInt<8>("h043"), T_49165) @[rob.scala 1049:21] 
     node T_49167 = mux(T_49155, UInt<8>("h058"), T_49166) @[rob.scala 1048:21] 
-    node T_49169 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49169 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49169 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_49171 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_49171 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_49171 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4405,7 +4405,7 @@ circuit Rob :
     node T_49186 = mux(T_49183, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49187 = mux(T_49180, UInt<8>("h048"), T_49186) @[rob.scala 971:18] 
     node T_49188 = mux(T_49177, UInt<8>("h042"), T_49187) @[rob.scala 970:18] 
-    node T_49190 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49190 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49190 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4425,7 +4425,7 @@ circuit Rob :
     node T_49217 = mux(T_49212, UInt<8>("h020"), T_49216) @[rob.scala 1002:21] 
     node T_49220 = mux(debug_entry[22].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49223 = mux(debug_entry[23].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49225 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49225 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49225 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4438,7 +4438,7 @@ circuit Rob :
     node T_49236 = mux(T_49230, UInt<8>("h066"), T_49235) @[rob.scala 1050:21] 
     node T_49237 = mux(T_49228, UInt<8>("h043"), T_49236) @[rob.scala 1049:21] 
     node T_49238 = mux(T_49226, UInt<8>("h058"), T_49237) @[rob.scala 1048:21] 
-    node T_49240 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49240 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49240 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4451,12 +4451,12 @@ circuit Rob :
     node T_49251 = mux(T_49245, UInt<8>("h066"), T_49250) @[rob.scala 1050:21] 
     node T_49252 = mux(T_49243, UInt<8>("h043"), T_49251) @[rob.scala 1049:21] 
     node T_49253 = mux(T_49241, UInt<8>("h058"), T_49252) @[rob.scala 1048:21] 
-    node T_49255 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49255 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49255 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_49257 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_49257 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_49257 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4469,7 +4469,7 @@ circuit Rob :
     node T_49272 = mux(T_49269, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49273 = mux(T_49266, UInt<8>("h048"), T_49272) @[rob.scala 971:18] 
     node T_49274 = mux(T_49263, UInt<8>("h042"), T_49273) @[rob.scala 970:18] 
-    node T_49276 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49276 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49276 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4489,7 +4489,7 @@ circuit Rob :
     node T_49303 = mux(T_49298, UInt<8>("h020"), T_49302) @[rob.scala 1002:21] 
     node T_49306 = mux(debug_entry[24].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49309 = mux(debug_entry[25].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49311 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49311 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49311 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4502,7 +4502,7 @@ circuit Rob :
     node T_49322 = mux(T_49316, UInt<8>("h066"), T_49321) @[rob.scala 1050:21] 
     node T_49323 = mux(T_49314, UInt<8>("h043"), T_49322) @[rob.scala 1049:21] 
     node T_49324 = mux(T_49312, UInt<8>("h058"), T_49323) @[rob.scala 1048:21] 
-    node T_49326 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49326 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49326 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4515,12 +4515,12 @@ circuit Rob :
     node T_49337 = mux(T_49331, UInt<8>("h066"), T_49336) @[rob.scala 1050:21] 
     node T_49338 = mux(T_49329, UInt<8>("h043"), T_49337) @[rob.scala 1049:21] 
     node T_49339 = mux(T_49327, UInt<8>("h058"), T_49338) @[rob.scala 1048:21] 
-    node T_49341 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49341 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49341 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_49343 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_49343 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_49343 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4533,7 +4533,7 @@ circuit Rob :
     node T_49358 = mux(T_49355, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49359 = mux(T_49352, UInt<8>("h048"), T_49358) @[rob.scala 971:18] 
     node T_49360 = mux(T_49349, UInt<8>("h042"), T_49359) @[rob.scala 970:18] 
-    node T_49362 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49362 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49362 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4553,7 +4553,7 @@ circuit Rob :
     node T_49389 = mux(T_49384, UInt<8>("h020"), T_49388) @[rob.scala 1002:21] 
     node T_49392 = mux(debug_entry[26].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49395 = mux(debug_entry[27].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49397 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49397 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49397 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4566,7 +4566,7 @@ circuit Rob :
     node T_49408 = mux(T_49402, UInt<8>("h066"), T_49407) @[rob.scala 1050:21] 
     node T_49409 = mux(T_49400, UInt<8>("h043"), T_49408) @[rob.scala 1049:21] 
     node T_49410 = mux(T_49398, UInt<8>("h058"), T_49409) @[rob.scala 1048:21] 
-    node T_49412 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49412 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49412 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4579,12 +4579,12 @@ circuit Rob :
     node T_49423 = mux(T_49417, UInt<8>("h066"), T_49422) @[rob.scala 1050:21] 
     node T_49424 = mux(T_49415, UInt<8>("h043"), T_49423) @[rob.scala 1049:21] 
     node T_49425 = mux(T_49413, UInt<8>("h058"), T_49424) @[rob.scala 1048:21] 
-    node T_49427 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49427 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49427 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_49429 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_49429 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_49429 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4597,7 +4597,7 @@ circuit Rob :
     node T_49444 = mux(T_49441, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49445 = mux(T_49438, UInt<8>("h048"), T_49444) @[rob.scala 971:18] 
     node T_49446 = mux(T_49435, UInt<8>("h042"), T_49445) @[rob.scala 970:18] 
-    node T_49448 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49448 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49448 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4617,7 +4617,7 @@ circuit Rob :
     node T_49475 = mux(T_49470, UInt<8>("h020"), T_49474) @[rob.scala 1002:21] 
     node T_49478 = mux(debug_entry[28].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49481 = mux(debug_entry[29].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49483 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49483 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49483 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4630,7 +4630,7 @@ circuit Rob :
     node T_49494 = mux(T_49488, UInt<8>("h066"), T_49493) @[rob.scala 1050:21] 
     node T_49495 = mux(T_49486, UInt<8>("h043"), T_49494) @[rob.scala 1049:21] 
     node T_49496 = mux(T_49484, UInt<8>("h058"), T_49495) @[rob.scala 1048:21] 
-    node T_49498 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49498 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49498 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4643,12 +4643,12 @@ circuit Rob :
     node T_49509 = mux(T_49503, UInt<8>("h066"), T_49508) @[rob.scala 1050:21] 
     node T_49510 = mux(T_49501, UInt<8>("h043"), T_49509) @[rob.scala 1049:21] 
     node T_49511 = mux(T_49499, UInt<8>("h058"), T_49510) @[rob.scala 1048:21] 
-    node T_49513 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49513 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49513 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_49515 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_49515 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_49515 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4661,7 +4661,7 @@ circuit Rob :
     node T_49530 = mux(T_49527, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49531 = mux(T_49524, UInt<8>("h048"), T_49530) @[rob.scala 971:18] 
     node T_49532 = mux(T_49521, UInt<8>("h042"), T_49531) @[rob.scala 970:18] 
-    node T_49534 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49534 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49534 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4681,7 +4681,7 @@ circuit Rob :
     node T_49561 = mux(T_49556, UInt<8>("h020"), T_49560) @[rob.scala 1002:21] 
     node T_49564 = mux(debug_entry[30].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49567 = mux(debug_entry[31].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49569 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49569 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49569 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4694,7 +4694,7 @@ circuit Rob :
     node T_49580 = mux(T_49574, UInt<8>("h066"), T_49579) @[rob.scala 1050:21] 
     node T_49581 = mux(T_49572, UInt<8>("h043"), T_49580) @[rob.scala 1049:21] 
     node T_49582 = mux(T_49570, UInt<8>("h058"), T_49581) @[rob.scala 1048:21] 
-    node T_49584 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49584 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49584 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4707,12 +4707,12 @@ circuit Rob :
     node T_49595 = mux(T_49589, UInt<8>("h066"), T_49594) @[rob.scala 1050:21] 
     node T_49596 = mux(T_49587, UInt<8>("h043"), T_49595) @[rob.scala 1049:21] 
     node T_49597 = mux(T_49585, UInt<8>("h058"), T_49596) @[rob.scala 1048:21] 
-    node T_49599 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49599 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49599 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_49601 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_49601 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_49601 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4725,7 +4725,7 @@ circuit Rob :
     node T_49616 = mux(T_49613, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49617 = mux(T_49610, UInt<8>("h048"), T_49616) @[rob.scala 971:18] 
     node T_49618 = mux(T_49607, UInt<8>("h042"), T_49617) @[rob.scala 970:18] 
-    node T_49620 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49620 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49620 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4745,7 +4745,7 @@ circuit Rob :
     node T_49647 = mux(T_49642, UInt<8>("h020"), T_49646) @[rob.scala 1002:21] 
     node T_49650 = mux(debug_entry[32].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49653 = mux(debug_entry[33].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49655 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49655 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49655 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4758,7 +4758,7 @@ circuit Rob :
     node T_49666 = mux(T_49660, UInt<8>("h066"), T_49665) @[rob.scala 1050:21] 
     node T_49667 = mux(T_49658, UInt<8>("h043"), T_49666) @[rob.scala 1049:21] 
     node T_49668 = mux(T_49656, UInt<8>("h058"), T_49667) @[rob.scala 1048:21] 
-    node T_49670 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49670 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49670 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4771,12 +4771,12 @@ circuit Rob :
     node T_49681 = mux(T_49675, UInt<8>("h066"), T_49680) @[rob.scala 1050:21] 
     node T_49682 = mux(T_49673, UInt<8>("h043"), T_49681) @[rob.scala 1049:21] 
     node T_49683 = mux(T_49671, UInt<8>("h058"), T_49682) @[rob.scala 1048:21] 
-    node T_49685 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49685 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49685 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_49687 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_49687 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_49687 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4789,7 +4789,7 @@ circuit Rob :
     node T_49702 = mux(T_49699, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49703 = mux(T_49696, UInt<8>("h048"), T_49702) @[rob.scala 971:18] 
     node T_49704 = mux(T_49693, UInt<8>("h042"), T_49703) @[rob.scala 970:18] 
-    node T_49706 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49706 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49706 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4809,7 +4809,7 @@ circuit Rob :
     node T_49733 = mux(T_49728, UInt<8>("h020"), T_49732) @[rob.scala 1002:21] 
     node T_49736 = mux(debug_entry[34].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49739 = mux(debug_entry[35].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49741 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49741 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49741 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4822,7 +4822,7 @@ circuit Rob :
     node T_49752 = mux(T_49746, UInt<8>("h066"), T_49751) @[rob.scala 1050:21] 
     node T_49753 = mux(T_49744, UInt<8>("h043"), T_49752) @[rob.scala 1049:21] 
     node T_49754 = mux(T_49742, UInt<8>("h058"), T_49753) @[rob.scala 1048:21] 
-    node T_49756 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49756 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49756 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4835,12 +4835,12 @@ circuit Rob :
     node T_49767 = mux(T_49761, UInt<8>("h066"), T_49766) @[rob.scala 1050:21] 
     node T_49768 = mux(T_49759, UInt<8>("h043"), T_49767) @[rob.scala 1049:21] 
     node T_49769 = mux(T_49757, UInt<8>("h058"), T_49768) @[rob.scala 1048:21] 
-    node T_49771 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49771 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49771 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_49773 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_49773 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_49773 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4853,7 +4853,7 @@ circuit Rob :
     node T_49788 = mux(T_49785, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49789 = mux(T_49782, UInt<8>("h048"), T_49788) @[rob.scala 971:18] 
     node T_49790 = mux(T_49779, UInt<8>("h042"), T_49789) @[rob.scala 970:18] 
-    node T_49792 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49792 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49792 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4873,7 +4873,7 @@ circuit Rob :
     node T_49819 = mux(T_49814, UInt<8>("h020"), T_49818) @[rob.scala 1002:21] 
     node T_49822 = mux(debug_entry[36].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49825 = mux(debug_entry[37].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49827 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49827 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49827 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4886,7 +4886,7 @@ circuit Rob :
     node T_49838 = mux(T_49832, UInt<8>("h066"), T_49837) @[rob.scala 1050:21] 
     node T_49839 = mux(T_49830, UInt<8>("h043"), T_49838) @[rob.scala 1049:21] 
     node T_49840 = mux(T_49828, UInt<8>("h058"), T_49839) @[rob.scala 1048:21] 
-    node T_49842 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49842 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49842 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4899,12 +4899,12 @@ circuit Rob :
     node T_49853 = mux(T_49847, UInt<8>("h066"), T_49852) @[rob.scala 1050:21] 
     node T_49854 = mux(T_49845, UInt<8>("h043"), T_49853) @[rob.scala 1049:21] 
     node T_49855 = mux(T_49843, UInt<8>("h058"), T_49854) @[rob.scala 1048:21] 
-    node T_49857 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49857 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49857 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_49859 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_49859 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_49859 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4917,7 +4917,7 @@ circuit Rob :
     node T_49874 = mux(T_49871, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49875 = mux(T_49868, UInt<8>("h048"), T_49874) @[rob.scala 971:18] 
     node T_49876 = mux(T_49865, UInt<8>("h042"), T_49875) @[rob.scala 970:18] 
-    node T_49878 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49878 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49878 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -4937,7 +4937,7 @@ circuit Rob :
     node T_49905 = mux(T_49900, UInt<8>("h020"), T_49904) @[rob.scala 1002:21] 
     node T_49908 = mux(debug_entry[38].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49911 = mux(debug_entry[39].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49913 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49913 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49913 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -4950,7 +4950,7 @@ circuit Rob :
     node T_49924 = mux(T_49918, UInt<8>("h066"), T_49923) @[rob.scala 1050:21] 
     node T_49925 = mux(T_49916, UInt<8>("h043"), T_49924) @[rob.scala 1049:21] 
     node T_49926 = mux(T_49914, UInt<8>("h058"), T_49925) @[rob.scala 1048:21] 
-    node T_49928 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49928 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49928 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -4963,12 +4963,12 @@ circuit Rob :
     node T_49939 = mux(T_49933, UInt<8>("h066"), T_49938) @[rob.scala 1050:21] 
     node T_49940 = mux(T_49931, UInt<8>("h043"), T_49939) @[rob.scala 1049:21] 
     node T_49941 = mux(T_49929, UInt<8>("h058"), T_49940) @[rob.scala 1048:21] 
-    node T_49943 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_49943 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_49943 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_49945 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_49945 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_49945 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -4981,7 +4981,7 @@ circuit Rob :
     node T_49960 = mux(T_49957, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_49961 = mux(T_49954, UInt<8>("h048"), T_49960) @[rob.scala 971:18] 
     node T_49962 = mux(T_49951, UInt<8>("h042"), T_49961) @[rob.scala 970:18] 
-    node T_49964 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_49964 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_49964 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -5001,7 +5001,7 @@ circuit Rob :
     node T_49991 = mux(T_49986, UInt<8>("h020"), T_49990) @[rob.scala 1002:21] 
     node T_49994 = mux(debug_entry[40].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_49997 = mux(debug_entry[41].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_49999 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_49999 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_49999 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -5014,7 +5014,7 @@ circuit Rob :
     node T_50010 = mux(T_50004, UInt<8>("h066"), T_50009) @[rob.scala 1050:21] 
     node T_50011 = mux(T_50002, UInt<8>("h043"), T_50010) @[rob.scala 1049:21] 
     node T_50012 = mux(T_50000, UInt<8>("h058"), T_50011) @[rob.scala 1048:21] 
-    node T_50014 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_50014 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_50014 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -5027,12 +5027,12 @@ circuit Rob :
     node T_50025 = mux(T_50019, UInt<8>("h066"), T_50024) @[rob.scala 1050:21] 
     node T_50026 = mux(T_50017, UInt<8>("h043"), T_50025) @[rob.scala 1049:21] 
     node T_50027 = mux(T_50015, UInt<8>("h058"), T_50026) @[rob.scala 1048:21] 
-    node T_50029 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_50029 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_50029 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_50031 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_50031 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_50031 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -5045,7 +5045,7 @@ circuit Rob :
     node T_50046 = mux(T_50043, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_50047 = mux(T_50040, UInt<8>("h048"), T_50046) @[rob.scala 971:18] 
     node T_50048 = mux(T_50037, UInt<8>("h042"), T_50047) @[rob.scala 970:18] 
-    node T_50050 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_50050 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_50050 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -5065,7 +5065,7 @@ circuit Rob :
     node T_50077 = mux(T_50072, UInt<8>("h020"), T_50076) @[rob.scala 1002:21] 
     node T_50080 = mux(debug_entry[42].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_50083 = mux(debug_entry[43].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_50085 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_50085 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_50085 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -5078,7 +5078,7 @@ circuit Rob :
     node T_50096 = mux(T_50090, UInt<8>("h066"), T_50095) @[rob.scala 1050:21] 
     node T_50097 = mux(T_50088, UInt<8>("h043"), T_50096) @[rob.scala 1049:21] 
     node T_50098 = mux(T_50086, UInt<8>("h058"), T_50097) @[rob.scala 1048:21] 
-    node T_50100 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_50100 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_50100 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -5091,12 +5091,12 @@ circuit Rob :
     node T_50111 = mux(T_50105, UInt<8>("h066"), T_50110) @[rob.scala 1050:21] 
     node T_50112 = mux(T_50103, UInt<8>("h043"), T_50111) @[rob.scala 1049:21] 
     node T_50113 = mux(T_50101, UInt<8>("h058"), T_50112) @[rob.scala 1048:21] 
-    node T_50115 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_50115 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_50115 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_50117 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_50117 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_50117 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -5109,7 +5109,7 @@ circuit Rob :
     node T_50132 = mux(T_50129, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_50133 = mux(T_50126, UInt<8>("h048"), T_50132) @[rob.scala 971:18] 
     node T_50134 = mux(T_50123, UInt<8>("h042"), T_50133) @[rob.scala 970:18] 
-    node T_50136 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_50136 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_50136 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -5129,7 +5129,7 @@ circuit Rob :
     node T_50163 = mux(T_50158, UInt<8>("h020"), T_50162) @[rob.scala 1002:21] 
     node T_50166 = mux(debug_entry[44].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_50169 = mux(debug_entry[45].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_50171 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_50171 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_50171 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -5142,7 +5142,7 @@ circuit Rob :
     node T_50182 = mux(T_50176, UInt<8>("h066"), T_50181) @[rob.scala 1050:21] 
     node T_50183 = mux(T_50174, UInt<8>("h043"), T_50182) @[rob.scala 1049:21] 
     node T_50184 = mux(T_50172, UInt<8>("h058"), T_50183) @[rob.scala 1048:21] 
-    node T_50186 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_50186 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_50186 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -5155,12 +5155,12 @@ circuit Rob :
     node T_50197 = mux(T_50191, UInt<8>("h066"), T_50196) @[rob.scala 1050:21] 
     node T_50198 = mux(T_50189, UInt<8>("h043"), T_50197) @[rob.scala 1049:21] 
     node T_50199 = mux(T_50187, UInt<8>("h058"), T_50198) @[rob.scala 1048:21] 
-    node T_50201 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_50201 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_50201 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_50203 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_50203 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_50203 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 
@@ -5173,7 +5173,7 @@ circuit Rob :
     node T_50218 = mux(T_50215, UInt<8>("h054"), UInt<8>("h020")) @[rob.scala 972:18] 
     node T_50219 = mux(T_50212, UInt<8>("h048"), T_50218) @[rob.scala 971:18] 
     node T_50220 = mux(T_50209, UInt<8>("h042"), T_50219) @[rob.scala 970:18] 
-    node T_50222 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 967:16] 
+    node T_50222 = eq(reset, UInt<1>("h00")) @[rob.scala 967:16] 
     when T_50222 : @[rob.scala 967:16] 
     {
       skip @[rob.scala 967:16] 
@@ -5193,7 +5193,7 @@ circuit Rob :
     node T_50249 = mux(T_50244, UInt<8>("h020"), T_50248) @[rob.scala 1002:21] 
     node T_50252 = mux(debug_entry[46].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1007:21] 
     node T_50255 = mux(debug_entry[47].exception, UInt<8>("h045"), UInt<8>("h02d")) @[rob.scala 1008:21] 
-    node T_50257 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 993:19] 
+    node T_50257 = eq(reset, UInt<1>("h00")) @[rob.scala 993:19] 
     when T_50257 : @[rob.scala 993:19] 
     {
       skip @[rob.scala 993:19] 
@@ -5206,7 +5206,7 @@ circuit Rob :
     node T_50268 = mux(T_50262, UInt<8>("h066"), T_50267) @[rob.scala 1050:21] 
     node T_50269 = mux(T_50260, UInt<8>("h043"), T_50268) @[rob.scala 1049:21] 
     node T_50270 = mux(T_50258, UInt<8>("h058"), T_50269) @[rob.scala 1048:21] 
-    node T_50272 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_50272 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_50272 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
@@ -5219,12 +5219,12 @@ circuit Rob :
     node T_50283 = mux(T_50277, UInt<8>("h066"), T_50282) @[rob.scala 1050:21] 
     node T_50284 = mux(T_50275, UInt<8>("h043"), T_50283) @[rob.scala 1049:21] 
     node T_50285 = mux(T_50273, UInt<8>("h058"), T_50284) @[rob.scala 1048:21] 
-    node T_50287 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1047:19] 
+    node T_50287 = eq(reset, UInt<1>("h00")) @[rob.scala 1047:19] 
     when T_50287 : @[rob.scala 1047:19] 
     {
       skip @[rob.scala 1047:19] 
     }
-    node T_50289 = eq(reset_wky, UInt<1>("h00")) @[rob.scala 1061:16] 
+    node T_50289 = eq(reset, UInt<1>("h00")) @[rob.scala 1061:16] 
     when T_50289 : @[rob.scala 1061:16] 
     {
       skip @[rob.scala 1061:16] 

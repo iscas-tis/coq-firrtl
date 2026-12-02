@@ -1,33 +1,33 @@
 circuit CoreSoc :
   module CSR :
     input clock : Clock
-    input reset_wky: Reset
-    output io : { flip stall : UInt<1>, flip cmd : UInt<3>, flip in : UInt<32>, out : UInt<32>, flip pc : UInt<32>, flip addr : UInt<32>, flip inst_wky : UInt<32>, flip illegal : UInt<1>, flip st_type : UInt<2>, flip ld_type : UInt<3>, flip pc_check : UInt<1>, expt : UInt<1>, evec : UInt<32>, epc : UInt<32>, host : { flip fromhost : { valid : UInt<1>, bits_wky : UInt<32>}, tohost : UInt<32>}}
+    input reset: Reset
+    output io : { flip stall : UInt<1>, flip cmd : UInt<3>, flip in : UInt<32>, out : UInt<32>, flip pc : UInt<32>, flip addr : UInt<32>, flip inst : UInt<32>, flip illegal : UInt<1>, flip st_type : UInt<2>, flip ld_type : UInt<3>, flip pc_check : UInt<1>, expt : UInt<1>, evec : UInt<32>, epc : UInt<32>, host : { flip fromhost : { valid : UInt<1>, bits : UInt<32>}, tohost : UInt<32>}}
 
-    node csr_addr = bits(io.inst_wky, 31, 20) @[CSR.scala 126:25]
-    node rs1_addr = bits(io.inst_wky, 19, 15) @[CSR.scala 127:25]
+    node csr_addr = bits(io.inst, 31, 20) @[CSR.scala 126:25]
+    node rs1_addr = bits(io.inst, 19, 15) @[CSR.scala 127:25]
     reg time : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[CSR.scala 130:21]
+      reset => (reset, UInt<32>("h0")) @[CSR.scala 130:21]
     reg timeh : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[CSR.scala 131:22]
+      reset => (reset, UInt<32>("h0")) @[CSR.scala 131:22]
     reg cycle : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[CSR.scala 132:22]
+      reset => (reset, UInt<32>("h0")) @[CSR.scala 132:22]
     reg cycleh : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[CSR.scala 133:23]
+      reset => (reset, UInt<32>("h0")) @[CSR.scala 133:23]
     reg instret : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[CSR.scala 134:24]
+      reset => (reset, UInt<32>("h0")) @[CSR.scala 134:24]
     reg instreth : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[CSR.scala 135:25]
+      reset => (reset, UInt<32>("h0")) @[CSR.scala 135:25]
     node mcpuid_hi = cat(UInt<2>("h0"), UInt<4>("h0")) @[Cat.scala 33:92]
     node mcpuid = cat(mcpuid_hi, UInt<26>("h100100")) @[Cat.scala 33:92]
     reg PRV : UInt<2>, clock with :
-      reset => (reset_wky, UInt<2>("h3")) @[CSR.scala 147:20]
+      reset => (reset, UInt<2>("h3")) @[CSR.scala 147:20]
     reg PRV1 : UInt<2>, clock with :
-      reset => (reset_wky, UInt<2>("h3")) @[CSR.scala 148:21]
+      reset => (reset, UInt<2>("h3")) @[CSR.scala 148:21]
     reg IE : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[CSR.scala 151:19]
+      reset => (reset, UInt<1>("h0")) @[CSR.scala 151:19]
     reg IE1 : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[CSR.scala 152:20]
+      reset => (reset, UInt<1>("h0")) @[CSR.scala 152:20]
     node mstatus_lo_lo_hi = cat(IE1, PRV) @[Cat.scala 33:92]
     node mstatus_lo_lo = cat(mstatus_lo_lo_hi, IE) @[Cat.scala 33:92]
     node mstatus_lo_hi_lo = cat(UInt<1>("h0"), PRV1) @[Cat.scala 33:92]
@@ -42,13 +42,13 @@ circuit CoreSoc :
     node mstatus_hi = cat(mstatus_hi_hi, mstatus_hi_lo) @[Cat.scala 33:92]
     node mstatus = cat(mstatus_hi, mstatus_lo) @[Cat.scala 33:92]
     reg MTIP : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[CSR.scala 168:21]
+      reset => (reset, UInt<1>("h0")) @[CSR.scala 168:21]
     reg MTIE : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[CSR.scala 171:21]
+      reset => (reset, UInt<1>("h0")) @[CSR.scala 171:21]
     reg MSIP : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[CSR.scala 174:21]
+      reset => (reset, UInt<1>("h0")) @[CSR.scala 174:21]
     reg MSIE : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[CSR.scala 177:21]
+      reset => (reset, UInt<1>("h0")) @[CSR.scala 177:21]
     node mip_lo_lo = cat(UInt<1>("h0"), UInt<1>("h0")) @[Cat.scala 33:92]
     node mip_lo_hi = cat(MSIP, UInt<1>("h0")) @[Cat.scala 33:92]
     node mip_lo = cat(mip_lo_hi, mip_lo_lo) @[Cat.scala 33:92]
@@ -76,13 +76,13 @@ circuit CoreSoc :
     reg mbadaddr : UInt<32>, clock with :
       reset => (UInt<1>("h0"), mbadaddr) @[CSR.scala 189:21]
     reg mtohost : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[CSR.scala 191:24]
+      reset => (reset, UInt<32>("h0")) @[CSR.scala 191:24]
     reg mfromhost : UInt<32>, clock with :
       reset => (UInt<1>("h0"), mfromhost) @[CSR.scala 192:22]
     io.host.tohost <= mtohost @[CSR.scala 193:18]
     when io.host.fromhost.valid : @[CSR.scala 194:32]
     {
-      mfromhost <= io.host.fromhost.bits_wky @[CSR.scala 195:15]
+      mfromhost <= io.host.fromhost.bits @[CSR.scala 195:15]
     }
     node _io_out_T = and(csr_addr, UInt<12>("hfff")) @[Lookup.scala 31:38]
     node _io_out_T_1 = eq(UInt<12>("hc00"), _io_out_T) @[Lookup.scala 31:38]
@@ -359,7 +359,7 @@ circuit CoreSoc :
       node _cycleh_T_1 = tail(_cycleh_T, 1) @[CSR.scala 263:39]
       cycleh <= _cycleh_T_1 @[CSR.scala 263:29]
     }
-    node _isInstRet_T = neq(io.inst_wky, UInt<32>("h13")) @[CSR.scala 264:27]
+    node _isInstRet_T = neq(io.inst, UInt<32>("h13")) @[CSR.scala 264:27]
     node _isInstRet_T_1 = eq(io.expt, UInt<1>("h0")) @[CSR.scala 264:52]
     node _isInstRet_T_2 = or(_isInstRet_T_1, isEcall) @[CSR.scala 264:61]
     node _isInstRet_T_3 = or(_isInstRet_T_2, isEbreak) @[CSR.scala 264:72]
@@ -390,7 +390,7 @@ circuit CoreSoc :
     node _T_4 = eq(io.stall, UInt<1>("h0")) @[CSR.scala 280:8]
     when _T_4 : @[CSR.scala 280:19]
     {
-      node _T_5 = asUInt(reset_wky) @[CSR.scala 281:11]
+      node _T_5 = asUInt(reset) @[CSR.scala 281:11]
       node _T_6 = eq(_T_5, UInt<1>("h0")) @[CSR.scala 281:11]
       when _T_6 : @[CSR.scala 281:11]
       {
@@ -598,11 +598,11 @@ circuit CoreSoc :
     node _resultEventWire_exceptionPC_T = shr(io.pc, 2) @[CSR.scala 341:40]
     node _resultEventWire_exceptionPC_T_1 = shl(_resultEventWire_exceptionPC_T, 2) @[CSR.scala 341:45]
     resultEventWire.exceptionPC <= _resultEventWire_exceptionPC_T_1 @[CSR.scala 341:31]
-    resultEventWire.exceptionInst <= io.inst_wky @[CSR.scala 342:33]
+    resultEventWire.exceptionInst <= io.inst @[CSR.scala 342:33]
 
   module RegFile :
     input clock : Clock
-    input reset_wky: Reset
+    input reset: Reset
     output io : { flip raddr1 : UInt<5>, flip raddr2 : UInt<5>, rdata1 : UInt<32>, rdata2 : UInt<32>, flip wen : UInt<1>, flip waddr : UInt<5>, flip wdata : UInt<32>}
 
     wire regs_initval : UInt<32>[32] @[ArbitraryGenerater.scala 10:23]
@@ -639,7 +639,7 @@ circuit CoreSoc :
     regs_initval[30] is invalid @[ArbitraryGenerater.scala 11:13]
     regs_initval[31] is invalid @[ArbitraryGenerater.scala 11:13]
     reg regs : UInt<32>[32], clock with :
-      reset => (reset_wky, regs_initval) @[RegFile.scala 24:21]
+      reset => (reset, regs_initval) @[RegFile.scala 24:21]
     wire resultRegWire : UInt<32>[32] @[RegFile.scala 25:27]
     resultRegWire <= regs @[RegFile.scala 26:17]
     resultRegWire[0] <= UInt<1>("h0") @[RegFile.scala 27:20]
@@ -660,7 +660,7 @@ circuit CoreSoc :
 
   module AluArea :
     input clock : Clock
-    input reset_wky: Reset
+    input reset: Reset
     output io : { flip A : UInt<32>, flip B : UInt<32>, flip alu_op : UInt<4>, out : UInt<32>, sum : UInt<32>}
 
     node _sum_T = bits(io.alu_op, 0, 0) @[Alu.scala 65:33]
@@ -816,39 +816,39 @@ circuit CoreSoc :
 
   module ImmGenWire :
     input clock : Clock
-    input reset_wky: Reset
-    output io : { flip inst_wky : UInt<32>, flip sel : UInt<3>, out : UInt<32>}
+    input reset: Reset
+    output io : { flip inst : UInt<32>, flip sel : UInt<3>, out : UInt<32>}
 
-    node _Iimm_T = bits(io.inst_wky, 31, 20) @[ImmGen.scala 22:21]
+    node _Iimm_T = bits(io.inst, 31, 20) @[ImmGen.scala 22:21]
     node Iimm = asSInt(_Iimm_T) @[ImmGen.scala 22:30]
-    node _Simm_T = bits(io.inst_wky, 31, 25) @[ImmGen.scala 23:25]
-    node _Simm_T_1 = bits(io.inst_wky, 11, 7) @[ImmGen.scala 23:42]
+    node _Simm_T = bits(io.inst, 31, 25) @[ImmGen.scala 23:25]
+    node _Simm_T_1 = bits(io.inst, 11, 7) @[ImmGen.scala 23:42]
     node _Simm_T_2 = cat(_Simm_T, _Simm_T_1) @[Cat.scala 33:92]
     node Simm = asSInt(_Simm_T_2) @[ImmGen.scala 23:51]
-    node _Bimm_T = bits(io.inst_wky, 31, 31) @[ImmGen.scala 24:25]
-    node _Bimm_T_1 = bits(io.inst_wky, 7, 7) @[ImmGen.scala 24:38]
-    node _Bimm_T_2 = bits(io.inst_wky, 30, 25) @[ImmGen.scala 24:50]
-    node _Bimm_T_3 = bits(io.inst_wky, 11, 8) @[ImmGen.scala 24:67]
+    node _Bimm_T = bits(io.inst, 31, 31) @[ImmGen.scala 24:25]
+    node _Bimm_T_1 = bits(io.inst, 7, 7) @[ImmGen.scala 24:38]
+    node _Bimm_T_2 = bits(io.inst, 30, 25) @[ImmGen.scala 24:50]
+    node _Bimm_T_3 = bits(io.inst, 11, 8) @[ImmGen.scala 24:67]
     node Bimm_lo = cat(_Bimm_T_3, UInt<1>("h0")) @[Cat.scala 33:92]
     node Bimm_hi_hi = cat(_Bimm_T, _Bimm_T_1) @[Cat.scala 33:92]
     node Bimm_hi = cat(Bimm_hi_hi, _Bimm_T_2) @[Cat.scala 33:92]
     node _Bimm_T_4 = cat(Bimm_hi, Bimm_lo) @[Cat.scala 33:92]
     node Bimm = asSInt(_Bimm_T_4) @[ImmGen.scala 24:86]
-    node _Uimm_T = bits(io.inst_wky, 31, 12) @[ImmGen.scala 25:25]
+    node _Uimm_T = bits(io.inst, 31, 12) @[ImmGen.scala 25:25]
     node _Uimm_T_1 = cat(_Uimm_T, UInt<12>("h0")) @[Cat.scala 33:92]
     node Uimm = asSInt(_Uimm_T_1) @[ImmGen.scala 25:46]
-    node _Jimm_T = bits(io.inst_wky, 31, 31) @[ImmGen.scala 26:25]
-    node _Jimm_T_1 = bits(io.inst_wky, 19, 12) @[ImmGen.scala 26:38]
-    node _Jimm_T_2 = bits(io.inst_wky, 20, 20) @[ImmGen.scala 26:55]
-    node _Jimm_T_3 = bits(io.inst_wky, 30, 25) @[ImmGen.scala 26:68]
-    node _Jimm_T_4 = bits(io.inst_wky, 24, 21) @[ImmGen.scala 26:85]
+    node _Jimm_T = bits(io.inst, 31, 31) @[ImmGen.scala 26:25]
+    node _Jimm_T_1 = bits(io.inst, 19, 12) @[ImmGen.scala 26:38]
+    node _Jimm_T_2 = bits(io.inst, 20, 20) @[ImmGen.scala 26:55]
+    node _Jimm_T_3 = bits(io.inst, 30, 25) @[ImmGen.scala 26:68]
+    node _Jimm_T_4 = bits(io.inst, 24, 21) @[ImmGen.scala 26:85]
     node Jimm_lo_hi = cat(_Jimm_T_3, _Jimm_T_4) @[Cat.scala 33:92]
     node Jimm_lo = cat(Jimm_lo_hi, UInt<1>("h0")) @[Cat.scala 33:92]
     node Jimm_hi_hi = cat(_Jimm_T, _Jimm_T_1) @[Cat.scala 33:92]
     node Jimm_hi = cat(Jimm_hi_hi, _Jimm_T_2) @[Cat.scala 33:92]
     node _Jimm_T_5 = cat(Jimm_hi, Jimm_lo) @[Cat.scala 33:92]
     node Jimm = asSInt(_Jimm_T_5) @[ImmGen.scala 26:105]
-    node _Zimm_T = bits(io.inst_wky, 19, 15) @[ImmGen.scala 27:21]
+    node _Zimm_T = bits(io.inst, 19, 15) @[ImmGen.scala 27:21]
     node Zimm = cvt(_Zimm_T) @[ImmGen.scala 27:30]
     node _io_out_T = and(Iimm, asSInt(UInt<2>("h2"))) @[ImmGen.scala 29:36]
     node _io_out_T_1 = asSInt(_io_out_T) @[ImmGen.scala 29:36]
@@ -869,31 +869,31 @@ circuit CoreSoc :
 
   module BrCondArea :
     input clock : Clock
-    input reset_wky: Reset
+    input reset: Reset
     output io : { flip rs1 : UInt<32>, flip rs2 : UInt<32>, flip br_type : UInt<3>, taken : UInt<1>}
 
     node _diff_T = sub(io.rs1, io.rs2) @[BrCond.scala 39:21]
     node diff = tail(_diff_T, 1) @[BrCond.scala 39:21]
-    node neq_wky= orr(diff) @[BrCond.scala 40:18]
-    node eq_wky= eq(neq_wky, UInt<1>("h0")) @[BrCond.scala 41:12]
+    node neq= orr(diff) @[BrCond.scala 40:18]
+    node eq= eq(neq, UInt<1>("h0")) @[BrCond.scala 41:12]
     node _isSameSign_T = bits(io.rs1, 31, 31) @[BrCond.scala 42:26]
     node _isSameSign_T_1 = bits(io.rs2, 31, 31) @[BrCond.scala 42:47]
     node isSameSign = eq(_isSameSign_T, _isSameSign_T_1) @[BrCond.scala 42:37]
     node _lt_T = bits(diff, 31, 31) @[BrCond.scala 43:32]
     node _lt_T_1 = bits(io.rs1, 31, 31) @[BrCond.scala 43:50]
-    node lt_wky= mux(isSameSign, _lt_T, _lt_T_1) @[BrCond.scala 43:15]
+    node lt= mux(isSameSign, _lt_T, _lt_T_1) @[BrCond.scala 43:15]
     node _ltu_T = bits(diff, 31, 31) @[BrCond.scala 44:33]
     node _ltu_T_1 = bits(io.rs2, 31, 31) @[BrCond.scala 44:51]
     node ltu = mux(isSameSign, _ltu_T, _ltu_T_1) @[BrCond.scala 44:16]
-    node ge = eq(lt_wky, UInt<1>("h0")) @[BrCond.scala 45:12]
+    node ge = eq(lt, UInt<1>("h0")) @[BrCond.scala 45:12]
     node geu = eq(ltu, UInt<1>("h0")) @[BrCond.scala 46:13]
     node _io_taken_T = eq(io.br_type, UInt<3>("h3")) @[BrCond.scala 48:18]
-    node _io_taken_T_1 = and(_io_taken_T, eq_wky) @[BrCond.scala 48:29]
+    node _io_taken_T_1 = and(_io_taken_T, eq) @[BrCond.scala 48:29]
     node _io_taken_T_2 = eq(io.br_type, UInt<3>("h6")) @[BrCond.scala 49:20]
-    node _io_taken_T_3 = and(_io_taken_T_2, neq_wky) @[BrCond.scala 49:31]
+    node _io_taken_T_3 = and(_io_taken_T_2, neq) @[BrCond.scala 49:31]
     node _io_taken_T_4 = or(_io_taken_T_1, _io_taken_T_3) @[BrCond.scala 48:36]
     node _io_taken_T_5 = eq(io.br_type, UInt<3>("h2")) @[BrCond.scala 50:20]
-    node _io_taken_T_6 = and(_io_taken_T_5, lt_wky) @[BrCond.scala 50:31]
+    node _io_taken_T_6 = and(_io_taken_T_5, lt) @[BrCond.scala 50:31]
     node _io_taken_T_7 = or(_io_taken_T_4, _io_taken_T_6) @[BrCond.scala 49:39]
     node _io_taken_T_8 = eq(io.br_type, UInt<3>("h5")) @[BrCond.scala 51:20]
     node _io_taken_T_9 = and(_io_taken_T_8, ge) @[BrCond.scala 51:31]
@@ -908,14 +908,14 @@ circuit CoreSoc :
 
   module RiscvTrans :
     input clock : Clock
-    input reset_wky: Reset
-    output io : { flip inst_wky : UInt<32>, flip valid : UInt<1>, iFetchpc : UInt<32>, mem : { read : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, flip data : UInt<32>}, write : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}}, flip now : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, next : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, event : { valid : UInt<1>, intrNO : UInt<32>, cause : UInt<32>, exceptionPC : UInt<32>, exceptionInst : UInt<32>}}
+    input reset: Reset
+    output io : { flip inst : UInt<32>, flip valid : UInt<1>, iFetchpc : UInt<32>, mem : { read : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, flip data : UInt<32>}, write : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}}, flip now : { reg : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, next : { reg : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, event : { valid : UInt<1>, intrNO : UInt<32>, cause : UInt<32>, exceptionPC : UInt<32>, exceptionInst : UInt<32>}}
 
-    wire now : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}} @[RiscvCore.scala 17:18]
-    wire next : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}} @[RiscvCore.scala 18:18]
+    wire now : { reg : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}} @[RiscvCore.scala 17:18]
+    wire next : { reg : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}} @[RiscvCore.scala 18:18]
     wire iFetchpc : UInt<32> @[RiscvCore.scala 20:22]
     wire mem : { read : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, flip data : UInt<32>}, write : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}} @[RiscvCore.scala 21:22]
-    wire inst_wky: UInt<32> @[RiscvCore.scala 23:25]
+    wire inst: UInt<32> @[RiscvCore.scala 23:25]
     wire global_data : { setpc : UInt<1>} @[RiscvCore.scala 24:25]
     wire event : { valid : UInt<1>, intrNO : UInt<32>, cause : UInt<32>, exceptionPC : UInt<32>, exceptionInst : UInt<32>} @[RiscvCore.scala 25:25]
     wire raiseExceptionIntr : UInt<1> @[ExceptionSupport.scala 118:36]
@@ -1025,7 +1025,7 @@ circuit CoreSoc :
     retTarget is invalid @[CSRSupport.scala 18:13]
     now <= io.now @[RiscvCore.scala 103:7]
     next <= now @[RiscvCore.scala 105:21]
-    inst_wky <= UInt<1>("h0") @[RiscvCore.scala 106:21]
+    inst <= UInt<1>("h0") @[RiscvCore.scala 106:21]
     global_data.setpc <= UInt<1>("h0") @[RiscvCore.scala 107:21]
     wire _event_WIRE : { valid : UInt<1>, intrNO : UInt<32>, cause : UInt<32>, exceptionPC : UInt<32>, exceptionInst : UInt<32>} @[RiscvCore.scala 108:36]
     _event_WIRE.exceptionInst <= UInt<32>("h0") @[RiscvCore.scala 108:36]
@@ -1055,16 +1055,16 @@ circuit CoreSoc :
       node _next_csr_cycle_T_1 = tail(_next_csr_cycle_T, 1) @[RiscvCore.scala 119:37]
       next.csr.cycle <= _next_csr_cycle_T_1 @[RiscvCore.scala 119:20]
       illegalInstruction <= UInt<1>("h1") @[ExceptionSupport.scala 125:24]
-      inst_wky <= io.inst_wky @[RiscvCore.scala 121:10]
+      inst <= io.inst @[RiscvCore.scala 121:10]
       iFetchpc <= now.pc @[RiscvCore.scala 122:14]
-      node _T = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_1 = eq(UInt<5>("h13"), _T) @[RVInsts.scala 12:39]
       when _T_1 : @[IBase.scala 151:23]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T @[BitTool.scala 31:14]
-        node _T_2 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_2 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T = bits(_T_2, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T @[BitTool.scala 31:14]
         node _T_3 = bits(_T_2, 14, 0) @[BitTool.scala 32:33]
@@ -1080,18 +1080,18 @@ circuit CoreSoc :
         node _imm_T_1 = mux(_imm_T, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_2 = cat(_imm_T_1, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_2 @[CommonDecode.scala 48:127]
-        node _next_reg_T = add(now.reg_wky[rs1], imm) @[IBase.scala 151:63]
+        node _next_reg_T = add(now.reg[rs1], imm) @[IBase.scala 151:63]
         node _next_reg_T_1 = tail(_next_reg_T, 1) @[IBase.scala 151:63]
-        next.reg_wky[rd] <= _next_reg_T_1 @[IBase.scala 151:47]
+        next.reg[rd] <= _next_reg_T_1 @[IBase.scala 151:47]
       }
-      node _T_6 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_6 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_7 = eq(UInt<14>("h2013"), _T_6) @[RVInsts.scala 12:39]
       when _T_7 : @[IBase.scala 152:23]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_1 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_1 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_1 @[BitTool.scala 31:14]
-        node _T_8 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_8 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_1 = bits(_T_8, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_1 @[BitTool.scala 31:14]
         node _T_9 = bits(_T_8, 14, 0) @[BitTool.scala 32:33]
@@ -1107,20 +1107,20 @@ circuit CoreSoc :
         node _imm_T_4 = mux(_imm_T_3, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_5 = cat(_imm_T_4, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_5 @[CommonDecode.scala 48:127]
-        node _next_reg_T_2 = asSInt(now.reg_wky[rs1]) @[IBase.scala 152:67]
+        node _next_reg_T_2 = asSInt(now.reg[rs1]) @[IBase.scala 152:67]
         node _next_reg_T_3 = asSInt(imm) @[IBase.scala 152:80]
         node _next_reg_T_4 = lt(_next_reg_T_2, _next_reg_T_3) @[IBase.scala 152:74]
         node _next_reg_T_5 = mux(_next_reg_T_4, UInt<1>("h1"), UInt<1>("h0")) @[IBase.scala 152:53]
-        next.reg_wky[rd] <= _next_reg_T_5 @[IBase.scala 152:47]
+        next.reg[rd] <= _next_reg_T_5 @[IBase.scala 152:47]
       }
-      node _T_12 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_12 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_13 = eq(UInt<14>("h3013"), _T_12) @[RVInsts.scala 12:39]
       when _T_13 : @[IBase.scala 153:23]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_2 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_2 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_2 @[BitTool.scala 31:14]
-        node _T_14 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_14 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_2 = bits(_T_14, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_2 @[BitTool.scala 31:14]
         node _T_15 = bits(_T_14, 14, 0) @[BitTool.scala 32:33]
@@ -1136,18 +1136,18 @@ circuit CoreSoc :
         node _imm_T_7 = mux(_imm_T_6, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_8 = cat(_imm_T_7, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_8 @[CommonDecode.scala 48:127]
-        node _next_reg_T_6 = lt(now.reg_wky[rs1], imm) @[IBase.scala 153:67]
+        node _next_reg_T_6 = lt(now.reg[rs1], imm) @[IBase.scala 153:67]
         node _next_reg_T_7 = mux(_next_reg_T_6, UInt<1>("h1"), UInt<1>("h0")) @[IBase.scala 153:53]
-        next.reg_wky[rd] <= _next_reg_T_7 @[IBase.scala 153:47]
+        next.reg[rd] <= _next_reg_T_7 @[IBase.scala 153:47]
       }
-      node _T_18 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_18 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_19 = eq(UInt<15>("h7013"), _T_18) @[RVInsts.scala 12:39]
       when _T_19 : @[IBase.scala 155:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_3 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_3 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_3 @[BitTool.scala 31:14]
-        node _T_20 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_20 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_3 = bits(_T_20, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_3 @[BitTool.scala 31:14]
         node _T_21 = bits(_T_20, 14, 0) @[BitTool.scala 32:33]
@@ -1163,17 +1163,17 @@ circuit CoreSoc :
         node _imm_T_10 = mux(_imm_T_9, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_11 = cat(_imm_T_10, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_11 @[CommonDecode.scala 48:127]
-        node _next_reg_T_8 = and(now.reg_wky[rs1], imm) @[IBase.scala 155:62]
-        next.reg_wky[rd] <= _next_reg_T_8 @[IBase.scala 155:46]
+        node _next_reg_T_8 = and(now.reg[rs1], imm) @[IBase.scala 155:62]
+        next.reg[rd] <= _next_reg_T_8 @[IBase.scala 155:46]
       }
-      node _T_24 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_24 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_25 = eq(UInt<15>("h6013"), _T_24) @[RVInsts.scala 12:39]
       when _T_25 : @[IBase.scala 156:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_4 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_4 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_4 @[BitTool.scala 31:14]
-        node _T_26 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_26 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_4 = bits(_T_26, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_4 @[BitTool.scala 31:14]
         node _T_27 = bits(_T_26, 14, 0) @[BitTool.scala 32:33]
@@ -1189,17 +1189,17 @@ circuit CoreSoc :
         node _imm_T_13 = mux(_imm_T_12, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_14 = cat(_imm_T_13, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_14 @[CommonDecode.scala 48:127]
-        node _next_reg_T_9 = or(now.reg_wky[rs1], imm) @[IBase.scala 156:62]
-        next.reg_wky[rd] <= _next_reg_T_9 @[IBase.scala 156:46]
+        node _next_reg_T_9 = or(now.reg[rs1], imm) @[IBase.scala 156:62]
+        next.reg[rd] <= _next_reg_T_9 @[IBase.scala 156:46]
       }
-      node _T_30 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_30 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_31 = eq(UInt<15>("h4013"), _T_30) @[RVInsts.scala 12:39]
       when _T_31 : @[IBase.scala 157:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_5 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_5 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_5 @[BitTool.scala 31:14]
-        node _T_32 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_32 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_5 = bits(_T_32, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_5 @[BitTool.scala 31:14]
         node _T_33 = bits(_T_32, 14, 0) @[BitTool.scala 32:33]
@@ -1215,17 +1215,17 @@ circuit CoreSoc :
         node _imm_T_16 = mux(_imm_T_15, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_17 = cat(_imm_T_16, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_17 @[CommonDecode.scala 48:127]
-        node _next_reg_T_10 = xor(now.reg_wky[rs1], imm) @[IBase.scala 157:62]
-        next.reg_wky[rd] <= _next_reg_T_10 @[IBase.scala 157:46]
+        node _next_reg_T_10 = xor(now.reg[rs1], imm) @[IBase.scala 157:62]
+        next.reg[rd] <= _next_reg_T_10 @[IBase.scala 157:46]
       }
-      node _T_36 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 29:12]
+      node _T_36 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 29:12]
       node _T_37 = eq(UInt<13>("h1013"), _T_36) @[RVInsts.scala 29:12]
       when _T_37 : @[IBase.scala 159:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_6 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_6 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_6 @[BitTool.scala 31:14]
-        node _T_38 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_38 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_6 = bits(_T_38, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_6 @[BitTool.scala 31:14]
         node _T_39 = bits(_T_38, 14, 0) @[BitTool.scala 32:33]
@@ -1242,17 +1242,17 @@ circuit CoreSoc :
         node _imm_T_20 = cat(_imm_T_19, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_20 @[CommonDecode.scala 48:127]
         node _next_reg_T_11 = bits(imm, 4, 0) @[IBase.scala 159:68]
-        node _next_reg_T_12 = dshl(now.reg_wky[rs1], _next_reg_T_11) @[IBase.scala 159:62]
-        next.reg_wky[rd] <= _next_reg_T_12 @[IBase.scala 159:46]
+        node _next_reg_T_12 = dshl(now.reg[rs1], _next_reg_T_11) @[IBase.scala 159:62]
+        next.reg[rd] <= _next_reg_T_12 @[IBase.scala 159:46]
       }
-      node _T_42 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 29:12]
+      node _T_42 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 29:12]
       node _T_43 = eq(UInt<15>("h5013"), _T_42) @[RVInsts.scala 29:12]
       when _T_43 : @[IBase.scala 160:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_7 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_7 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_7 @[BitTool.scala 31:14]
-        node _T_44 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_44 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_7 = bits(_T_44, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_7 @[BitTool.scala 31:14]
         node _T_45 = bits(_T_44, 14, 0) @[BitTool.scala 32:33]
@@ -1269,17 +1269,17 @@ circuit CoreSoc :
         node _imm_T_23 = cat(_imm_T_22, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_23 @[CommonDecode.scala 48:127]
         node _next_reg_T_13 = bits(imm, 4, 0) @[IBase.scala 160:68]
-        node _next_reg_T_14 = dshr(now.reg_wky[rs1], _next_reg_T_13) @[IBase.scala 160:62]
-        next.reg_wky[rd] <= _next_reg_T_14 @[IBase.scala 160:46]
+        node _next_reg_T_14 = dshr(now.reg[rs1], _next_reg_T_13) @[IBase.scala 160:62]
+        next.reg[rd] <= _next_reg_T_14 @[IBase.scala 160:46]
       }
-      node _T_48 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 29:12]
+      node _T_48 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 29:12]
       node _T_49 = eq(UInt<31>("h40005013"), _T_48) @[RVInsts.scala 29:12]
       when _T_49 : @[IBase.scala 161:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_8 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_8 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_8 @[BitTool.scala 31:14]
-        node _T_50 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_50 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_8 = bits(_T_50, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_8 @[BitTool.scala 31:14]
         node _T_51 = bits(_T_50, 14, 0) @[BitTool.scala 32:33]
@@ -1295,20 +1295,20 @@ circuit CoreSoc :
         node _imm_T_25 = mux(_imm_T_24, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_26 = cat(_imm_T_25, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_26 @[CommonDecode.scala 48:127]
-        node _next_reg_T_15 = asSInt(now.reg_wky[rs1]) @[IBase.scala 161:63]
+        node _next_reg_T_15 = asSInt(now.reg[rs1]) @[IBase.scala 161:63]
         node _next_reg_T_16 = bits(imm, 4, 0) @[IBase.scala 161:76]
         node _next_reg_T_17 = dshr(_next_reg_T_15, _next_reg_T_16) @[IBase.scala 161:70]
         node _next_reg_T_18 = asUInt(_next_reg_T_17) @[IBase.scala 161:84]
-        next.reg_wky[rd] <= _next_reg_T_18 @[IBase.scala 161:46]
+        next.reg[rd] <= _next_reg_T_18 @[IBase.scala 161:46]
       }
-      node _T_54 = and(inst_wky, UInt<7>("h7f")) @[RVInsts.scala 12:39]
+      node _T_54 = and(inst, UInt<7>("h7f")) @[RVInsts.scala 12:39]
       node _T_55 = eq(UInt<6>("h37"), _T_54) @[RVInsts.scala 12:39]
       when _T_55 : @[IBase.scala 163:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_31_12_T = bits(inst_wky, 31, 12) @[BitTool.scala 31:23]
+        node _imm_31_12_T = bits(inst, 31, 12) @[BitTool.scala 31:23]
         imm_31_12 <= _imm_31_12_T @[BitTool.scala 31:14]
-        node _T_56 = bits(inst_wky, 11, 0) @[BitTool.scala 32:33]
+        node _T_56 = bits(inst, 11, 0) @[BitTool.scala 32:33]
         node _rd_T_9 = bits(_T_56, 11, 7) @[BitTool.scala 31:23]
         rd <= _rd_T_9 @[BitTool.scala 31:14]
         node _T_57 = bits(_T_56, 6, 0) @[BitTool.scala 32:33]
@@ -1317,16 +1317,16 @@ circuit CoreSoc :
         node imm_signBit_9 = bits(_imm_T_27, 31, 31) @[BitTool.scala 9:20]
         node _imm_T_28 = bits(_imm_T_27, 31, 0) @[BitTool.scala 11:8]
         imm <= _imm_T_28 @[CommonDecode.scala 51:127]
-        next.reg_wky[rd] <= imm @[IBase.scala 163:45]
+        next.reg[rd] <= imm @[IBase.scala 163:45]
       }
-      node _T_58 = and(inst_wky, UInt<7>("h7f")) @[RVInsts.scala 12:39]
+      node _T_58 = and(inst, UInt<7>("h7f")) @[RVInsts.scala 12:39]
       node _T_59 = eq(UInt<5>("h17"), _T_58) @[RVInsts.scala 12:39]
       when _T_59 : @[IBase.scala 165:23]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_31_12_T_1 = bits(inst_wky, 31, 12) @[BitTool.scala 31:23]
+        node _imm_31_12_T_1 = bits(inst, 31, 12) @[BitTool.scala 31:23]
         imm_31_12 <= _imm_31_12_T_1 @[BitTool.scala 31:14]
-        node _T_60 = bits(inst_wky, 11, 0) @[BitTool.scala 32:33]
+        node _T_60 = bits(inst, 11, 0) @[BitTool.scala 32:33]
         node _rd_T_10 = bits(_T_60, 11, 7) @[BitTool.scala 31:23]
         rd <= _rd_T_10 @[BitTool.scala 31:14]
         node _T_61 = bits(_T_60, 6, 0) @[BitTool.scala 32:33]
@@ -1337,16 +1337,16 @@ circuit CoreSoc :
         imm <= _imm_T_30 @[CommonDecode.scala 51:127]
         node _next_reg_T_19 = add(now.pc, imm) @[IBase.scala 165:57]
         node _next_reg_T_20 = tail(_next_reg_T_19, 1) @[IBase.scala 165:57]
-        next.reg_wky[rd] <= _next_reg_T_20 @[IBase.scala 165:47]
+        next.reg[rd] <= _next_reg_T_20 @[IBase.scala 165:47]
       }
-      node _T_62 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_62 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_63 = eq(UInt<6>("h33"), _T_62) @[RVInsts.scala 12:39]
       when _T_63 : @[IBase.scala 168:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T @[BitTool.scala 31:14]
-        node _T_64 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_64 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T = bits(_T_64, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T @[BitTool.scala 31:14]
         node _T_65 = bits(_T_64, 19, 0) @[BitTool.scala 32:33]
@@ -1360,18 +1360,18 @@ circuit CoreSoc :
         rd <= _rd_T_11 @[BitTool.scala 31:14]
         node _T_68 = bits(_T_67, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_68 @[BitTool.scala 35:16]
-        node _next_reg_T_21 = add(now.reg_wky[rs1], now.reg_wky[rs2]) @[IBase.scala 168:62]
+        node _next_reg_T_21 = add(now.reg[rs1], now.reg[rs2]) @[IBase.scala 168:62]
         node _next_reg_T_22 = tail(_next_reg_T_21, 1) @[IBase.scala 168:62]
-        next.reg_wky[rd] <= _next_reg_T_22 @[IBase.scala 168:46]
+        next.reg[rd] <= _next_reg_T_22 @[IBase.scala 168:46]
       }
-      node _T_69 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_69 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_70 = eq(UInt<14>("h2033"), _T_69) @[RVInsts.scala 12:39]
       when _T_70 : @[IBase.scala 169:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_1 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_1 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_1 @[BitTool.scala 31:14]
-        node _T_71 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_71 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_1 = bits(_T_71, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_1 @[BitTool.scala 31:14]
         node _T_72 = bits(_T_71, 19, 0) @[BitTool.scala 32:33]
@@ -1385,20 +1385,20 @@ circuit CoreSoc :
         rd <= _rd_T_12 @[BitTool.scala 31:14]
         node _T_75 = bits(_T_74, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_75 @[BitTool.scala 35:16]
-        node _next_reg_T_23 = asSInt(now.reg_wky[rs1]) @[IBase.scala 169:66]
-        node _next_reg_T_24 = asSInt(now.reg_wky[rs2]) @[IBase.scala 169:88]
+        node _next_reg_T_23 = asSInt(now.reg[rs1]) @[IBase.scala 169:66]
+        node _next_reg_T_24 = asSInt(now.reg[rs2]) @[IBase.scala 169:88]
         node _next_reg_T_25 = lt(_next_reg_T_23, _next_reg_T_24) @[IBase.scala 169:73]
         node _next_reg_T_26 = mux(_next_reg_T_25, UInt<1>("h1"), UInt<1>("h0")) @[IBase.scala 169:52]
-        next.reg_wky[rd] <= _next_reg_T_26 @[IBase.scala 169:46]
+        next.reg[rd] <= _next_reg_T_26 @[IBase.scala 169:46]
       }
-      node _T_76 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_76 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_77 = eq(UInt<14>("h3033"), _T_76) @[RVInsts.scala 12:39]
       when _T_77 : @[IBase.scala 170:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_2 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_2 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_2 @[BitTool.scala 31:14]
-        node _T_78 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_78 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_2 = bits(_T_78, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_2 @[BitTool.scala 31:14]
         node _T_79 = bits(_T_78, 19, 0) @[BitTool.scala 32:33]
@@ -1412,18 +1412,18 @@ circuit CoreSoc :
         rd <= _rd_T_13 @[BitTool.scala 31:14]
         node _T_82 = bits(_T_81, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_82 @[BitTool.scala 35:16]
-        node _next_reg_T_27 = lt(now.reg_wky[rs1], now.reg_wky[rs2]) @[IBase.scala 170:66]
+        node _next_reg_T_27 = lt(now.reg[rs1], now.reg[rs2]) @[IBase.scala 170:66]
         node _next_reg_T_28 = mux(_next_reg_T_27, UInt<1>("h1"), UInt<1>("h0")) @[IBase.scala 170:52]
-        next.reg_wky[rd] <= _next_reg_T_28 @[IBase.scala 170:46]
+        next.reg[rd] <= _next_reg_T_28 @[IBase.scala 170:46]
       }
-      node _T_83 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_83 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_84 = eq(UInt<15>("h7033"), _T_83) @[RVInsts.scala 12:39]
       when _T_84 : @[IBase.scala 172:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_3 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_3 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_3 @[BitTool.scala 31:14]
-        node _T_85 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_85 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_3 = bits(_T_85, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_3 @[BitTool.scala 31:14]
         node _T_86 = bits(_T_85, 19, 0) @[BitTool.scala 32:33]
@@ -1437,17 +1437,17 @@ circuit CoreSoc :
         rd <= _rd_T_14 @[BitTool.scala 31:14]
         node _T_89 = bits(_T_88, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_89 @[BitTool.scala 35:16]
-        node _next_reg_T_29 = and(now.reg_wky[rs1], now.reg_wky[rs2]) @[IBase.scala 172:61]
-        next.reg_wky[rd] <= _next_reg_T_29 @[IBase.scala 172:45]
+        node _next_reg_T_29 = and(now.reg[rs1], now.reg[rs2]) @[IBase.scala 172:61]
+        next.reg[rd] <= _next_reg_T_29 @[IBase.scala 172:45]
       }
-      node _T_90 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_90 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_91 = eq(UInt<15>("h6033"), _T_90) @[RVInsts.scala 12:39]
       when _T_91 : @[IBase.scala 173:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_4 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_4 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_4 @[BitTool.scala 31:14]
-        node _T_92 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_92 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_4 = bits(_T_92, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_4 @[BitTool.scala 31:14]
         node _T_93 = bits(_T_92, 19, 0) @[BitTool.scala 32:33]
@@ -1461,17 +1461,17 @@ circuit CoreSoc :
         rd <= _rd_T_15 @[BitTool.scala 31:14]
         node _T_96 = bits(_T_95, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_96 @[BitTool.scala 35:16]
-        node _next_reg_T_30 = or(now.reg_wky[rs1], now.reg_wky[rs2]) @[IBase.scala 173:61]
-        next.reg_wky[rd] <= _next_reg_T_30 @[IBase.scala 173:45]
+        node _next_reg_T_30 = or(now.reg[rs1], now.reg[rs2]) @[IBase.scala 173:61]
+        next.reg[rd] <= _next_reg_T_30 @[IBase.scala 173:45]
       }
-      node _T_97 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_97 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_98 = eq(UInt<15>("h4033"), _T_97) @[RVInsts.scala 12:39]
       when _T_98 : @[IBase.scala 174:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_5 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_5 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_5 @[BitTool.scala 31:14]
-        node _T_99 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_99 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_5 = bits(_T_99, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_5 @[BitTool.scala 31:14]
         node _T_100 = bits(_T_99, 19, 0) @[BitTool.scala 32:33]
@@ -1485,17 +1485,17 @@ circuit CoreSoc :
         rd <= _rd_T_16 @[BitTool.scala 31:14]
         node _T_103 = bits(_T_102, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_103 @[BitTool.scala 35:16]
-        node _next_reg_T_31 = xor(now.reg_wky[rs1], now.reg_wky[rs2]) @[IBase.scala 174:61]
-        next.reg_wky[rd] <= _next_reg_T_31 @[IBase.scala 174:45]
+        node _next_reg_T_31 = xor(now.reg[rs1], now.reg[rs2]) @[IBase.scala 174:61]
+        next.reg[rd] <= _next_reg_T_31 @[IBase.scala 174:45]
       }
-      node _T_104 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_104 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_105 = eq(UInt<13>("h1033"), _T_104) @[RVInsts.scala 12:39]
       when _T_105 : @[IBase.scala 176:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_6 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_6 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_6 @[BitTool.scala 31:14]
-        node _T_106 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_106 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_6 = bits(_T_106, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_6 @[BitTool.scala 31:14]
         node _T_107 = bits(_T_106, 19, 0) @[BitTool.scala 32:33]
@@ -1509,18 +1509,18 @@ circuit CoreSoc :
         rd <= _rd_T_17 @[BitTool.scala 31:14]
         node _T_110 = bits(_T_109, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_110 @[BitTool.scala 35:16]
-        node _next_reg_T_32 = bits(now.reg_wky[rs2], 4, 0) @[IBase.scala 176:76]
-        node _next_reg_T_33 = dshl(now.reg_wky[rs1], _next_reg_T_32) @[IBase.scala 176:61]
-        next.reg_wky[rd] <= _next_reg_T_33 @[IBase.scala 176:45]
+        node _next_reg_T_32 = bits(now.reg[rs2], 4, 0) @[IBase.scala 176:76]
+        node _next_reg_T_33 = dshl(now.reg[rs1], _next_reg_T_32) @[IBase.scala 176:61]
+        next.reg[rd] <= _next_reg_T_33 @[IBase.scala 176:45]
       }
-      node _T_111 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_111 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_112 = eq(UInt<15>("h5033"), _T_111) @[RVInsts.scala 12:39]
       when _T_112 : @[IBase.scala 177:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_7 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_7 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_7 @[BitTool.scala 31:14]
-        node _T_113 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_113 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_7 = bits(_T_113, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_7 @[BitTool.scala 31:14]
         node _T_114 = bits(_T_113, 19, 0) @[BitTool.scala 32:33]
@@ -1534,18 +1534,18 @@ circuit CoreSoc :
         rd <= _rd_T_18 @[BitTool.scala 31:14]
         node _T_117 = bits(_T_116, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_117 @[BitTool.scala 35:16]
-        node _next_reg_T_34 = bits(now.reg_wky[rs2], 4, 0) @[IBase.scala 177:76]
-        node _next_reg_T_35 = dshr(now.reg_wky[rs1], _next_reg_T_34) @[IBase.scala 177:61]
-        next.reg_wky[rd] <= _next_reg_T_35 @[IBase.scala 177:45]
+        node _next_reg_T_34 = bits(now.reg[rs2], 4, 0) @[IBase.scala 177:76]
+        node _next_reg_T_35 = dshr(now.reg[rs1], _next_reg_T_34) @[IBase.scala 177:61]
+        next.reg[rd] <= _next_reg_T_35 @[IBase.scala 177:45]
       }
-      node _T_118 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_118 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_119 = eq(UInt<31>("h40000033"), _T_118) @[RVInsts.scala 12:39]
       when _T_119 : @[IBase.scala 179:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_8 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_8 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_8 @[BitTool.scala 31:14]
-        node _T_120 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_120 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_8 = bits(_T_120, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_8 @[BitTool.scala 31:14]
         node _T_121 = bits(_T_120, 19, 0) @[BitTool.scala 32:33]
@@ -1559,18 +1559,18 @@ circuit CoreSoc :
         rd <= _rd_T_19 @[BitTool.scala 31:14]
         node _T_124 = bits(_T_123, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_124 @[BitTool.scala 35:16]
-        node _next_reg_T_36 = sub(now.reg_wky[rs1], now.reg_wky[rs2]) @[IBase.scala 179:61]
+        node _next_reg_T_36 = sub(now.reg[rs1], now.reg[rs2]) @[IBase.scala 179:61]
         node _next_reg_T_37 = tail(_next_reg_T_36, 1) @[IBase.scala 179:61]
-        next.reg_wky[rd] <= _next_reg_T_37 @[IBase.scala 179:45]
+        next.reg[rd] <= _next_reg_T_37 @[IBase.scala 179:45]
       }
-      node _T_125 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_125 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_126 = eq(UInt<31>("h40005033"), _T_125) @[RVInsts.scala 12:39]
       when _T_126 : @[IBase.scala 180:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_9 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_9 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_9 @[BitTool.scala 31:14]
-        node _T_127 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_127 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_9 = bits(_T_127, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_9 @[BitTool.scala 31:14]
         node _T_128 = bits(_T_127, 19, 0) @[BitTool.scala 32:33]
@@ -1584,20 +1584,20 @@ circuit CoreSoc :
         rd <= _rd_T_20 @[BitTool.scala 31:14]
         node _T_131 = bits(_T_130, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_131 @[BitTool.scala 35:16]
-        node _next_reg_T_38 = asSInt(now.reg_wky[rs1]) @[IBase.scala 180:62]
-        node _next_reg_T_39 = bits(now.reg_wky[rs2], 4, 0) @[IBase.scala 180:84]
+        node _next_reg_T_38 = asSInt(now.reg[rs1]) @[IBase.scala 180:62]
+        node _next_reg_T_39 = bits(now.reg[rs2], 4, 0) @[IBase.scala 180:84]
         node _next_reg_T_40 = dshr(_next_reg_T_38, _next_reg_T_39) @[IBase.scala 180:69]
         node _next_reg_T_41 = asUInt(_next_reg_T_40) @[IBase.scala 180:92]
-        next.reg_wky[rd] <= _next_reg_T_41 @[IBase.scala 180:45]
+        next.reg[rd] <= _next_reg_T_41 @[IBase.scala 180:45]
       }
-      node _T_132 = and(inst_wky, UInt<7>("h7f")) @[RVInsts.scala 12:39]
+      node _T_132 = and(inst, UInt<7>("h7f")) @[RVInsts.scala 12:39]
       node _T_133 = eq(UInt<7>("h6f"), _T_132) @[RVInsts.scala 12:39]
       when _T_133 : @[IBase.scala 188:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_20_T = bits(inst_wky, 31, 31) @[BitTool.scala 31:23]
+        node _imm_20_T = bits(inst, 31, 31) @[BitTool.scala 31:23]
         imm_20 <= _imm_20_T @[BitTool.scala 31:14]
-        node _T_134 = bits(inst_wky, 30, 0) @[BitTool.scala 32:33]
+        node _T_134 = bits(inst, 30, 0) @[BitTool.scala 32:33]
         node _imm_10_1_T = bits(_T_134, 30, 21) @[BitTool.scala 31:23]
         imm_10_1 <= _imm_10_1_T @[BitTool.scala 31:14]
         node _T_135 = bits(_T_134, 20, 0) @[BitTool.scala 32:33]
@@ -1645,7 +1645,7 @@ circuit CoreSoc :
           next.pc <= _next_pc_T_1 @[IBase.scala 195:27]
           node _next_reg_T_42 = add(now.pc, UInt<3>("h4")) @[IBase.scala 196:37]
           node _next_reg_T_43 = tail(_next_reg_T_42, 1) @[IBase.scala 196:37]
-          next.reg_wky[rd] <= _next_reg_T_43 @[IBase.scala 196:27]
+          next.reg[rd] <= _next_reg_T_43 @[IBase.scala 196:27]
         }
         else :
         {
@@ -1656,14 +1656,14 @@ circuit CoreSoc :
           raiseExceptionIntr <= UInt<1>("h1") @[ExceptionSupport.scala 145:33]
       }
       }
-      node _T_156 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_156 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_157 = eq(UInt<7>("h67"), _T_156) @[RVInsts.scala 12:39]
       when _T_157 : @[IBase.scala 204:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_9 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_9 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_9 @[BitTool.scala 31:14]
-        node _T_158 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_158 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_19 = bits(_T_158, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_19 @[BitTool.scala 31:14]
         node _T_159 = bits(_T_158, 14, 0) @[BitTool.scala 32:33]
@@ -1682,7 +1682,7 @@ circuit CoreSoc :
         node _T_162 = bits(now.csr.misa, 2, 2) @[IBase.scala 134:27]
         node _T_163 = eq(UInt<1>("h1"), _T_162) @[Mux.scala 81:61]
         node _T_164 = mux(_T_163, UInt<1>("h1"), UInt<2>("h2")) @[Mux.scala 81:58]
-        node _T_165 = add(now.reg_wky[rs1], imm) @[IBase.scala 206:58]
+        node _T_165 = add(now.reg[rs1], imm) @[IBase.scala 206:58]
         node _T_166 = tail(_T_165, 1) @[IBase.scala 206:58]
         node _T_167 = bits(_T_166, 31, 1) @[IBase.scala 206:64]
         node _T_168 = cat(_T_167, UInt<1>("h0")) @[Cat.scala 33:92]
@@ -1701,18 +1701,18 @@ circuit CoreSoc :
         when _T_180 : @[IBase.scala 206:91]
         {
           global_data.setpc <= UInt<1>("h1") @[IBase.scala 207:27]
-          node _next_pc_T_2 = add(now.reg_wky[rs1], imm) @[IBase.scala 208:48]
+          node _next_pc_T_2 = add(now.reg[rs1], imm) @[IBase.scala 208:48]
           node _next_pc_T_3 = tail(_next_pc_T_2, 1) @[IBase.scala 208:48]
           node _next_pc_T_4 = bits(_next_pc_T_3, 31, 1) @[IBase.scala 208:54]
           node _next_pc_T_5 = cat(_next_pc_T_4, UInt<1>("h0")) @[Cat.scala 33:92]
           next.pc <= _next_pc_T_5 @[IBase.scala 208:27]
           node _next_reg_T_44 = add(now.pc, UInt<3>("h4")) @[IBase.scala 209:37]
           node _next_reg_T_45 = tail(_next_reg_T_44, 1) @[IBase.scala 209:37]
-          next.reg_wky[rd] <= _next_reg_T_45 @[IBase.scala 209:27]
+          next.reg[rd] <= _next_reg_T_45 @[IBase.scala 209:27]
         }
         else :
         {
-          node _next_csr_mtval_T_2 = add(now.reg_wky[rs1], imm) @[IBase.scala 212:45]
+          node _next_csr_mtval_T_2 = add(now.reg[rs1], imm) @[IBase.scala 212:45]
           node _next_csr_mtval_T_3 = tail(_next_csr_mtval_T_2, 1) @[IBase.scala 212:45]
           node _next_csr_mtval_T_4 = bits(_next_csr_mtval_T_3, 31, 1) @[IBase.scala 212:51]
           node _next_csr_mtval_T_5 = cat(_next_csr_mtval_T_4, UInt<1>("h0")) @[Cat.scala 33:92]
@@ -1721,14 +1721,14 @@ circuit CoreSoc :
           raiseExceptionIntr <= UInt<1>("h1") @[ExceptionSupport.scala 145:33]
       }
       }
-      node _T_181 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_181 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_182 = eq(UInt<7>("h63"), _T_181) @[RVInsts.scala 12:39]
       when _T_182 : @[IBase.scala 218:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_12_T = bits(inst_wky, 31, 31) @[BitTool.scala 31:23]
+        node _imm_12_T = bits(inst, 31, 31) @[BitTool.scala 31:23]
         imm_12 <= _imm_12_T @[BitTool.scala 31:14]
-        node _T_183 = bits(inst_wky, 30, 0) @[BitTool.scala 32:33]
+        node _T_183 = bits(inst, 30, 0) @[BitTool.scala 32:33]
         node _imm_10_5_T = bits(_T_183, 30, 25) @[BitTool.scala 31:23]
         imm_10_5 <= _imm_10_5_T @[BitTool.scala 31:14]
         node _T_184 = bits(_T_183, 24, 0) @[BitTool.scala 32:33]
@@ -1757,7 +1757,7 @@ circuit CoreSoc :
         node _imm_T_40 = mux(_imm_T_39, UInt<19>("h7ffff"), UInt<19>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_41 = cat(_imm_T_40, _imm_T_38) @[Cat.scala 33:92]
         imm <= _imm_T_41 @[CommonDecode.scala 50:127]
-        node _T_190 = eq(now.reg_wky[rs1], now.reg_wky[rs2]) @[IBase.scala 220:25]
+        node _T_190 = eq(now.reg[rs1], now.reg[rs2]) @[IBase.scala 220:25]
         when _T_190 : @[IBase.scala 220:43]
         {
           node _T_191 = bits(now.csr.misa, 2, 2) @[IBase.scala 134:27]
@@ -1794,14 +1794,14 @@ circuit CoreSoc :
       }
       }
       }
-      node _T_208 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_208 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_209 = eq(UInt<13>("h1063"), _T_208) @[RVInsts.scala 12:39]
       when _T_209 : @[IBase.scala 232:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_12_T_1 = bits(inst_wky, 31, 31) @[BitTool.scala 31:23]
+        node _imm_12_T_1 = bits(inst, 31, 31) @[BitTool.scala 31:23]
         imm_12 <= _imm_12_T_1 @[BitTool.scala 31:14]
-        node _T_210 = bits(inst_wky, 30, 0) @[BitTool.scala 32:33]
+        node _T_210 = bits(inst, 30, 0) @[BitTool.scala 32:33]
         node _imm_10_5_T_1 = bits(_T_210, 30, 25) @[BitTool.scala 31:23]
         imm_10_5 <= _imm_10_5_T_1 @[BitTool.scala 31:14]
         node _T_211 = bits(_T_210, 24, 0) @[BitTool.scala 32:33]
@@ -1830,7 +1830,7 @@ circuit CoreSoc :
         node _imm_T_44 = mux(_imm_T_43, UInt<19>("h7ffff"), UInt<19>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_45 = cat(_imm_T_44, _imm_T_42) @[Cat.scala 33:92]
         imm <= _imm_T_45 @[CommonDecode.scala 50:127]
-        node _T_217 = neq(now.reg_wky[rs1], now.reg_wky[rs2]) @[IBase.scala 235:25]
+        node _T_217 = neq(now.reg[rs1], now.reg[rs2]) @[IBase.scala 235:25]
         when _T_217 : @[IBase.scala 235:43]
         {
           node _T_218 = bits(now.csr.misa, 2, 2) @[IBase.scala 134:27]
@@ -1867,14 +1867,14 @@ circuit CoreSoc :
       }
       }
       }
-      node _T_235 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_235 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_236 = eq(UInt<15>("h4063"), _T_235) @[RVInsts.scala 12:39]
       when _T_236 : @[IBase.scala 248:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_12_T_2 = bits(inst_wky, 31, 31) @[BitTool.scala 31:23]
+        node _imm_12_T_2 = bits(inst, 31, 31) @[BitTool.scala 31:23]
         imm_12 <= _imm_12_T_2 @[BitTool.scala 31:14]
-        node _T_237 = bits(inst_wky, 30, 0) @[BitTool.scala 32:33]
+        node _T_237 = bits(inst, 30, 0) @[BitTool.scala 32:33]
         node _imm_10_5_T_2 = bits(_T_237, 30, 25) @[BitTool.scala 31:23]
         imm_10_5 <= _imm_10_5_T_2 @[BitTool.scala 31:14]
         node _T_238 = bits(_T_237, 24, 0) @[BitTool.scala 32:33]
@@ -1903,8 +1903,8 @@ circuit CoreSoc :
         node _imm_T_48 = mux(_imm_T_47, UInt<19>("h7ffff"), UInt<19>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_49 = cat(_imm_T_48, _imm_T_46) @[Cat.scala 33:92]
         imm <= _imm_T_49 @[CommonDecode.scala 50:127]
-        node _T_244 = asSInt(now.reg_wky[rs1]) @[IBase.scala 250:25]
-        node _T_245 = asSInt(now.reg_wky[rs2]) @[IBase.scala 250:47]
+        node _T_244 = asSInt(now.reg[rs1]) @[IBase.scala 250:25]
+        node _T_245 = asSInt(now.reg[rs2]) @[IBase.scala 250:47]
         node _T_246 = lt(_T_244, _T_245) @[IBase.scala 250:32]
         when _T_246 : @[IBase.scala 250:55]
         {
@@ -1942,14 +1942,14 @@ circuit CoreSoc :
       }
       }
       }
-      node _T_264 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_264 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_265 = eq(UInt<15>("h6063"), _T_264) @[RVInsts.scala 12:39]
       when _T_265 : @[IBase.scala 260:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_12_T_3 = bits(inst_wky, 31, 31) @[BitTool.scala 31:23]
+        node _imm_12_T_3 = bits(inst, 31, 31) @[BitTool.scala 31:23]
         imm_12 <= _imm_12_T_3 @[BitTool.scala 31:14]
-        node _T_266 = bits(inst_wky, 30, 0) @[BitTool.scala 32:33]
+        node _T_266 = bits(inst, 30, 0) @[BitTool.scala 32:33]
         node _imm_10_5_T_3 = bits(_T_266, 30, 25) @[BitTool.scala 31:23]
         imm_10_5 <= _imm_10_5_T_3 @[BitTool.scala 31:14]
         node _T_267 = bits(_T_266, 24, 0) @[BitTool.scala 32:33]
@@ -1978,7 +1978,7 @@ circuit CoreSoc :
         node _imm_T_52 = mux(_imm_T_51, UInt<19>("h7ffff"), UInt<19>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_53 = cat(_imm_T_52, _imm_T_50) @[Cat.scala 33:92]
         imm <= _imm_T_53 @[CommonDecode.scala 50:127]
-        node _T_273 = lt(now.reg_wky[rs1], now.reg_wky[rs2]) @[IBase.scala 262:25]
+        node _T_273 = lt(now.reg[rs1], now.reg[rs2]) @[IBase.scala 262:25]
         when _T_273 : @[IBase.scala 262:41]
         {
           node _T_274 = bits(now.csr.misa, 2, 2) @[IBase.scala 134:27]
@@ -2015,14 +2015,14 @@ circuit CoreSoc :
       }
       }
       }
-      node _T_291 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_291 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_292 = eq(UInt<15>("h5063"), _T_291) @[RVInsts.scala 12:39]
       when _T_292 : @[IBase.scala 273:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_12_T_4 = bits(inst_wky, 31, 31) @[BitTool.scala 31:23]
+        node _imm_12_T_4 = bits(inst, 31, 31) @[BitTool.scala 31:23]
         imm_12 <= _imm_12_T_4 @[BitTool.scala 31:14]
-        node _T_293 = bits(inst_wky, 30, 0) @[BitTool.scala 32:33]
+        node _T_293 = bits(inst, 30, 0) @[BitTool.scala 32:33]
         node _imm_10_5_T_4 = bits(_T_293, 30, 25) @[BitTool.scala 31:23]
         imm_10_5 <= _imm_10_5_T_4 @[BitTool.scala 31:14]
         node _T_294 = bits(_T_293, 24, 0) @[BitTool.scala 32:33]
@@ -2051,8 +2051,8 @@ circuit CoreSoc :
         node _imm_T_56 = mux(_imm_T_55, UInt<19>("h7ffff"), UInt<19>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_57 = cat(_imm_T_56, _imm_T_54) @[Cat.scala 33:92]
         imm <= _imm_T_57 @[CommonDecode.scala 50:127]
-        node _T_300 = asSInt(now.reg_wky[rs1]) @[IBase.scala 275:25]
-        node _T_301 = asSInt(now.reg_wky[rs2]) @[IBase.scala 275:48]
+        node _T_300 = asSInt(now.reg[rs1]) @[IBase.scala 275:25]
+        node _T_301 = asSInt(now.reg[rs2]) @[IBase.scala 275:48]
         node _T_302 = geq(_T_300, _T_301) @[IBase.scala 275:32]
         when _T_302 : @[IBase.scala 275:56]
         {
@@ -2090,14 +2090,14 @@ circuit CoreSoc :
       }
       }
       }
-      node _T_320 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_320 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_321 = eq(UInt<15>("h7063"), _T_320) @[RVInsts.scala 12:39]
       when _T_321 : @[IBase.scala 285:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_12_T_5 = bits(inst_wky, 31, 31) @[BitTool.scala 31:23]
+        node _imm_12_T_5 = bits(inst, 31, 31) @[BitTool.scala 31:23]
         imm_12 <= _imm_12_T_5 @[BitTool.scala 31:14]
-        node _T_322 = bits(inst_wky, 30, 0) @[BitTool.scala 32:33]
+        node _T_322 = bits(inst, 30, 0) @[BitTool.scala 32:33]
         node _imm_10_5_T_5 = bits(_T_322, 30, 25) @[BitTool.scala 31:23]
         imm_10_5 <= _imm_10_5_T_5 @[BitTool.scala 31:14]
         node _T_323 = bits(_T_322, 24, 0) @[BitTool.scala 32:33]
@@ -2126,7 +2126,7 @@ circuit CoreSoc :
         node _imm_T_60 = mux(_imm_T_59, UInt<19>("h7ffff"), UInt<19>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_61 = cat(_imm_T_60, _imm_T_58) @[Cat.scala 33:92]
         imm <= _imm_T_61 @[CommonDecode.scala 50:127]
-        node _T_329 = geq(now.reg_wky[rs1], now.reg_wky[rs2]) @[IBase.scala 287:25]
+        node _T_329 = geq(now.reg[rs1], now.reg[rs2]) @[IBase.scala 287:25]
         when _T_329 : @[IBase.scala 287:42]
         {
           node _T_330 = bits(now.csr.misa, 2, 2) @[IBase.scala 134:27]
@@ -2163,14 +2163,14 @@ circuit CoreSoc :
       }
       }
       }
-      node _T_347 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_347 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_348 = eq(UInt<2>("h3"), _T_347) @[RVInsts.scala 12:39]
       when _T_348 : @[IBase.scala 300:20]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_10 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_10 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_10 @[BitTool.scala 31:14]
-        node _T_349 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_349 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_26 = bits(_T_349, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_26 @[BitTool.scala 31:14]
         node _T_350 = bits(_T_349, 14, 0) @[BitTool.scala 32:33]
@@ -2186,7 +2186,7 @@ circuit CoreSoc :
         node _imm_T_63 = mux(_imm_T_62, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_64 = cat(_imm_T_63, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_64 @[CommonDecode.scala 48:127]
-        node _T_353 = add(now.reg_wky[rs1], imm) @[IBase.scala 303:47]
+        node _T_353 = add(now.reg[rs1], imm) @[IBase.scala 303:47]
         node _T_354 = tail(_T_353, 1) @[IBase.scala 303:47]
         node _T_355 = bits(_T_354, 0, 0) @[IBase.scala 126:25]
         node _T_356 = eq(_T_355, UInt<1>("h0")) @[IBase.scala 126:29]
@@ -2202,7 +2202,7 @@ circuit CoreSoc :
         node _T_366 = mux(_T_365, _T_360, _T_364) @[Mux.scala 81:58]
         when _T_366 : @[IBase.scala 303:55]
         {
-          node _next_reg_T_46 = add(now.reg_wky[rs1], imm) @[IBase.scala 304:54]
+          node _next_reg_T_46 = add(now.reg[rs1], imm) @[IBase.scala 304:54]
           node _next_reg_T_47 = tail(_next_reg_T_46, 1) @[IBase.scala 304:54]
           node _next_reg_rOff_T = bits(_next_reg_T_47, 1, 0) @[LoadStore.scala 31:28]
           node next_reg_rOff = shl(_next_reg_rOff_T, 3) @[LoadStore.scala 31:48]
@@ -2224,25 +2224,25 @@ circuit CoreSoc :
           node _next_reg_T_51 = bits(next_reg_signBit, 0, 0) @[Bitwise.scala 77:15]
           node _next_reg_T_52 = mux(_next_reg_T_51, UInt<24>("hffffff"), UInt<24>("h0")) @[Bitwise.scala 77:12]
           node _next_reg_T_53 = cat(_next_reg_T_52, _next_reg_T_50) @[Cat.scala 33:92]
-          next.reg_wky[rd] <= _next_reg_T_53 @[IBase.scala 304:22]
+          next.reg[rd] <= _next_reg_T_53 @[IBase.scala 304:22]
         }
         else :
         {
-          node _mem_read_addr_T = add(now.reg_wky[rs1], imm) @[IBase.scala 306:39]
+          node _mem_read_addr_T = add(now.reg[rs1], imm) @[IBase.scala 306:39]
           node _mem_read_addr_T_1 = tail(_mem_read_addr_T, 1) @[IBase.scala 306:39]
           mem.read.addr <= _mem_read_addr_T_1 @[IBase.scala 306:23]
           exceptionVec[4] <= UInt<1>("h1") @[ExceptionSupport.scala 144:33]
           raiseExceptionIntr <= UInt<1>("h1") @[ExceptionSupport.scala 145:33]
       }
       }
-      node _T_367 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_367 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_368 = eq(UInt<13>("h1003"), _T_367) @[RVInsts.scala 12:39]
       when _T_368 : @[IBase.scala 310:20]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_11 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_11 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_11 @[BitTool.scala 31:14]
-        node _T_369 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_369 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_27 = bits(_T_369, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_27 @[BitTool.scala 31:14]
         node _T_370 = bits(_T_369, 14, 0) @[BitTool.scala 32:33]
@@ -2258,7 +2258,7 @@ circuit CoreSoc :
         node _imm_T_66 = mux(_imm_T_65, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_67 = cat(_imm_T_66, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_67 @[CommonDecode.scala 48:127]
-        node _T_373 = add(now.reg_wky[rs1], imm) @[IBase.scala 313:47]
+        node _T_373 = add(now.reg[rs1], imm) @[IBase.scala 313:47]
         node _T_374 = tail(_T_373, 1) @[IBase.scala 313:47]
         node _T_375 = bits(_T_374, 0, 0) @[IBase.scala 126:25]
         node _T_376 = eq(_T_375, UInt<1>("h0")) @[IBase.scala 126:29]
@@ -2274,7 +2274,7 @@ circuit CoreSoc :
         node _T_386 = mux(_T_385, _T_380, _T_384) @[Mux.scala 81:58]
         when _T_386 : @[IBase.scala 313:55]
         {
-          node _next_reg_T_54 = add(now.reg_wky[rs1], imm) @[IBase.scala 314:54]
+          node _next_reg_T_54 = add(now.reg[rs1], imm) @[IBase.scala 314:54]
           node _next_reg_T_55 = tail(_next_reg_T_54, 1) @[IBase.scala 314:54]
           node _next_reg_rOff_T_1 = bits(_next_reg_T_55, 1, 0) @[LoadStore.scala 31:28]
           node next_reg_rOff_1 = shl(_next_reg_rOff_T_1, 3) @[LoadStore.scala 31:48]
@@ -2296,25 +2296,25 @@ circuit CoreSoc :
           node _next_reg_T_59 = bits(next_reg_signBit_1, 0, 0) @[Bitwise.scala 77:15]
           node _next_reg_T_60 = mux(_next_reg_T_59, UInt<16>("hffff"), UInt<16>("h0")) @[Bitwise.scala 77:12]
           node _next_reg_T_61 = cat(_next_reg_T_60, _next_reg_T_58) @[Cat.scala 33:92]
-          next.reg_wky[rd] <= _next_reg_T_61 @[IBase.scala 314:22]
+          next.reg[rd] <= _next_reg_T_61 @[IBase.scala 314:22]
         }
         else :
         {
-          node _mem_read_addr_T_2 = add(now.reg_wky[rs1], imm) @[IBase.scala 316:39]
+          node _mem_read_addr_T_2 = add(now.reg[rs1], imm) @[IBase.scala 316:39]
           node _mem_read_addr_T_3 = tail(_mem_read_addr_T_2, 1) @[IBase.scala 316:39]
           mem.read.addr <= _mem_read_addr_T_3 @[IBase.scala 316:23]
           exceptionVec[4] <= UInt<1>("h1") @[ExceptionSupport.scala 144:33]
           raiseExceptionIntr <= UInt<1>("h1") @[ExceptionSupport.scala 145:33]
       }
       }
-      node _T_387 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_387 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_388 = eq(UInt<14>("h2003"), _T_387) @[RVInsts.scala 12:39]
       when _T_388 : @[IBase.scala 322:20]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_12 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_12 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_12 @[BitTool.scala 31:14]
-        node _T_389 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_389 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_28 = bits(_T_389, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_28 @[BitTool.scala 31:14]
         node _T_390 = bits(_T_389, 14, 0) @[BitTool.scala 32:33]
@@ -2330,7 +2330,7 @@ circuit CoreSoc :
         node _imm_T_69 = mux(_imm_T_68, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_70 = cat(_imm_T_69, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_70 @[CommonDecode.scala 48:127]
-        node _T_393 = add(now.reg_wky[rs1], imm) @[IBase.scala 325:47]
+        node _T_393 = add(now.reg[rs1], imm) @[IBase.scala 325:47]
         node _T_394 = tail(_T_393, 1) @[IBase.scala 325:47]
         node _T_395 = bits(_T_394, 0, 0) @[IBase.scala 126:25]
         node _T_396 = eq(_T_395, UInt<1>("h0")) @[IBase.scala 126:29]
@@ -2346,7 +2346,7 @@ circuit CoreSoc :
         node _T_406 = mux(_T_405, _T_400, _T_404) @[Mux.scala 81:58]
         when _T_406 : @[IBase.scala 325:55]
         {
-          node _next_reg_T_62 = add(now.reg_wky[rs1], imm) @[IBase.scala 326:54]
+          node _next_reg_T_62 = add(now.reg[rs1], imm) @[IBase.scala 326:54]
           node _next_reg_T_63 = tail(_next_reg_T_62, 1) @[IBase.scala 326:54]
           node _next_reg_rOff_T_2 = bits(_next_reg_T_63, 1, 0) @[LoadStore.scala 31:28]
           node next_reg_rOff_2 = shl(_next_reg_rOff_T_2, 3) @[LoadStore.scala 31:48]
@@ -2366,25 +2366,25 @@ circuit CoreSoc :
           node _next_reg_T_66 = bits(_next_reg_T_65, 31, 0) @[IBase.scala 326:66]
           node next_reg_signBit_2 = bits(_next_reg_T_66, 31, 31) @[BitTool.scala 9:20]
           node _next_reg_T_67 = bits(_next_reg_T_66, 31, 0) @[BitTool.scala 11:8]
-          next.reg_wky[rd] <= _next_reg_T_67 @[IBase.scala 326:22]
+          next.reg[rd] <= _next_reg_T_67 @[IBase.scala 326:22]
         }
         else :
         {
-          node _mem_read_addr_T_4 = add(now.reg_wky[rs1], imm) @[IBase.scala 328:39]
+          node _mem_read_addr_T_4 = add(now.reg[rs1], imm) @[IBase.scala 328:39]
           node _mem_read_addr_T_5 = tail(_mem_read_addr_T_4, 1) @[IBase.scala 328:39]
           mem.read.addr <= _mem_read_addr_T_5 @[IBase.scala 328:23]
           exceptionVec[4] <= UInt<1>("h1") @[ExceptionSupport.scala 144:33]
           raiseExceptionIntr <= UInt<1>("h1") @[ExceptionSupport.scala 145:33]
       }
       }
-      node _T_407 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_407 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_408 = eq(UInt<15>("h4003"), _T_407) @[RVInsts.scala 12:39]
       when _T_408 : @[IBase.scala 333:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_13 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_13 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_13 @[BitTool.scala 31:14]
-        node _T_409 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_409 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_29 = bits(_T_409, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_29 @[BitTool.scala 31:14]
         node _T_410 = bits(_T_409, 14, 0) @[BitTool.scala 32:33]
@@ -2418,7 +2418,7 @@ circuit CoreSoc :
           exceptionVec[4] <= UInt<1>("h1") @[ExceptionSupport.scala 144:33]
           raiseExceptionIntr <= UInt<1>("h1") @[ExceptionSupport.scala 145:33]
         }
-        node _next_reg_T_68 = add(now.reg_wky[rs1], imm) @[IBase.scala 333:118]
+        node _next_reg_T_68 = add(now.reg[rs1], imm) @[IBase.scala 333:118]
         node _next_reg_T_69 = tail(_next_reg_T_68, 1) @[IBase.scala 333:118]
         node _next_reg_rOff_T_3 = bits(_next_reg_T_69, 1, 0) @[LoadStore.scala 31:28]
         node next_reg_rOff_3 = shl(_next_reg_rOff_T_3, 3) @[LoadStore.scala 31:48]
@@ -2437,16 +2437,16 @@ circuit CoreSoc :
         node _next_reg_T_71 = and(_next_reg_T_70, next_reg_rMask_3) @[LoadStore.scala 36:31]
         node _next_reg_T_72 = bits(_next_reg_T_71, 7, 0) @[IBase.scala 333:129]
         node _next_reg_T_73 = cat(UInt<24>("h0"), _next_reg_T_72) @[Cat.scala 33:92]
-        next.reg_wky[rd] <= _next_reg_T_73 @[IBase.scala 333:86]
+        next.reg[rd] <= _next_reg_T_73 @[IBase.scala 333:86]
       }
-      node _T_426 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_426 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_427 = eq(UInt<15>("h5003"), _T_426) @[RVInsts.scala 12:39]
       when _T_427 : @[IBase.scala 334:21]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_14 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_14 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_14 @[BitTool.scala 31:14]
-        node _T_428 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_428 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_30 = bits(_T_428, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_30 @[BitTool.scala 31:14]
         node _T_429 = bits(_T_428, 14, 0) @[BitTool.scala 32:33]
@@ -2462,7 +2462,7 @@ circuit CoreSoc :
         node _imm_T_75 = mux(_imm_T_74, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_76 = cat(_imm_T_75, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_76 @[CommonDecode.scala 48:127]
-        node _T_432 = add(now.reg_wky[rs1], imm) @[IBase.scala 336:47]
+        node _T_432 = add(now.reg[rs1], imm) @[IBase.scala 336:47]
         node _T_433 = tail(_T_432, 1) @[IBase.scala 336:47]
         node _T_434 = bits(_T_433, 0, 0) @[IBase.scala 126:25]
         node _T_435 = eq(_T_434, UInt<1>("h0")) @[IBase.scala 126:29]
@@ -2478,7 +2478,7 @@ circuit CoreSoc :
         node _T_445 = mux(_T_444, _T_439, _T_443) @[Mux.scala 81:58]
         when _T_445 : @[IBase.scala 336:55]
         {
-          node _next_reg_T_74 = add(now.reg_wky[rs1], imm) @[IBase.scala 337:54]
+          node _next_reg_T_74 = add(now.reg[rs1], imm) @[IBase.scala 337:54]
           node _next_reg_T_75 = tail(_next_reg_T_74, 1) @[IBase.scala 337:54]
           node _next_reg_rOff_T_4 = bits(_next_reg_T_75, 1, 0) @[LoadStore.scala 31:28]
           node next_reg_rOff_4 = shl(_next_reg_rOff_T_4, 3) @[LoadStore.scala 31:48]
@@ -2497,25 +2497,25 @@ circuit CoreSoc :
           node _next_reg_T_77 = and(_next_reg_T_76, next_reg_rMask_4) @[LoadStore.scala 36:31]
           node _next_reg_T_78 = bits(_next_reg_T_77, 15, 0) @[IBase.scala 337:66]
           node _next_reg_T_79 = cat(UInt<16>("h0"), _next_reg_T_78) @[Cat.scala 33:92]
-          next.reg_wky[rd] <= _next_reg_T_79 @[IBase.scala 337:22]
+          next.reg[rd] <= _next_reg_T_79 @[IBase.scala 337:22]
         }
         else :
         {
-          node _mem_read_addr_T_6 = add(now.reg_wky[rs1], imm) @[IBase.scala 339:39]
+          node _mem_read_addr_T_6 = add(now.reg[rs1], imm) @[IBase.scala 339:39]
           node _mem_read_addr_T_7 = tail(_mem_read_addr_T_6, 1) @[IBase.scala 339:39]
           mem.read.addr <= _mem_read_addr_T_7 @[IBase.scala 339:23]
           exceptionVec[4] <= UInt<1>("h1") @[ExceptionSupport.scala 144:33]
           raiseExceptionIntr <= UInt<1>("h1") @[ExceptionSupport.scala 145:33]
       }
       }
-      node _T_446 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_446 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_447 = eq(UInt<6>("h23"), _T_446) @[RVInsts.scala 12:39]
       when _T_447 : @[IBase.scala 344:20]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_5_T = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _imm_11_5_T = bits(inst, 31, 25) @[BitTool.scala 31:23]
         imm_11_5 <= _imm_11_5_T @[BitTool.scala 31:14]
-        node _T_448 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_448 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_16 = bits(_T_448, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_16 @[BitTool.scala 31:14]
         node _T_449 = bits(_T_448, 19, 0) @[BitTool.scala 32:33]
@@ -2553,22 +2553,22 @@ circuit CoreSoc :
           exceptionVec[6] <= UInt<1>("h1") @[ExceptionSupport.scala 144:33]
           raiseExceptionIntr <= UInt<1>("h1") @[ExceptionSupport.scala 145:33]
         }
-        node _T_466 = add(now.reg_wky[rs1], imm) @[IBase.scala 344:95]
+        node _T_466 = add(now.reg[rs1], imm) @[IBase.scala 344:95]
         node _T_467 = tail(_T_466, 1) @[IBase.scala 344:95]
-        node _T_468 = bits(now.reg_wky[rs2], 7, 0) @[IBase.scala 344:119]
+        node _T_468 = bits(now.reg[rs2], 7, 0) @[IBase.scala 344:119]
         mem.write.valid <= UInt<1>("h1") @[LoadStore.scala 39:26]
         mem.write.addr <= _T_467 @[LoadStore.scala 40:26]
         mem.write.memWidth <= UInt<4>("h8") @[LoadStore.scala 41:26]
         mem.write.data <= _T_468 @[LoadStore.scala 42:26]
       }
-      node _T_469 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_469 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_470 = eq(UInt<13>("h1023"), _T_469) @[RVInsts.scala 12:39]
       when _T_470 : @[IBase.scala 345:20]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_5_T_1 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _imm_11_5_T_1 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         imm_11_5 <= _imm_11_5_T_1 @[BitTool.scala 31:14]
-        node _T_471 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_471 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_17 = bits(_T_471, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_17 @[BitTool.scala 31:14]
         node _T_472 = bits(_T_471, 19, 0) @[BitTool.scala 32:33]
@@ -2588,7 +2588,7 @@ circuit CoreSoc :
         node _imm_T_83 = mux(_imm_T_82, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_84 = cat(_imm_T_83, _imm_T_81) @[Cat.scala 33:92]
         imm <= _imm_T_84 @[CommonDecode.scala 49:127]
-        node _T_476 = add(now.reg_wky[rs1], imm) @[IBase.scala 347:47]
+        node _T_476 = add(now.reg[rs1], imm) @[IBase.scala 347:47]
         node _T_477 = tail(_T_476, 1) @[IBase.scala 347:47]
         node _T_478 = bits(_T_477, 0, 0) @[IBase.scala 126:25]
         node _T_479 = eq(_T_478, UInt<1>("h0")) @[IBase.scala 126:29]
@@ -2604,9 +2604,9 @@ circuit CoreSoc :
         node _T_489 = mux(_T_488, _T_483, _T_487) @[Mux.scala 81:58]
         when _T_489 : @[IBase.scala 347:55]
         {
-          node _T_490 = add(now.reg_wky[rs1], imm) @[IBase.scala 348:31]
+          node _T_490 = add(now.reg[rs1], imm) @[IBase.scala 348:31]
           node _T_491 = tail(_T_490, 1) @[IBase.scala 348:31]
-          node _T_492 = bits(now.reg_wky[rs2], 15, 0) @[IBase.scala 348:56]
+          node _T_492 = bits(now.reg[rs2], 15, 0) @[IBase.scala 348:56]
           mem.write.valid <= UInt<1>("h1") @[LoadStore.scala 39:26]
           mem.write.addr <= _T_491 @[LoadStore.scala 40:26]
           mem.write.memWidth <= UInt<5>("h10") @[LoadStore.scala 41:26]
@@ -2614,21 +2614,21 @@ circuit CoreSoc :
         }
         else :
         {
-          node _mem_write_addr_T = add(now.reg_wky[rs1], imm) @[IBase.scala 350:40]
+          node _mem_write_addr_T = add(now.reg[rs1], imm) @[IBase.scala 350:40]
           node _mem_write_addr_T_1 = tail(_mem_write_addr_T, 1) @[IBase.scala 350:40]
           mem.write.addr <= _mem_write_addr_T_1 @[IBase.scala 350:24]
           exceptionVec[6] <= UInt<1>("h1") @[ExceptionSupport.scala 144:33]
           raiseExceptionIntr <= UInt<1>("h1") @[ExceptionSupport.scala 145:33]
       }
       }
-      node _T_493 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_493 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_494 = eq(UInt<14>("h2023"), _T_493) @[RVInsts.scala 12:39]
       when _T_494 : @[IBase.scala 354:20]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_5_T_2 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _imm_11_5_T_2 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         imm_11_5 <= _imm_11_5_T_2 @[BitTool.scala 31:14]
-        node _T_495 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_495 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_18 = bits(_T_495, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_18 @[BitTool.scala 31:14]
         node _T_496 = bits(_T_495, 19, 0) @[BitTool.scala 32:33]
@@ -2648,7 +2648,7 @@ circuit CoreSoc :
         node _imm_T_87 = mux(_imm_T_86, UInt<20>("hfffff"), UInt<20>("h0")) @[Bitwise.scala 77:12]
         node _imm_T_88 = cat(_imm_T_87, _imm_T_85) @[Cat.scala 33:92]
         imm <= _imm_T_88 @[CommonDecode.scala 49:127]
-        node _T_500 = add(now.reg_wky[rs1], imm) @[IBase.scala 356:47]
+        node _T_500 = add(now.reg[rs1], imm) @[IBase.scala 356:47]
         node _T_501 = tail(_T_500, 1) @[IBase.scala 356:47]
         node _T_502 = bits(_T_501, 0, 0) @[IBase.scala 126:25]
         node _T_503 = eq(_T_502, UInt<1>("h0")) @[IBase.scala 126:29]
@@ -2664,9 +2664,9 @@ circuit CoreSoc :
         node _T_513 = mux(_T_512, _T_507, _T_511) @[Mux.scala 81:58]
         when _T_513 : @[IBase.scala 356:55]
         {
-          node _T_514 = add(now.reg_wky[rs1], imm) @[IBase.scala 357:31]
+          node _T_514 = add(now.reg[rs1], imm) @[IBase.scala 357:31]
           node _T_515 = tail(_T_514, 1) @[IBase.scala 357:31]
-          node _T_516 = bits(now.reg_wky[rs2], 31, 0) @[IBase.scala 357:56]
+          node _T_516 = bits(now.reg[rs2], 31, 0) @[IBase.scala 357:56]
           mem.write.valid <= UInt<1>("h1") @[LoadStore.scala 39:26]
           mem.write.addr <= _T_515 @[LoadStore.scala 40:26]
           mem.write.memWidth <= UInt<6>("h20") @[LoadStore.scala 41:26]
@@ -2674,21 +2674,21 @@ circuit CoreSoc :
         }
         else :
         {
-          node _mem_write_addr_T_2 = add(now.reg_wky[rs1], imm) @[IBase.scala 359:40]
+          node _mem_write_addr_T_2 = add(now.reg[rs1], imm) @[IBase.scala 359:40]
           node _mem_write_addr_T_3 = tail(_mem_write_addr_T_2, 1) @[IBase.scala 359:40]
           mem.write.addr <= _mem_write_addr_T_3 @[IBase.scala 359:24]
           exceptionVec[6] <= UInt<1>("h1") @[ExceptionSupport.scala 144:33]
           raiseExceptionIntr <= UInt<1>("h1") @[ExceptionSupport.scala 145:33]
       }
       }
-      node _T_517 = and(inst_wky, UInt<32>("hffffffff")) @[RVInsts.scala 12:39]
+      node _T_517 = and(inst, UInt<32>("hffffffff")) @[RVInsts.scala 12:39]
       node _T_518 = eq(UInt<21>("h100073"), _T_517) @[RVInsts.scala 12:39]
       when _T_518 : @[IBase.scala 363:24]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_15 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_15 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_15 @[BitTool.scala 31:14]
-        node _T_519 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_519 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_34 = bits(_T_519, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_34 @[BitTool.scala 31:14]
         node _T_520 = bits(_T_519, 14, 0) @[BitTool.scala 32:33]
@@ -2707,14 +2707,14 @@ circuit CoreSoc :
         exceptionVec[3] <= UInt<1>("h1") @[ExceptionSupport.scala 144:33]
         raiseExceptionIntr <= UInt<1>("h1") @[ExceptionSupport.scala 145:33]
       }
-      node _T_523 = and(inst_wky, UInt<32>("hffffffff")) @[RVInsts.scala 12:39]
+      node _T_523 = and(inst, UInt<32>("hffffffff")) @[RVInsts.scala 12:39]
       node _T_524 = eq(UInt<7>("h73"), _T_523) @[RVInsts.scala 12:39]
       when _T_524 : @[IBase.scala 369:23]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_16 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_16 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_16 @[BitTool.scala 31:14]
-        node _T_525 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_525 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_35 = bits(_T_525, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_35 @[BitTool.scala 31:14]
         node _T_526 = bits(_T_525, 14, 0) @[BitTool.scala 32:33]
@@ -2755,14 +2755,14 @@ circuit CoreSoc :
       }
       }
       }
-      node _T_532 = and(inst_wky, UInt<15>("h707f")) @[RVInsts.scala 12:39]
+      node _T_532 = and(inst, UInt<15>("h707f")) @[RVInsts.scala 12:39]
       node _T_533 = eq(UInt<4>("hf"), _T_532) @[RVInsts.scala 12:39]
       when _T_533 : @[IBase.scala 378:23]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _imm_11_0_T_17 = bits(inst_wky, 31, 20) @[BitTool.scala 31:23]
+        node _imm_11_0_T_17 = bits(inst, 31, 20) @[BitTool.scala 31:23]
         imm_11_0 <= _imm_11_0_T_17 @[BitTool.scala 31:14]
-        node _T_534 = bits(inst_wky, 19, 0) @[BitTool.scala 32:33]
+        node _T_534 = bits(inst, 19, 0) @[BitTool.scala 32:33]
         node _rs1_T_36 = bits(_T_534, 19, 15) @[BitTool.scala 31:23]
         rs1 <= _rs1_T_36 @[BitTool.scala 31:14]
         node _T_535 = bits(_T_534, 14, 0) @[BitTool.scala 32:33]
@@ -2779,14 +2779,14 @@ circuit CoreSoc :
         node _imm_T_97 = cat(_imm_T_96, imm_11_0) @[Cat.scala 33:92]
         imm <= _imm_T_97 @[CommonDecode.scala 48:127]
       }
-      node _T_538 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_538 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_539 = eq(UInt<26>("h2000033"), _T_538) @[RVInsts.scala 12:39]
       when _T_539 : @[MExtension.scala 85:24]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_10 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_10 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_10 @[BitTool.scala 31:14]
-        node _T_540 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_540 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_19 = bits(_T_540, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_19 @[BitTool.scala 31:14]
         node _T_541 = bits(_T_540, 19, 0) @[BitTool.scala 32:33]
@@ -2800,18 +2800,18 @@ circuit CoreSoc :
         rd <= _rd_T_31 @[BitTool.scala 31:14]
         node _T_544 = bits(_T_543, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_544 @[BitTool.scala 35:16]
-        node _next_reg_T_80 = mul(now.reg_wky[rs1], now.reg_wky[rs2]) @[MExtension.scala 85:65]
+        node _next_reg_T_80 = mul(now.reg[rs1], now.reg[rs2]) @[MExtension.scala 85:65]
         node _next_reg_T_81 = bits(_next_reg_T_80, 31, 0) @[MExtension.scala 85:80]
-        next.reg_wky[rd] <= _next_reg_T_81 @[MExtension.scala 85:48]
+        next.reg[rd] <= _next_reg_T_81 @[MExtension.scala 85:48]
       }
-      node _T_545 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_545 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_546 = eq(UInt<26>("h2001033"), _T_545) @[RVInsts.scala 12:39]
       when _T_546 : @[MExtension.scala 86:24]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_11 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_11 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_11 @[BitTool.scala 31:14]
-        node _T_547 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_547 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_20 = bits(_T_547, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_20 @[BitTool.scala 31:14]
         node _T_548 = bits(_T_547, 19, 0) @[BitTool.scala 32:33]
@@ -2825,21 +2825,21 @@ circuit CoreSoc :
         rd <= _rd_T_32 @[BitTool.scala 31:14]
         node _T_551 = bits(_T_550, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_551 @[BitTool.scala 35:16]
-        node _next_reg_T_82 = asSInt(now.reg_wky[rs1]) @[MExtension.scala 86:65]
-        node _next_reg_T_83 = asSInt(now.reg_wky[rs2]) @[MExtension.scala 86:87]
+        node _next_reg_T_82 = asSInt(now.reg[rs1]) @[MExtension.scala 86:65]
+        node _next_reg_T_83 = asSInt(now.reg[rs2]) @[MExtension.scala 86:87]
         node _next_reg_T_84 = mul(_next_reg_T_82, _next_reg_T_83) @[MExtension.scala 86:72]
         node _next_reg_T_85 = asUInt(_next_reg_T_84) @[MExtension.scala 86:95]
         node _next_reg_T_86 = bits(_next_reg_T_85, 63, 32) @[MExtension.scala 86:101]
-        next.reg_wky[rd] <= _next_reg_T_86 @[MExtension.scala 86:48]
+        next.reg[rd] <= _next_reg_T_86 @[MExtension.scala 86:48]
       }
-      node _T_552 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_552 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_553 = eq(UInt<26>("h2002033"), _T_552) @[RVInsts.scala 12:39]
       when _T_553 : @[MExtension.scala 87:24]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_12 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_12 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_12 @[BitTool.scala 31:14]
-        node _T_554 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_554 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_21 = bits(_T_554, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_21 @[BitTool.scala 31:14]
         node _T_555 = bits(_T_554, 19, 0) @[BitTool.scala 32:33]
@@ -2853,23 +2853,23 @@ circuit CoreSoc :
         rd <= _rd_T_33 @[BitTool.scala 31:14]
         node _T_558 = bits(_T_557, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_558 @[BitTool.scala 35:16]
-        node _next_reg_T_87 = asSInt(now.reg_wky[rs1]) @[MExtension.scala 87:65]
-        node _next_reg_T_88 = cvt(now.reg_wky[rs2]) @[MExtension.scala 87:72]
+        node _next_reg_T_87 = asSInt(now.reg[rs1]) @[MExtension.scala 87:65]
+        node _next_reg_T_88 = cvt(now.reg[rs2]) @[MExtension.scala 87:72]
         node _next_reg_T_89 = mul(_next_reg_T_87, _next_reg_T_88) @[MExtension.scala 87:72]
         node _next_reg_T_90 = tail(_next_reg_T_89, 1) @[MExtension.scala 87:72]
         node _next_reg_T_91 = asSInt(_next_reg_T_90) @[MExtension.scala 87:72]
         node _next_reg_T_92 = asUInt(_next_reg_T_91) @[MExtension.scala 87:88]
         node _next_reg_T_93 = bits(_next_reg_T_92, 63, 32) @[MExtension.scala 87:94]
-        next.reg_wky[rd] <= _next_reg_T_93 @[MExtension.scala 87:48]
+        next.reg[rd] <= _next_reg_T_93 @[MExtension.scala 87:48]
       }
-      node _T_559 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_559 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_560 = eq(UInt<26>("h2003033"), _T_559) @[RVInsts.scala 12:39]
       when _T_560 : @[MExtension.scala 88:24]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_13 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_13 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_13 @[BitTool.scala 31:14]
-        node _T_561 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_561 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_22 = bits(_T_561, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_22 @[BitTool.scala 31:14]
         node _T_562 = bits(_T_561, 19, 0) @[BitTool.scala 32:33]
@@ -2883,18 +2883,18 @@ circuit CoreSoc :
         rd <= _rd_T_34 @[BitTool.scala 31:14]
         node _T_565 = bits(_T_564, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_565 @[BitTool.scala 35:16]
-        node _next_reg_T_94 = mul(now.reg_wky[rs1], now.reg_wky[rs2]) @[MExtension.scala 88:65]
+        node _next_reg_T_94 = mul(now.reg[rs1], now.reg[rs2]) @[MExtension.scala 88:65]
         node _next_reg_T_95 = bits(_next_reg_T_94, 63, 32) @[MExtension.scala 88:80]
-        next.reg_wky[rd] <= _next_reg_T_95 @[MExtension.scala 88:48]
+        next.reg[rd] <= _next_reg_T_95 @[MExtension.scala 88:48]
       }
-      node _T_566 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_566 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_567 = eq(UInt<26>("h2004033"), _T_566) @[RVInsts.scala 12:39]
       when _T_567 : @[MExtension.scala 91:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_14 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_14 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_14 @[BitTool.scala 31:14]
-        node _T_568 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_568 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_23 = bits(_T_568, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_23 @[BitTool.scala 31:14]
         node _T_569 = bits(_T_568, 19, 0) @[BitTool.scala 32:33]
@@ -2908,34 +2908,34 @@ circuit CoreSoc :
         rd <= _rd_T_35 @[BitTool.scala 31:14]
         node _T_572 = bits(_T_571, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_572 @[BitTool.scala 35:16]
-        node _next_reg_T_96 = asSInt(now.reg_wky[rs1]) @[MExtension.scala 49:16]
-        node _next_reg_T_97 = asSInt(now.reg_wky[rs2]) @[MExtension.scala 49:34]
+        node _next_reg_T_96 = asSInt(now.reg[rs1]) @[MExtension.scala 49:16]
+        node _next_reg_T_97 = asSInt(now.reg[rs2]) @[MExtension.scala 49:34]
         node _next_reg_T_98 = div(_next_reg_T_96, _next_reg_T_97) @[MExtension.scala 49:23]
         node _next_reg_T_99 = bits(_next_reg_T_98, 31, 0) @[MExtension.scala 49:41]
-        node _next_reg_T_100 = eq(now.reg_wky[rs2], UInt<32>("h0")) @[MExtension.scala 51:19]
+        node _next_reg_T_100 = eq(now.reg[rs2], UInt<32>("h0")) @[MExtension.scala 51:19]
         node _next_reg_T_101 = asUInt(asSInt(UInt<32>("hffffffff"))) @[MExtension.scala 51:99]
         node _next_reg_T_102 = asUInt(asSInt(UInt<32>("h80000000"))) @[MExtension.scala 52:45]
         node _next_reg_T_103 = sub(UInt<1>("h0"), _next_reg_T_102) @[MExtension.scala 52:22]
         node _next_reg_T_104 = tail(_next_reg_T_103, 1) @[MExtension.scala 52:22]
-        node _next_reg_T_105 = eq(now.reg_wky[rs1], _next_reg_T_104) @[MExtension.scala 52:18]
+        node _next_reg_T_105 = eq(now.reg[rs1], _next_reg_T_104) @[MExtension.scala 52:18]
         node _next_reg_T_106 = asUInt(asSInt(UInt<32>("hffffffff"))) @[MExtension.scala 52:78]
-        node _next_reg_T_107 = eq(now.reg_wky[rs2], _next_reg_T_106) @[MExtension.scala 52:64]
+        node _next_reg_T_107 = eq(now.reg[rs2], _next_reg_T_106) @[MExtension.scala 52:64]
         node _next_reg_T_108 = and(_next_reg_T_105, _next_reg_T_107) @[MExtension.scala 52:52]
         node _next_reg_T_109 = asUInt(asSInt(UInt<32>("h80000000"))) @[MExtension.scala 52:112]
         node _next_reg_T_110 = sub(UInt<1>("h0"), _next_reg_T_109) @[MExtension.scala 52:89]
         node _next_reg_T_111 = tail(_next_reg_T_110, 1) @[MExtension.scala 52:89]
         node _next_reg_T_112 = mux(_next_reg_T_108, _next_reg_T_111, _next_reg_T_99) @[Mux.scala 101:16]
         node _next_reg_T_113 = mux(_next_reg_T_100, _next_reg_T_101, _next_reg_T_112) @[Mux.scala 101:16]
-        next.reg_wky[rd] <= _next_reg_T_113 @[MExtension.scala 91:46]
+        next.reg[rd] <= _next_reg_T_113 @[MExtension.scala 91:46]
       }
-      node _T_573 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_573 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_574 = eq(UInt<26>("h2005033"), _T_573) @[RVInsts.scala 12:39]
       when _T_574 : @[MExtension.scala 92:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_15 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_15 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_15 @[BitTool.scala 31:14]
-        node _T_575 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_575 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_24 = bits(_T_575, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_24 @[BitTool.scala 31:14]
         node _T_576 = bits(_T_575, 19, 0) @[BitTool.scala 32:33]
@@ -2949,20 +2949,20 @@ circuit CoreSoc :
         rd <= _rd_T_36 @[BitTool.scala 31:14]
         node _T_579 = bits(_T_578, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_579 @[BitTool.scala 35:16]
-        node _next_reg_T_114 = div(now.reg_wky[rs1], now.reg_wky[rs2]) @[MExtension.scala 58:15]
-        node _next_reg_T_115 = eq(now.reg_wky[rs2], UInt<32>("h0")) @[MExtension.scala 60:19]
+        node _next_reg_T_114 = div(now.reg[rs1], now.reg[rs2]) @[MExtension.scala 58:15]
+        node _next_reg_T_115 = eq(now.reg[rs2], UInt<32>("h0")) @[MExtension.scala 60:19]
         node _next_reg_T_116 = mux(UInt<1>("h1"), UInt<32>("hffffffff"), UInt<32>("h0")) @[Bitwise.scala 77:12]
         node _next_reg_T_117 = mux(_next_reg_T_115, _next_reg_T_116, _next_reg_T_114) @[Mux.scala 101:16]
-        next.reg_wky[rd] <= _next_reg_T_117 @[MExtension.scala 92:46]
+        next.reg[rd] <= _next_reg_T_117 @[MExtension.scala 92:46]
       }
-      node _T_580 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_580 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_581 = eq(UInt<26>("h2006033"), _T_580) @[RVInsts.scala 12:39]
       when _T_581 : @[MExtension.scala 93:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_16 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_16 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_16 @[BitTool.scala 31:14]
-        node _T_582 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_582 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_25 = bits(_T_582, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_25 @[BitTool.scala 31:14]
         node _T_583 = bits(_T_582, 19, 0) @[BitTool.scala 32:33]
@@ -2976,30 +2976,30 @@ circuit CoreSoc :
         rd <= _rd_T_37 @[BitTool.scala 31:14]
         node _T_586 = bits(_T_585, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_586 @[BitTool.scala 35:16]
-        node _next_reg_T_118 = asSInt(now.reg_wky[rs1]) @[MExtension.scala 66:16]
-        node _next_reg_T_119 = asSInt(now.reg_wky[rs2]) @[MExtension.scala 66:34]
+        node _next_reg_T_118 = asSInt(now.reg[rs1]) @[MExtension.scala 66:16]
+        node _next_reg_T_119 = asSInt(now.reg[rs2]) @[MExtension.scala 66:34]
         node _next_reg_T_120 = rem(_next_reg_T_118, _next_reg_T_119) @[MExtension.scala 66:23]
         node _next_reg_T_121 = asUInt(_next_reg_T_120) @[MExtension.scala 66:42]
-        node _next_reg_T_122 = eq(now.reg_wky[rs2], UInt<32>("h0")) @[MExtension.scala 68:19]
+        node _next_reg_T_122 = eq(now.reg[rs2], UInt<32>("h0")) @[MExtension.scala 68:19]
         node _next_reg_T_123 = asUInt(asSInt(UInt<32>("h80000000"))) @[MExtension.scala 69:45]
         node _next_reg_T_124 = sub(UInt<1>("h0"), _next_reg_T_123) @[MExtension.scala 69:22]
         node _next_reg_T_125 = tail(_next_reg_T_124, 1) @[MExtension.scala 69:22]
-        node _next_reg_T_126 = eq(now.reg_wky[rs1], _next_reg_T_125) @[MExtension.scala 69:18]
+        node _next_reg_T_126 = eq(now.reg[rs1], _next_reg_T_125) @[MExtension.scala 69:18]
         node _next_reg_T_127 = asUInt(asSInt(UInt<32>("hffffffff"))) @[MExtension.scala 69:78]
-        node _next_reg_T_128 = eq(now.reg_wky[rs2], _next_reg_T_127) @[MExtension.scala 69:64]
+        node _next_reg_T_128 = eq(now.reg[rs2], _next_reg_T_127) @[MExtension.scala 69:64]
         node _next_reg_T_129 = and(_next_reg_T_126, _next_reg_T_128) @[MExtension.scala 69:52]
         node _next_reg_T_130 = mux(_next_reg_T_129, UInt<32>("h0"), _next_reg_T_121) @[Mux.scala 101:16]
-        node _next_reg_T_131 = mux(_next_reg_T_122, now.reg_wky[rs1], _next_reg_T_130) @[Mux.scala 101:16]
-        next.reg_wky[rd] <= _next_reg_T_131 @[MExtension.scala 93:46]
+        node _next_reg_T_131 = mux(_next_reg_T_122, now.reg[rs1], _next_reg_T_130) @[Mux.scala 101:16]
+        next.reg[rd] <= _next_reg_T_131 @[MExtension.scala 93:46]
       }
-      node _T_587 = and(inst_wky, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
+      node _T_587 = and(inst, UInt<32>("hfe00707f")) @[RVInsts.scala 12:39]
       node _T_588 = eq(UInt<26>("h2007033"), _T_587) @[RVInsts.scala 12:39]
       when _T_588 : @[MExtension.scala 94:22]
       {
         illegalInstruction <= UInt<1>("h0") @[ExceptionSupport.scala 128:24]
-        node _funct7_T_17 = bits(inst_wky, 31, 25) @[BitTool.scala 31:23]
+        node _funct7_T_17 = bits(inst, 31, 25) @[BitTool.scala 31:23]
         funct7 <= _funct7_T_17 @[BitTool.scala 31:14]
-        node _T_589 = bits(inst_wky, 24, 0) @[BitTool.scala 32:33]
+        node _T_589 = bits(inst, 24, 0) @[BitTool.scala 32:33]
         node _rs2_T_26 = bits(_T_589, 24, 20) @[BitTool.scala 31:23]
         rs2 <= _rs2_T_26 @[BitTool.scala 31:14]
         node _T_590 = bits(_T_589, 19, 0) @[BitTool.scala 32:33]
@@ -3013,12 +3013,12 @@ circuit CoreSoc :
         rd <= _rd_T_38 @[BitTool.scala 31:14]
         node _T_593 = bits(_T_592, 6, 0) @[BitTool.scala 32:33]
         opcode <= _T_593 @[BitTool.scala 35:16]
-        node _next_reg_T_132 = rem(now.reg_wky[rs1], now.reg_wky[rs2]) @[MExtension.scala 75:15]
-        node _next_reg_T_133 = eq(now.reg_wky[rs2], UInt<32>("h0")) @[MExtension.scala 77:19]
-        node _next_reg_T_134 = mux(_next_reg_T_133, now.reg_wky[rs1], _next_reg_T_132) @[Mux.scala 101:16]
-        next.reg_wky[rd] <= _next_reg_T_134 @[MExtension.scala 94:46]
+        node _next_reg_T_132 = rem(now.reg[rs1], now.reg[rs2]) @[MExtension.scala 75:15]
+        node _next_reg_T_133 = eq(now.reg[rs2], UInt<32>("h0")) @[MExtension.scala 77:19]
+        node _next_reg_T_134 = mux(_next_reg_T_133, now.reg[rs1], _next_reg_T_132) @[Mux.scala 101:16]
+        next.reg[rd] <= _next_reg_T_134 @[MExtension.scala 94:46]
       }
-      next.reg_wky[0] <= UInt<1>("h0") @[RiscvCore.scala 133:17]
+      next.reg[0] <= UInt<1>("h0") @[RiscvCore.scala 133:17]
       node _T_594 = eq(global_data.setpc, UInt<1>("h0")) @[RiscvCore.scala 135:10]
       when _T_594 : @[RiscvCore.scala 135:30]
       {
@@ -3036,7 +3036,7 @@ circuit CoreSoc :
         event.valid <= UInt<1>("h1") @[ExceptionSupport.scala 137:19]
         event.cause <= exceptionNO @[ExceptionSupport.scala 150:25]
         event.exceptionPC <= now.pc @[ExceptionSupport.scala 151:25]
-        node _event_exceptionInst_T = bits(inst_wky, 31, 0) @[ExceptionSupport.scala 152:32]
+        node _event_exceptionInst_T = bits(inst, 31, 0) @[ExceptionSupport.scala 152:32]
         event.exceptionInst <= _event_exceptionInst_T @[ExceptionSupport.scala 152:25]
         node _delegS_T = dshr(now.csr.medeleg, exceptionNO) @[ExceptionSupport.scala 155:24]
         node _delegS_T_1 = bits(_delegS_T, 0, 0) @[ExceptionSupport.scala 155:24]
@@ -3179,16 +3179,16 @@ circuit CoreSoc :
             node _T_596 = eq(UInt<2>("h2"), exceptionNO) @[ExceptionSupport.scala 263:29]
             when _T_596 : @[ExceptionSupport.scala 263:29]
             {
-              node _T_597 = bits(inst_wky, 1, 0) @[ExceptionSupport.scala 271:20]
+              node _T_597 = bits(inst, 1, 0) @[ExceptionSupport.scala 271:20]
               node _T_598 = neq(_T_597, UInt<2>("h3")) @[ExceptionSupport.scala 271:27]
               when _T_598 : @[ExceptionSupport.scala 271:45]
               {
-                node _next_csr_stval_T = bits(inst_wky, 15, 0) @[ExceptionSupport.scala 271:69]
+                node _next_csr_stval_T = bits(inst, 15, 0) @[ExceptionSupport.scala 271:69]
                 next.csr.stval <= _next_csr_stval_T @[ExceptionSupport.scala 271:62]
               }
               else :
               {
-                node _next_csr_stval_T_1 = bits(inst_wky, 31, 0) @[ExceptionSupport.scala 272:48]
+                node _next_csr_stval_T_1 = bits(inst, 31, 0) @[ExceptionSupport.scala 272:48]
                 next.csr.stval <= _next_csr_stval_T_1 @[ExceptionSupport.scala 272:41]
             }
             }
@@ -3197,16 +3197,16 @@ circuit CoreSoc :
               node _T_599 = eq(UInt<1>("h1"), exceptionNO) @[ExceptionSupport.scala 263:29]
               when _T_599 : @[ExceptionSupport.scala 263:29]
               {
-                node _T_600 = bits(inst_wky, 1, 0) @[ExceptionSupport.scala 275:20]
+                node _T_600 = bits(inst, 1, 0) @[ExceptionSupport.scala 275:20]
                 node _T_601 = neq(_T_600, UInt<2>("h3")) @[ExceptionSupport.scala 275:27]
                 when _T_601 : @[ExceptionSupport.scala 275:45]
                 {
-                  node _next_csr_stval_T_2 = bits(inst_wky, 15, 0) @[ExceptionSupport.scala 275:69]
+                  node _next_csr_stval_T_2 = bits(inst, 15, 0) @[ExceptionSupport.scala 275:69]
                   next.csr.stval <= _next_csr_stval_T_2 @[ExceptionSupport.scala 275:62]
                 }
                 else :
                 {
-                  node _next_csr_stval_T_3 = bits(inst_wky, 31, 0) @[ExceptionSupport.scala 276:48]
+                  node _next_csr_stval_T_3 = bits(inst, 31, 0) @[ExceptionSupport.scala 276:48]
                   next.csr.stval <= _next_csr_stval_T_3 @[ExceptionSupport.scala 276:41]
               }
               }
@@ -3215,16 +3215,16 @@ circuit CoreSoc :
                 node _T_602 = eq(UInt<2>("h3"), exceptionNO) @[ExceptionSupport.scala 263:29]
                 when _T_602 : @[ExceptionSupport.scala 263:29]
                 {
-                  node _T_603 = bits(inst_wky, 1, 0) @[ExceptionSupport.scala 280:20]
+                  node _T_603 = bits(inst, 1, 0) @[ExceptionSupport.scala 280:20]
                   node _T_604 = neq(_T_603, UInt<2>("h3")) @[ExceptionSupport.scala 280:27]
                   when _T_604 : @[ExceptionSupport.scala 280:45]
                   {
-                    node _next_csr_stval_T_4 = bits(inst_wky, 15, 0) @[ExceptionSupport.scala 280:69]
+                    node _next_csr_stval_T_4 = bits(inst, 15, 0) @[ExceptionSupport.scala 280:69]
                     next.csr.stval <= _next_csr_stval_T_4 @[ExceptionSupport.scala 280:62]
                   }
                   else :
                   {
-                    node _next_csr_stval_T_5 = bits(inst_wky, 31, 0) @[ExceptionSupport.scala 281:48]
+                    node _next_csr_stval_T_5 = bits(inst, 31, 0) @[ExceptionSupport.scala 281:48]
                     next.csr.stval <= _next_csr_stval_T_5 @[ExceptionSupport.scala 281:41]
                 }
                 }
@@ -3345,16 +3345,16 @@ circuit CoreSoc :
               node _T_615 = eq(UInt<1>("h1"), exceptionNO) @[ExceptionSupport.scala 196:29]
               when _T_615 : @[ExceptionSupport.scala 196:29]
               {
-                node _T_616 = bits(inst_wky, 1, 0) @[ExceptionSupport.scala 204:20]
+                node _T_616 = bits(inst, 1, 0) @[ExceptionSupport.scala 204:20]
                 node _T_617 = neq(_T_616, UInt<2>("h3")) @[ExceptionSupport.scala 204:27]
                 when _T_617 : @[ExceptionSupport.scala 204:45]
                 {
-                  node _next_csr_mtval_T_18 = bits(inst_wky, 15, 0) @[ExceptionSupport.scala 204:69]
+                  node _next_csr_mtval_T_18 = bits(inst, 15, 0) @[ExceptionSupport.scala 204:69]
                   next.csr.mtval <= _next_csr_mtval_T_18 @[ExceptionSupport.scala 204:62]
                 }
                 else :
                 {
-                  node _next_csr_mtval_T_19 = bits(inst_wky, 31, 0) @[ExceptionSupport.scala 205:48]
+                  node _next_csr_mtval_T_19 = bits(inst, 31, 0) @[ExceptionSupport.scala 205:48]
                   next.csr.mtval <= _next_csr_mtval_T_19 @[ExceptionSupport.scala 205:41]
               }
               }
@@ -3482,10 +3482,10 @@ circuit CoreSoc :
 
   module RiscvCore :
     input clock : Clock
-    input reset_wky: Reset
-    output io : { flip inst_wky : UInt<32>, flip valid : UInt<1>, iFetchpc : UInt<32>, mem : { read : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, flip data : UInt<32>}, write : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}}, now : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, next : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, event : { valid : UInt<1>, intrNO : UInt<32>, cause : UInt<32>, exceptionPC : UInt<32>, exceptionInst : UInt<32>}}
+    input reset: Reset
+    output io : { flip inst : UInt<32>, flip valid : UInt<1>, iFetchpc : UInt<32>, mem : { read : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, flip data : UInt<32>}, write : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}}, now : { reg : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, next : { reg : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, event : { valid : UInt<1>, intrNO : UInt<32>, cause : UInt<32>, exceptionPC : UInt<32>, exceptionInst : UInt<32>}}
 
-    wire state_state : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}} @[RiscvCore.scala 73:21]
+    wire state_state : { reg : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}} @[RiscvCore.scala 73:21]
     wire state_initval : UInt<32>[32] @[ArbitraryGenerater.scala 10:23]
     state_initval[0] is invalid @[ArbitraryGenerater.scala 11:13]
     state_initval[1] is invalid @[ArbitraryGenerater.scala 11:13]
@@ -3519,38 +3519,38 @@ circuit CoreSoc :
     state_initval[29] is invalid @[ArbitraryGenerater.scala 11:13]
     state_initval[30] is invalid @[ArbitraryGenerater.scala 11:13]
     state_initval[31] is invalid @[ArbitraryGenerater.scala 11:13]
-    state_state.reg_wky[0] <= state_initval[0] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[1] <= state_initval[1] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[2] <= state_initval[2] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[3] <= state_initval[3] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[4] <= state_initval[4] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[5] <= state_initval[5] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[6] <= state_initval[6] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[7] <= state_initval[7] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[8] <= state_initval[8] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[9] <= state_initval[9] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[10] <= state_initval[10] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[11] <= state_initval[11] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[12] <= state_initval[12] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[13] <= state_initval[13] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[14] <= state_initval[14] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[15] <= state_initval[15] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[16] <= state_initval[16] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[17] <= state_initval[17] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[18] <= state_initval[18] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[19] <= state_initval[19] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[20] <= state_initval[20] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[21] <= state_initval[21] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[22] <= state_initval[22] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[23] <= state_initval[23] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[24] <= state_initval[24] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[25] <= state_initval[25] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[26] <= state_initval[26] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[27] <= state_initval[27] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[28] <= state_initval[28] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[29] <= state_initval[29] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[30] <= state_initval[30] @[RiscvCore.scala 75:15]
-    state_state.reg_wky[31] <= state_initval[31] @[RiscvCore.scala 75:15]
+    state_state.reg[0] <= state_initval[0] @[RiscvCore.scala 75:15]
+    state_state.reg[1] <= state_initval[1] @[RiscvCore.scala 75:15]
+    state_state.reg[2] <= state_initval[2] @[RiscvCore.scala 75:15]
+    state_state.reg[3] <= state_initval[3] @[RiscvCore.scala 75:15]
+    state_state.reg[4] <= state_initval[4] @[RiscvCore.scala 75:15]
+    state_state.reg[5] <= state_initval[5] @[RiscvCore.scala 75:15]
+    state_state.reg[6] <= state_initval[6] @[RiscvCore.scala 75:15]
+    state_state.reg[7] <= state_initval[7] @[RiscvCore.scala 75:15]
+    state_state.reg[8] <= state_initval[8] @[RiscvCore.scala 75:15]
+    state_state.reg[9] <= state_initval[9] @[RiscvCore.scala 75:15]
+    state_state.reg[10] <= state_initval[10] @[RiscvCore.scala 75:15]
+    state_state.reg[11] <= state_initval[11] @[RiscvCore.scala 75:15]
+    state_state.reg[12] <= state_initval[12] @[RiscvCore.scala 75:15]
+    state_state.reg[13] <= state_initval[13] @[RiscvCore.scala 75:15]
+    state_state.reg[14] <= state_initval[14] @[RiscvCore.scala 75:15]
+    state_state.reg[15] <= state_initval[15] @[RiscvCore.scala 75:15]
+    state_state.reg[16] <= state_initval[16] @[RiscvCore.scala 75:15]
+    state_state.reg[17] <= state_initval[17] @[RiscvCore.scala 75:15]
+    state_state.reg[18] <= state_initval[18] @[RiscvCore.scala 75:15]
+    state_state.reg[19] <= state_initval[19] @[RiscvCore.scala 75:15]
+    state_state.reg[20] <= state_initval[20] @[RiscvCore.scala 75:15]
+    state_state.reg[21] <= state_initval[21] @[RiscvCore.scala 75:15]
+    state_state.reg[22] <= state_initval[22] @[RiscvCore.scala 75:15]
+    state_state.reg[23] <= state_initval[23] @[RiscvCore.scala 75:15]
+    state_state.reg[24] <= state_initval[24] @[RiscvCore.scala 75:15]
+    state_state.reg[25] <= state_initval[25] @[RiscvCore.scala 75:15]
+    state_state.reg[26] <= state_initval[26] @[RiscvCore.scala 75:15]
+    state_state.reg[27] <= state_initval[27] @[RiscvCore.scala 75:15]
+    state_state.reg[28] <= state_initval[28] @[RiscvCore.scala 75:15]
+    state_state.reg[29] <= state_initval[29] @[RiscvCore.scala 75:15]
+    state_state.reg[30] <= state_initval[30] @[RiscvCore.scala 75:15]
+    state_state.reg[31] <= state_initval[31] @[RiscvCore.scala 75:15]
     state_state.pc <= UInt<32>("h200") @[RiscvCore.scala 79:15]
     wire state_state_csr_csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>} @[CSR.scala 330:19]
     node _state_state_csr_misaInitVal_T = shl(UInt<1>("h1"), 30) @[CSR.scala 335:25]
@@ -3644,12 +3644,12 @@ circuit CoreSoc :
     wire state_state_internal_internal : { privilegeMode : UInt<2>} @[RiscvCore.scala 56:24]
     state_state_internal_internal.privilegeMode <= UInt<2>("h3") @[RiscvCore.scala 57:28]
     state_state.internal <= state_state_internal_internal @[RiscvCore.scala 82:20]
-    reg state : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, clock with :
-      reset => (reset_wky, state_state) @[RiscvCore.scala 172:22]
+    reg state : { reg : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, clock with :
+      reset => (reset, state_state) @[RiscvCore.scala 172:22]
     inst trans of RiscvTrans @[RiscvCore.scala 173:21]
     trans.clock <= clock
-    trans.reset_wky <= reset_wky
-    trans.io.inst_wky <= io.inst_wky @[RiscvCore.scala 175:18]
+    trans.reset <= reset
+    trans.io.inst <= io.inst @[RiscvCore.scala 175:18]
     trans.io.valid <= io.valid @[RiscvCore.scala 176:18]
     io.mem.write <= trans.io.mem.write @[RiscvCore.scala 177:16]
     trans.io.mem.read.data <= io.mem.read.data @[RiscvCore.scala 177:16]
@@ -3694,38 +3694,38 @@ circuit CoreSoc :
     trans.io.now.csr.mvendorid <= state.csr.mvendorid @[RiscvCore.scala 179:16]
     trans.io.now.csr.misa <= state.csr.misa @[RiscvCore.scala 179:16]
     trans.io.now.pc <= state.pc @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[0] <= state.reg_wky[0] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[1] <= state.reg_wky[1] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[2] <= state.reg_wky[2] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[3] <= state.reg_wky[3] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[4] <= state.reg_wky[4] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[5] <= state.reg_wky[5] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[6] <= state.reg_wky[6] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[7] <= state.reg_wky[7] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[8] <= state.reg_wky[8] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[9] <= state.reg_wky[9] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[10] <= state.reg_wky[10] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[11] <= state.reg_wky[11] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[12] <= state.reg_wky[12] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[13] <= state.reg_wky[13] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[14] <= state.reg_wky[14] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[15] <= state.reg_wky[15] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[16] <= state.reg_wky[16] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[17] <= state.reg_wky[17] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[18] <= state.reg_wky[18] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[19] <= state.reg_wky[19] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[20] <= state.reg_wky[20] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[21] <= state.reg_wky[21] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[22] <= state.reg_wky[22] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[23] <= state.reg_wky[23] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[24] <= state.reg_wky[24] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[25] <= state.reg_wky[25] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[26] <= state.reg_wky[26] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[27] <= state.reg_wky[27] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[28] <= state.reg_wky[28] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[29] <= state.reg_wky[29] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[30] <= state.reg_wky[30] @[RiscvCore.scala 179:16]
-    trans.io.now.reg_wky[31] <= state.reg_wky[31] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[0] <= state.reg[0] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[1] <= state.reg[1] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[2] <= state.reg[2] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[3] <= state.reg[3] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[4] <= state.reg[4] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[5] <= state.reg[5] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[6] <= state.reg[6] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[7] <= state.reg[7] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[8] <= state.reg[8] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[9] <= state.reg[9] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[10] <= state.reg[10] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[11] <= state.reg[11] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[12] <= state.reg[12] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[13] <= state.reg[13] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[14] <= state.reg[14] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[15] <= state.reg[15] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[16] <= state.reg[16] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[17] <= state.reg[17] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[18] <= state.reg[18] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[19] <= state.reg[19] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[20] <= state.reg[20] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[21] <= state.reg[21] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[22] <= state.reg[22] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[23] <= state.reg[23] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[24] <= state.reg[24] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[25] <= state.reg[25] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[26] <= state.reg[26] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[27] <= state.reg[27] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[28] <= state.reg[28] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[29] <= state.reg[29] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[30] <= state.reg[30] @[RiscvCore.scala 179:16]
+    trans.io.now.reg[31] <= state.reg[31] @[RiscvCore.scala 179:16]
     state <= trans.io.next @[RiscvCore.scala 180:16]
     io.now <= state @[RiscvCore.scala 182:15]
     io.next <= trans.io.next @[RiscvCore.scala 183:15]
@@ -3734,16 +3734,16 @@ circuit CoreSoc :
 
   module CheckerWithResult :
     input clock : Clock
-    input reset_wky: Reset
-    output io : { flip instCommit : { valid : UInt<1>, inst_wky : UInt<32>, pc : UInt<32>}, flip result : { reg_wky : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, flip mem : { read : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}, write : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}}, flip event : { valid : UInt<1>, intrNO : UInt<32>, cause : UInt<32>, exceptionPC : UInt<32>, exceptionInst : UInt<32>}}
+    input reset: Reset
+    output io : { flip instCommit : { valid : UInt<1>, inst : UInt<32>, pc : UInt<32>}, flip result : { reg : UInt<32>[32], pc : UInt<32>, csr : { misa : UInt<32>, mvendorid : UInt<32>, marchid : UInt<32>, mimpid : UInt<32>, mhartid : UInt<32>, mstatus : UInt<32>, mstatush : UInt<32>, mscratch : UInt<32>, mtvec : UInt<32>, mcounteren : UInt<32>, medeleg : UInt<32>, mideleg : UInt<32>, mip : UInt<32>, mie : UInt<32>, mepc : UInt<32>, mcause : UInt<32>, mtval : UInt<32>, cycle : UInt<32>, scounteren : UInt<32>, scause : UInt<32>, stvec : UInt<32>, sepc : UInt<32>, stval : UInt<32>, sscratch : UInt<32>, satp : UInt<32>, pmpcfg0 : UInt<32>, pmpcfg1 : UInt<32>, pmpcfg2 : UInt<32>, pmpcfg3 : UInt<32>, pmpaddr0 : UInt<32>, pmpaddr1 : UInt<32>, pmpaddr2 : UInt<32>, pmpaddr3 : UInt<32>, MXLEN : UInt<8>, IALIGN : UInt<8>, ILEN : UInt<8>}, internal : { privilegeMode : UInt<2>}}, flip mem : { read : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}, write : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}}, flip event : { valid : UInt<1>, intrNO : UInt<32>, cause : UInt<32>, exceptionPC : UInt<32>, exceptionInst : UInt<32>}}
 
     inst specCore of RiscvCore @[Checker.scala 47:24]
     specCore.clock <= clock
-    specCore.reset_wky <= reset_wky
+    specCore.reset <= reset
     specCore.io.valid <= io.instCommit.valid @[Checker.scala 48:21]
-    specCore.io.inst_wky <= io.instCommit.inst_wky @[Checker.scala 49:21]
+    specCore.io.inst <= io.instCommit.inst @[Checker.scala 49:21]
     node _T = eq(io.mem.read.valid, specCore.io.mem.read.valid) @[Checker.scala 53:46]
-    node _T_1 = asUInt(reset_wky) @[Checker.scala 53:13]
+    node _T_1 = asUInt(reset) @[Checker.scala 53:13]
     node _T_2 = eq(_T_1, UInt<1>("h0")) @[Checker.scala 53:13]
     when _T_2 : @[Checker.scala 53:13]
     {
@@ -3756,7 +3756,7 @@ circuit CoreSoc :
     when _T_4 : @[Checker.scala 54:84]
     {
       node _T_5 = eq(io.mem.read.addr, specCore.io.mem.read.addr) @[Checker.scala 55:47]
-      node _T_6 = asUInt(reset_wky) @[Checker.scala 55:15]
+      node _T_6 = asUInt(reset) @[Checker.scala 55:15]
       node _T_7 = eq(_T_6, UInt<1>("h0")) @[Checker.scala 55:15]
       when _T_7 : @[Checker.scala 55:15]
       {
@@ -3766,7 +3766,7 @@ circuit CoreSoc :
         }
       }
       node _T_9 = eq(io.mem.read.memWidth, specCore.io.mem.read.memWidth) @[Checker.scala 56:51]
-      node _T_10 = asUInt(reset_wky) @[Checker.scala 56:15]
+      node _T_10 = asUInt(reset) @[Checker.scala 56:15]
       node _T_11 = eq(_T_10, UInt<1>("h0")) @[Checker.scala 56:15]
       when _T_11 : @[Checker.scala 56:15]
       {
@@ -3777,7 +3777,7 @@ circuit CoreSoc :
     }
     }
     node _T_13 = eq(io.mem.write.valid, specCore.io.mem.write.valid) @[Checker.scala 58:47]
-    node _T_14 = asUInt(reset_wky) @[Checker.scala 58:13]
+    node _T_14 = asUInt(reset) @[Checker.scala 58:13]
     node _T_15 = eq(_T_14, UInt<1>("h0")) @[Checker.scala 58:13]
     when _T_15 : @[Checker.scala 58:13]
     {
@@ -3790,7 +3790,7 @@ circuit CoreSoc :
     when _T_17 : @[Checker.scala 59:86]
     {
       node _T_18 = eq(io.mem.write.addr, specCore.io.mem.write.addr) @[Checker.scala 60:48]
-      node _T_19 = asUInt(reset_wky) @[Checker.scala 60:15]
+      node _T_19 = asUInt(reset) @[Checker.scala 60:15]
       node _T_20 = eq(_T_19, UInt<1>("h0")) @[Checker.scala 60:15]
       when _T_20 : @[Checker.scala 60:15]
       {
@@ -3800,7 +3800,7 @@ circuit CoreSoc :
         }
       }
       node _T_22 = eq(io.mem.write.data, specCore.io.mem.write.data) @[Checker.scala 61:48]
-      node _T_23 = asUInt(reset_wky) @[Checker.scala 61:15]
+      node _T_23 = asUInt(reset) @[Checker.scala 61:15]
       node _T_24 = eq(_T_23, UInt<1>("h0")) @[Checker.scala 61:15]
       when _T_24 : @[Checker.scala 61:15]
       {
@@ -3810,7 +3810,7 @@ circuit CoreSoc :
         }
       }
       node _T_26 = eq(io.mem.write.memWidth, specCore.io.mem.write.memWidth) @[Checker.scala 62:52]
-      node _T_27 = asUInt(reset_wky) @[Checker.scala 62:15]
+      node _T_27 = asUInt(reset) @[Checker.scala 62:15]
       node _T_28 = eq(_T_27, UInt<1>("h0")) @[Checker.scala 62:15]
       when _T_28 : @[Checker.scala 62:15]
       {
@@ -3823,8 +3823,8 @@ circuit CoreSoc :
     specCore.io.mem.read.data <= io.mem.read.data @[Checker.scala 64:33]
     when io.instCommit.valid : @[Checker.scala 69:39]
     {
-      node _T_30 = eq(io.result.reg_wky[UInt<1>("h0")], specCore.io.next.reg_wky[UInt<1>("h0")]) @[Checker.scala 72:43]
-      node _T_31 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_30 = eq(io.result.reg[UInt<1>("h0")], specCore.io.next.reg[UInt<1>("h0")]) @[Checker.scala 72:43]
+      node _T_31 = asUInt(reset) @[Checker.scala 72:13]
       node _T_32 = eq(_T_31, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_32 : @[Checker.scala 72:13]
       {
@@ -3833,8 +3833,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_34 = eq(io.result.reg_wky[UInt<1>("h1")], specCore.io.next.reg_wky[UInt<1>("h1")]) @[Checker.scala 72:43]
-      node _T_35 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_34 = eq(io.result.reg[UInt<1>("h1")], specCore.io.next.reg[UInt<1>("h1")]) @[Checker.scala 72:43]
+      node _T_35 = asUInt(reset) @[Checker.scala 72:13]
       node _T_36 = eq(_T_35, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_36 : @[Checker.scala 72:13]
       {
@@ -3843,8 +3843,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_38 = eq(io.result.reg_wky[UInt<2>("h2")], specCore.io.next.reg_wky[UInt<2>("h2")]) @[Checker.scala 72:43]
-      node _T_39 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_38 = eq(io.result.reg[UInt<2>("h2")], specCore.io.next.reg[UInt<2>("h2")]) @[Checker.scala 72:43]
+      node _T_39 = asUInt(reset) @[Checker.scala 72:13]
       node _T_40 = eq(_T_39, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_40 : @[Checker.scala 72:13]
       {
@@ -3853,8 +3853,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_42 = eq(io.result.reg_wky[UInt<2>("h3")], specCore.io.next.reg_wky[UInt<2>("h3")]) @[Checker.scala 72:43]
-      node _T_43 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_42 = eq(io.result.reg[UInt<2>("h3")], specCore.io.next.reg[UInt<2>("h3")]) @[Checker.scala 72:43]
+      node _T_43 = asUInt(reset) @[Checker.scala 72:13]
       node _T_44 = eq(_T_43, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_44 : @[Checker.scala 72:13]
       {
@@ -3863,8 +3863,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_46 = eq(io.result.reg_wky[UInt<3>("h4")], specCore.io.next.reg_wky[UInt<3>("h4")]) @[Checker.scala 72:43]
-      node _T_47 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_46 = eq(io.result.reg[UInt<3>("h4")], specCore.io.next.reg[UInt<3>("h4")]) @[Checker.scala 72:43]
+      node _T_47 = asUInt(reset) @[Checker.scala 72:13]
       node _T_48 = eq(_T_47, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_48 : @[Checker.scala 72:13]
       {
@@ -3873,8 +3873,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_50 = eq(io.result.reg_wky[UInt<3>("h5")], specCore.io.next.reg_wky[UInt<3>("h5")]) @[Checker.scala 72:43]
-      node _T_51 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_50 = eq(io.result.reg[UInt<3>("h5")], specCore.io.next.reg[UInt<3>("h5")]) @[Checker.scala 72:43]
+      node _T_51 = asUInt(reset) @[Checker.scala 72:13]
       node _T_52 = eq(_T_51, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_52 : @[Checker.scala 72:13]
       {
@@ -3883,8 +3883,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_54 = eq(io.result.reg_wky[UInt<3>("h6")], specCore.io.next.reg_wky[UInt<3>("h6")]) @[Checker.scala 72:43]
-      node _T_55 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_54 = eq(io.result.reg[UInt<3>("h6")], specCore.io.next.reg[UInt<3>("h6")]) @[Checker.scala 72:43]
+      node _T_55 = asUInt(reset) @[Checker.scala 72:13]
       node _T_56 = eq(_T_55, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_56 : @[Checker.scala 72:13]
       {
@@ -3893,8 +3893,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_58 = eq(io.result.reg_wky[UInt<3>("h7")], specCore.io.next.reg_wky[UInt<3>("h7")]) @[Checker.scala 72:43]
-      node _T_59 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_58 = eq(io.result.reg[UInt<3>("h7")], specCore.io.next.reg[UInt<3>("h7")]) @[Checker.scala 72:43]
+      node _T_59 = asUInt(reset) @[Checker.scala 72:13]
       node _T_60 = eq(_T_59, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_60 : @[Checker.scala 72:13]
       {
@@ -3903,8 +3903,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_62 = eq(io.result.reg_wky[UInt<4>("h8")], specCore.io.next.reg_wky[UInt<4>("h8")]) @[Checker.scala 72:43]
-      node _T_63 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_62 = eq(io.result.reg[UInt<4>("h8")], specCore.io.next.reg[UInt<4>("h8")]) @[Checker.scala 72:43]
+      node _T_63 = asUInt(reset) @[Checker.scala 72:13]
       node _T_64 = eq(_T_63, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_64 : @[Checker.scala 72:13]
       {
@@ -3913,8 +3913,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_66 = eq(io.result.reg_wky[UInt<4>("h9")], specCore.io.next.reg_wky[UInt<4>("h9")]) @[Checker.scala 72:43]
-      node _T_67 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_66 = eq(io.result.reg[UInt<4>("h9")], specCore.io.next.reg[UInt<4>("h9")]) @[Checker.scala 72:43]
+      node _T_67 = asUInt(reset) @[Checker.scala 72:13]
       node _T_68 = eq(_T_67, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_68 : @[Checker.scala 72:13]
       {
@@ -3923,8 +3923,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_70 = eq(io.result.reg_wky[UInt<4>("ha")], specCore.io.next.reg_wky[UInt<4>("ha")]) @[Checker.scala 72:43]
-      node _T_71 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_70 = eq(io.result.reg[UInt<4>("ha")], specCore.io.next.reg[UInt<4>("ha")]) @[Checker.scala 72:43]
+      node _T_71 = asUInt(reset) @[Checker.scala 72:13]
       node _T_72 = eq(_T_71, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_72 : @[Checker.scala 72:13]
       {
@@ -3933,8 +3933,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_74 = eq(io.result.reg_wky[UInt<4>("hb")], specCore.io.next.reg_wky[UInt<4>("hb")]) @[Checker.scala 72:43]
-      node _T_75 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_74 = eq(io.result.reg[UInt<4>("hb")], specCore.io.next.reg[UInt<4>("hb")]) @[Checker.scala 72:43]
+      node _T_75 = asUInt(reset) @[Checker.scala 72:13]
       node _T_76 = eq(_T_75, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_76 : @[Checker.scala 72:13]
       {
@@ -3943,8 +3943,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_78 = eq(io.result.reg_wky[UInt<4>("hc")], specCore.io.next.reg_wky[UInt<4>("hc")]) @[Checker.scala 72:43]
-      node _T_79 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_78 = eq(io.result.reg[UInt<4>("hc")], specCore.io.next.reg[UInt<4>("hc")]) @[Checker.scala 72:43]
+      node _T_79 = asUInt(reset) @[Checker.scala 72:13]
       node _T_80 = eq(_T_79, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_80 : @[Checker.scala 72:13]
       {
@@ -3953,8 +3953,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_82 = eq(io.result.reg_wky[UInt<4>("hd")], specCore.io.next.reg_wky[UInt<4>("hd")]) @[Checker.scala 72:43]
-      node _T_83 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_82 = eq(io.result.reg[UInt<4>("hd")], specCore.io.next.reg[UInt<4>("hd")]) @[Checker.scala 72:43]
+      node _T_83 = asUInt(reset) @[Checker.scala 72:13]
       node _T_84 = eq(_T_83, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_84 : @[Checker.scala 72:13]
       {
@@ -3963,8 +3963,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_86 = eq(io.result.reg_wky[UInt<4>("he")], specCore.io.next.reg_wky[UInt<4>("he")]) @[Checker.scala 72:43]
-      node _T_87 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_86 = eq(io.result.reg[UInt<4>("he")], specCore.io.next.reg[UInt<4>("he")]) @[Checker.scala 72:43]
+      node _T_87 = asUInt(reset) @[Checker.scala 72:13]
       node _T_88 = eq(_T_87, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_88 : @[Checker.scala 72:13]
       {
@@ -3973,8 +3973,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_90 = eq(io.result.reg_wky[UInt<4>("hf")], specCore.io.next.reg_wky[UInt<4>("hf")]) @[Checker.scala 72:43]
-      node _T_91 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_90 = eq(io.result.reg[UInt<4>("hf")], specCore.io.next.reg[UInt<4>("hf")]) @[Checker.scala 72:43]
+      node _T_91 = asUInt(reset) @[Checker.scala 72:13]
       node _T_92 = eq(_T_91, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_92 : @[Checker.scala 72:13]
       {
@@ -3983,8 +3983,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_94 = eq(io.result.reg_wky[UInt<5>("h10")], specCore.io.next.reg_wky[UInt<5>("h10")]) @[Checker.scala 72:43]
-      node _T_95 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_94 = eq(io.result.reg[UInt<5>("h10")], specCore.io.next.reg[UInt<5>("h10")]) @[Checker.scala 72:43]
+      node _T_95 = asUInt(reset) @[Checker.scala 72:13]
       node _T_96 = eq(_T_95, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_96 : @[Checker.scala 72:13]
       {
@@ -3993,8 +3993,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_98 = eq(io.result.reg_wky[UInt<5>("h11")], specCore.io.next.reg_wky[UInt<5>("h11")]) @[Checker.scala 72:43]
-      node _T_99 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_98 = eq(io.result.reg[UInt<5>("h11")], specCore.io.next.reg[UInt<5>("h11")]) @[Checker.scala 72:43]
+      node _T_99 = asUInt(reset) @[Checker.scala 72:13]
       node _T_100 = eq(_T_99, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_100 : @[Checker.scala 72:13]
       {
@@ -4003,8 +4003,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_102 = eq(io.result.reg_wky[UInt<5>("h12")], specCore.io.next.reg_wky[UInt<5>("h12")]) @[Checker.scala 72:43]
-      node _T_103 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_102 = eq(io.result.reg[UInt<5>("h12")], specCore.io.next.reg[UInt<5>("h12")]) @[Checker.scala 72:43]
+      node _T_103 = asUInt(reset) @[Checker.scala 72:13]
       node _T_104 = eq(_T_103, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_104 : @[Checker.scala 72:13]
       {
@@ -4013,8 +4013,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_106 = eq(io.result.reg_wky[UInt<5>("h13")], specCore.io.next.reg_wky[UInt<5>("h13")]) @[Checker.scala 72:43]
-      node _T_107 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_106 = eq(io.result.reg[UInt<5>("h13")], specCore.io.next.reg[UInt<5>("h13")]) @[Checker.scala 72:43]
+      node _T_107 = asUInt(reset) @[Checker.scala 72:13]
       node _T_108 = eq(_T_107, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_108 : @[Checker.scala 72:13]
       {
@@ -4023,8 +4023,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_110 = eq(io.result.reg_wky[UInt<5>("h14")], specCore.io.next.reg_wky[UInt<5>("h14")]) @[Checker.scala 72:43]
-      node _T_111 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_110 = eq(io.result.reg[UInt<5>("h14")], specCore.io.next.reg[UInt<5>("h14")]) @[Checker.scala 72:43]
+      node _T_111 = asUInt(reset) @[Checker.scala 72:13]
       node _T_112 = eq(_T_111, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_112 : @[Checker.scala 72:13]
       {
@@ -4033,8 +4033,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_114 = eq(io.result.reg_wky[UInt<5>("h15")], specCore.io.next.reg_wky[UInt<5>("h15")]) @[Checker.scala 72:43]
-      node _T_115 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_114 = eq(io.result.reg[UInt<5>("h15")], specCore.io.next.reg[UInt<5>("h15")]) @[Checker.scala 72:43]
+      node _T_115 = asUInt(reset) @[Checker.scala 72:13]
       node _T_116 = eq(_T_115, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_116 : @[Checker.scala 72:13]
       {
@@ -4043,8 +4043,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_118 = eq(io.result.reg_wky[UInt<5>("h16")], specCore.io.next.reg_wky[UInt<5>("h16")]) @[Checker.scala 72:43]
-      node _T_119 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_118 = eq(io.result.reg[UInt<5>("h16")], specCore.io.next.reg[UInt<5>("h16")]) @[Checker.scala 72:43]
+      node _T_119 = asUInt(reset) @[Checker.scala 72:13]
       node _T_120 = eq(_T_119, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_120 : @[Checker.scala 72:13]
       {
@@ -4053,8 +4053,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_122 = eq(io.result.reg_wky[UInt<5>("h17")], specCore.io.next.reg_wky[UInt<5>("h17")]) @[Checker.scala 72:43]
-      node _T_123 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_122 = eq(io.result.reg[UInt<5>("h17")], specCore.io.next.reg[UInt<5>("h17")]) @[Checker.scala 72:43]
+      node _T_123 = asUInt(reset) @[Checker.scala 72:13]
       node _T_124 = eq(_T_123, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_124 : @[Checker.scala 72:13]
       {
@@ -4063,8 +4063,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_126 = eq(io.result.reg_wky[UInt<5>("h18")], specCore.io.next.reg_wky[UInt<5>("h18")]) @[Checker.scala 72:43]
-      node _T_127 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_126 = eq(io.result.reg[UInt<5>("h18")], specCore.io.next.reg[UInt<5>("h18")]) @[Checker.scala 72:43]
+      node _T_127 = asUInt(reset) @[Checker.scala 72:13]
       node _T_128 = eq(_T_127, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_128 : @[Checker.scala 72:13]
       {
@@ -4073,8 +4073,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_130 = eq(io.result.reg_wky[UInt<5>("h19")], specCore.io.next.reg_wky[UInt<5>("h19")]) @[Checker.scala 72:43]
-      node _T_131 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_130 = eq(io.result.reg[UInt<5>("h19")], specCore.io.next.reg[UInt<5>("h19")]) @[Checker.scala 72:43]
+      node _T_131 = asUInt(reset) @[Checker.scala 72:13]
       node _T_132 = eq(_T_131, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_132 : @[Checker.scala 72:13]
       {
@@ -4083,8 +4083,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_134 = eq(io.result.reg_wky[UInt<5>("h1a")], specCore.io.next.reg_wky[UInt<5>("h1a")]) @[Checker.scala 72:43]
-      node _T_135 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_134 = eq(io.result.reg[UInt<5>("h1a")], specCore.io.next.reg[UInt<5>("h1a")]) @[Checker.scala 72:43]
+      node _T_135 = asUInt(reset) @[Checker.scala 72:13]
       node _T_136 = eq(_T_135, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_136 : @[Checker.scala 72:13]
       {
@@ -4093,8 +4093,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_138 = eq(io.result.reg_wky[UInt<5>("h1b")], specCore.io.next.reg_wky[UInt<5>("h1b")]) @[Checker.scala 72:43]
-      node _T_139 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_138 = eq(io.result.reg[UInt<5>("h1b")], specCore.io.next.reg[UInt<5>("h1b")]) @[Checker.scala 72:43]
+      node _T_139 = asUInt(reset) @[Checker.scala 72:13]
       node _T_140 = eq(_T_139, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_140 : @[Checker.scala 72:13]
       {
@@ -4103,8 +4103,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_142 = eq(io.result.reg_wky[UInt<5>("h1c")], specCore.io.next.reg_wky[UInt<5>("h1c")]) @[Checker.scala 72:43]
-      node _T_143 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_142 = eq(io.result.reg[UInt<5>("h1c")], specCore.io.next.reg[UInt<5>("h1c")]) @[Checker.scala 72:43]
+      node _T_143 = asUInt(reset) @[Checker.scala 72:13]
       node _T_144 = eq(_T_143, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_144 : @[Checker.scala 72:13]
       {
@@ -4113,8 +4113,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_146 = eq(io.result.reg_wky[UInt<5>("h1d")], specCore.io.next.reg_wky[UInt<5>("h1d")]) @[Checker.scala 72:43]
-      node _T_147 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_146 = eq(io.result.reg[UInt<5>("h1d")], specCore.io.next.reg[UInt<5>("h1d")]) @[Checker.scala 72:43]
+      node _T_147 = asUInt(reset) @[Checker.scala 72:13]
       node _T_148 = eq(_T_147, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_148 : @[Checker.scala 72:13]
       {
@@ -4123,8 +4123,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_150 = eq(io.result.reg_wky[UInt<5>("h1e")], specCore.io.next.reg_wky[UInt<5>("h1e")]) @[Checker.scala 72:43]
-      node _T_151 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_150 = eq(io.result.reg[UInt<5>("h1e")], specCore.io.next.reg[UInt<5>("h1e")]) @[Checker.scala 72:43]
+      node _T_151 = asUInt(reset) @[Checker.scala 72:13]
       node _T_152 = eq(_T_151, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_152 : @[Checker.scala 72:13]
       {
@@ -4133,8 +4133,8 @@ circuit CoreSoc :
         {
         }
       }
-      node _T_154 = eq(io.result.reg_wky[UInt<5>("h1f")], specCore.io.next.reg_wky[UInt<5>("h1f")]) @[Checker.scala 72:43]
-      node _T_155 = asUInt(reset_wky) @[Checker.scala 72:13]
+      node _T_154 = eq(io.result.reg[UInt<5>("h1f")], specCore.io.next.reg[UInt<5>("h1f")]) @[Checker.scala 72:43]
+      node _T_155 = asUInt(reset) @[Checker.scala 72:13]
       node _T_156 = eq(_T_155, UInt<1>("h0")) @[Checker.scala 72:13]
       when _T_156 : @[Checker.scala 72:13]
       {
@@ -4147,7 +4147,7 @@ circuit CoreSoc :
     when io.instCommit.valid : @[Checker.scala 76:39]
     {
       node _T_158 = eq(io.instCommit.pc, specCore.io.now.pc) @[Checker.scala 78:39]
-      node _T_159 = asUInt(reset_wky) @[Checker.scala 78:11]
+      node _T_159 = asUInt(reset) @[Checker.scala 78:11]
       node _T_160 = eq(_T_159, UInt<1>("h0")) @[Checker.scala 78:11]
       when _T_160 : @[Checker.scala 78:11]
       {
@@ -4161,7 +4161,7 @@ circuit CoreSoc :
     when _T_162 : @[Checker.scala 90:71]
     {
       node _T_163 = eq(io.event.valid, specCore.io.event.valid) @[Checker.scala 92:32]
-      node _T_164 = asUInt(reset_wky) @[Checker.scala 91:11]
+      node _T_164 = asUInt(reset) @[Checker.scala 91:11]
       node _T_165 = eq(_T_164, UInt<1>("h0")) @[Checker.scala 91:11]
       when _T_165 : @[Checker.scala 91:11]
       {
@@ -4171,7 +4171,7 @@ circuit CoreSoc :
         }
       }
       node _T_167 = eq(io.event.intrNO, specCore.io.event.intrNO) @[Checker.scala 94:38]
-      node _T_168 = asUInt(reset_wky) @[Checker.scala 94:11]
+      node _T_168 = asUInt(reset) @[Checker.scala 94:11]
       node _T_169 = eq(_T_168, UInt<1>("h0")) @[Checker.scala 94:11]
       when _T_169 : @[Checker.scala 94:11]
       {
@@ -4181,7 +4181,7 @@ circuit CoreSoc :
         }
       }
       node _T_171 = eq(io.event.cause, specCore.io.event.cause) @[Checker.scala 95:37]
-      node _T_172 = asUInt(reset_wky) @[Checker.scala 95:11]
+      node _T_172 = asUInt(reset) @[Checker.scala 95:11]
       node _T_173 = eq(_T_172, UInt<1>("h0")) @[Checker.scala 95:11]
       when _T_173 : @[Checker.scala 95:11]
       {
@@ -4191,7 +4191,7 @@ circuit CoreSoc :
         }
       }
       node _T_175 = eq(io.event.exceptionPC, specCore.io.event.exceptionPC) @[Checker.scala 96:43]
-      node _T_176 = asUInt(reset_wky) @[Checker.scala 96:11]
+      node _T_176 = asUInt(reset) @[Checker.scala 96:11]
       node _T_177 = eq(_T_176, UInt<1>("h0")) @[Checker.scala 96:11]
       when _T_177 : @[Checker.scala 96:11]
       {
@@ -4201,7 +4201,7 @@ circuit CoreSoc :
         }
       }
       node _T_179 = eq(io.event.exceptionInst, specCore.io.event.exceptionInst) @[Checker.scala 97:45]
-      node _T_180 = asUInt(reset_wky) @[Checker.scala 97:11]
+      node _T_180 = asUInt(reset) @[Checker.scala 97:11]
       node _T_181 = eq(_T_180, UInt<1>("h0")) @[Checker.scala 97:11]
       when _T_181 : @[Checker.scala 97:11]
       {
@@ -4215,36 +4215,36 @@ circuit CoreSoc :
 
   module Datapath :
     input clock : Clock
-    input reset_wky: Reset
-    output io : { host : { flip fromhost : { valid : UInt<1>, bits_wky : UInt<32>}, tohost : UInt<32>}, flip icache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits_wky : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits_wky : { data : UInt<32>}}}, flip dcache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits_wky : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits_wky : { data : UInt<32>}}}, flip ctrl : { flip inst_wky : UInt<32>, pc_sel : UInt<2>, inst_kill : UInt<1>, A_sel : UInt<1>, B_sel : UInt<1>, imm_sel : UInt<3>, alu_op : UInt<4>, br_type : UInt<3>, st_type : UInt<2>, ld_type : UInt<3>, wb_sel : UInt<2>, wb_en : UInt<1>, csr_cmd : UInt<3>, illegal : UInt<1>}}
+    input reset: Reset
+    output io : { host : { flip fromhost : { valid : UInt<1>, bits : UInt<32>}, tohost : UInt<32>}, flip icache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits : { data : UInt<32>}}}, flip dcache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits : { data : UInt<32>}}}, flip ctrl : { flip inst : UInt<32>, pc_sel : UInt<2>, inst_kill : UInt<1>, A_sel : UInt<1>, B_sel : UInt<1>, imm_sel : UInt<3>, alu_op : UInt<4>, br_type : UInt<3>, st_type : UInt<2>, ld_type : UInt<3>, wb_sel : UInt<2>, wb_en : UInt<1>, csr_cmd : UInt<3>, illegal : UInt<1>}}
 
     inst csr of CSR @[Datapath.scala 38:19]
     csr.clock <= clock
-    csr.reset_wky <= reset_wky
+    csr.reset <= reset
     inst regFile of RegFile @[Datapath.scala 39:23]
     regFile.clock <= clock
-    regFile.reset_wky <= reset_wky
+    regFile.reset <= reset
     inst alu of AluArea @[Datapath.scala 40:19]
     alu.clock <= clock
-    alu.reset_wky <= reset_wky
+    alu.reset <= reset
     inst immGen of ImmGenWire @[Datapath.scala 41:22]
     immGen.clock <= clock
-    immGen.reset_wky <= reset_wky
+    immGen.reset <= reset
     inst brCond of BrCondArea @[Datapath.scala 42:22]
     brCond.clock <= clock
-    brCond.reset_wky <= reset_wky
-    wire _fe_reg_WIRE : { inst_wky : UInt<32>, pc : UInt<32>}
+    brCond.reset <= reset
+    wire _fe_reg_WIRE : { inst : UInt<32>, pc : UInt<32>}
     _fe_reg_WIRE.pc <= UInt<1>("h0")
-    _fe_reg_WIRE.inst_wky <= UInt<32>("h13")
-    reg fe_reg : { inst_wky : UInt<32>, pc : UInt<32>}, clock with :
-      reset => (reset_wky, _fe_reg_WIRE) @[Datapath.scala 50:23]
-    wire _ew_reg_WIRE : { inst_wky : UInt<32>, pc : UInt<32>, alu : UInt<32>, csr_in : UInt<32>}
+    _fe_reg_WIRE.inst <= UInt<32>("h13")
+    reg fe_reg : { inst : UInt<32>, pc : UInt<32>}, clock with :
+      reset => (reset, _fe_reg_WIRE) @[Datapath.scala 50:23]
+    wire _ew_reg_WIRE : { inst : UInt<32>, pc : UInt<32>, alu : UInt<32>, csr_in : UInt<32>}
     _ew_reg_WIRE.csr_in <= UInt<1>("h0")
     _ew_reg_WIRE.alu <= UInt<1>("h0")
     _ew_reg_WIRE.pc <= UInt<1>("h0")
-    _ew_reg_WIRE.inst_wky <= UInt<32>("h13")
-    reg ew_reg : { inst_wky : UInt<32>, pc : UInt<32>, alu : UInt<32>, csr_in : UInt<32>}, clock with :
-      reset => (reset_wky, _ew_reg_WIRE) @[Datapath.scala 59:23]
+    _ew_reg_WIRE.inst <= UInt<32>("h13")
+    reg ew_reg : { inst : UInt<32>, pc : UInt<32>, alu : UInt<32>, csr_in : UInt<32>}, clock with :
+      reset => (reset, _ew_reg_WIRE) @[Datapath.scala 59:23]
     reg st_type : UInt<2>, clock with :
       reset => (UInt<1>("h0"), st_type) @[Datapath.scala 70:20]
     reg ld_type : UInt<3>, clock with :
@@ -4259,7 +4259,7 @@ circuit CoreSoc :
       reset => (UInt<1>("h0"), illegal) @[Datapath.scala 75:20]
     reg pc_check : UInt<1>, clock with :
       reset => (UInt<1>("h0"), pc_check) @[Datapath.scala 76:21]
-    node _started_T = asUInt(reset_wky) @[Datapath.scala 80:31]
+    node _started_T = asUInt(reset) @[Datapath.scala 80:31]
     reg started : UInt<1>, clock with :
       reset => (UInt<1>("h0"), started) @[Datapath.scala 80:24]
     started <= _started_T @[Datapath.scala 80:24]
@@ -4269,7 +4269,7 @@ circuit CoreSoc :
     node _pc_T = sub(UInt<32>("h200"), UInt<32>("h4")) @[Datapath.scala 82:50]
     node _pc_T_1 = tail(_pc_T, 1) @[Datapath.scala 82:50]
     reg pc : UInt<33>, clock with :
-      reset => (reset_wky, _pc_T_1) @[Datapath.scala 82:19]
+      reset => (reset, _pc_T_1) @[Datapath.scala 82:19]
     node _next_pc_T = add(pc, UInt<3>("h4")) @[Datapath.scala 85:8]
     node _next_pc_T_1 = tail(_next_pc_T, 1) @[Datapath.scala 85:8]
     node _next_pc_T_2 = eq(io.ctrl.pc_sel, UInt<2>("h3")) @[Datapath.scala 89:23]
@@ -4291,22 +4291,22 @@ circuit CoreSoc :
     node _T_5 = eq(io.ctrl.pc_sel, UInt<2>("h2")) @[Datapath.scala 94:167]
     node _T_6 = or(_T_4, _T_5) @[Datapath.scala 94:148]
     reg REG : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 94:58]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 94:58]
     REG <= _T_6 @[Datapath.scala 94:58]
     node _T_7 = bits(REG, 0, 0) @[Datapath.scala 94:183]
     node _T_8 = or(csr.io.expt, _T_7) @[Datapath.scala 94:48]
     reg REG_1 : UInt<33>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 95:58]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 95:58]
     REG_1 <= next_pc @[Datapath.scala 95:58]
     node _T_9 = mux(csr.io.expt, next_pc, REG_1) @[Datapath.scala 95:28]
     node _inst_T = or(started, io.ctrl.inst_kill) @[Datapath.scala 98:17]
     node _inst_T_1 = or(_inst_T, brCond.io.taken) @[Datapath.scala 98:38]
     node _inst_T_2 = or(_inst_T_1, csr.io.expt) @[Datapath.scala 98:57]
-    node inst_wky= mux(_inst_T_2, UInt<32>("h13"), io.icache.resp.bits_wky.data) @[Datapath.scala 98:8]
+    node inst= mux(_inst_T_2, UInt<32>("h13"), io.icache.resp.bits.data) @[Datapath.scala 98:8]
     pc <= next_pc @[Datapath.scala 101:6]
-    io.icache.req.bits_wky.addr <= next_pc @[Datapath.scala 102:27]
-    io.icache.req.bits_wky.data <= UInt<1>("h0") @[Datapath.scala 103:27]
-    io.icache.req.bits_wky.mask <= UInt<1>("h0") @[Datapath.scala 104:27]
+    io.icache.req.bits.addr <= next_pc @[Datapath.scala 102:27]
+    io.icache.req.bits.data <= UInt<1>("h0") @[Datapath.scala 103:27]
+    io.icache.req.bits.mask <= UInt<1>("h0") @[Datapath.scala 104:27]
     node _io_icache_req_valid_T = eq(stall, UInt<1>("h0")) @[Datapath.scala 105:26]
     io.icache.req.valid <= _io_icache_req_valid_T @[Datapath.scala 105:23]
     io.icache.abort <= UInt<1>("h0") @[Datapath.scala 106:19]
@@ -4314,17 +4314,17 @@ circuit CoreSoc :
     when _T_10 : @[Datapath.scala 109:16]
     {
       fe_reg.pc <= pc @[Datapath.scala 110:15]
-      fe_reg.inst_wky <= inst_wky @[Datapath.scala 111:17]
+      fe_reg.inst <= inst @[Datapath.scala 111:17]
     }
-    io.ctrl.inst_wky <= fe_reg.inst_wky @[Datapath.scala 116:16]
-    node rd_addr = bits(fe_reg.inst_wky, 11, 7) @[Datapath.scala 119:28]
-    node rs1_addr = bits(fe_reg.inst_wky, 19, 15) @[Datapath.scala 120:29]
-    node rs2_addr = bits(fe_reg.inst_wky, 24, 20) @[Datapath.scala 121:29]
+    io.ctrl.inst <= fe_reg.inst @[Datapath.scala 116:16]
+    node rd_addr = bits(fe_reg.inst, 11, 7) @[Datapath.scala 119:28]
+    node rs1_addr = bits(fe_reg.inst, 19, 15) @[Datapath.scala 120:29]
+    node rs2_addr = bits(fe_reg.inst, 24, 20) @[Datapath.scala 121:29]
     regFile.io.raddr1 <= rs1_addr @[Datapath.scala 122:21]
     regFile.io.raddr2 <= rs2_addr @[Datapath.scala 123:21]
-    immGen.io.inst_wky <= fe_reg.inst_wky @[Datapath.scala 126:18]
+    immGen.io.inst <= fe_reg.inst @[Datapath.scala 126:18]
     immGen.io.sel <= io.ctrl.imm_sel @[Datapath.scala 127:17]
-    node wb_rd_addr = bits(ew_reg.inst_wky, 11, 7) @[Datapath.scala 130:31]
+    node wb_rd_addr = bits(ew_reg.inst, 11, 7) @[Datapath.scala 130:31]
     node _rs1hazard_T = orr(rs1_addr) @[Datapath.scala 131:37]
     node _rs1hazard_T_1 = and(wb_en, _rs1hazard_T) @[Datapath.scala 131:25]
     node _rs1hazard_T_2 = eq(rs1_addr, wb_rd_addr) @[Datapath.scala 131:54]
@@ -4363,9 +4363,9 @@ circuit CoreSoc :
     node _io_dcache_req_valid_T_3 = or(_io_dcache_req_valid_T_1, _io_dcache_req_valid_T_2) @[Datapath.scala 149:57]
     node _io_dcache_req_valid_T_4 = and(_io_dcache_req_valid_T, _io_dcache_req_valid_T_3) @[Datapath.scala 149:33]
     io.dcache.req.valid <= _io_dcache_req_valid_T_4 @[Datapath.scala 149:23]
-    io.dcache.req.bits_wky.addr <= daddr @[Datapath.scala 150:27]
+    io.dcache.req.bits.addr <= daddr @[Datapath.scala 150:27]
     node _io_dcache_req_bits_data_T = dshl(rs2, woffset) @[Datapath.scala 151:34]
-    io.dcache.req.bits_wky.data <= _io_dcache_req_bits_data_T @[Datapath.scala 151:27]
+    io.dcache.req.bits.data <= _io_dcache_req_bits_data_T @[Datapath.scala 151:27]
     node _io_dcache_req_bits_mask_T = mux(stall, st_type, io.ctrl.st_type) @[Datapath.scala 152:43]
     node _io_dcache_req_bits_mask_T_1 = bits(alu.io.sum, 1, 0) @[Datapath.scala 153:60]
     node _io_dcache_req_bits_mask_T_2 = dshl(UInt<2>("h3"), _io_dcache_req_bits_mask_T_1) @[Datapath.scala 153:47]
@@ -4377,8 +4377,8 @@ circuit CoreSoc :
     node _io_dcache_req_bits_mask_T_8 = mux(_io_dcache_req_bits_mask_T_7, _io_dcache_req_bits_mask_T_2, _io_dcache_req_bits_mask_T_6) @[Mux.scala 81:58]
     node _io_dcache_req_bits_mask_T_9 = eq(UInt<2>("h3"), _io_dcache_req_bits_mask_T) @[Mux.scala 81:61]
     node _io_dcache_req_bits_mask_T_10 = mux(_io_dcache_req_bits_mask_T_9, _io_dcache_req_bits_mask_T_4, _io_dcache_req_bits_mask_T_8) @[Mux.scala 81:58]
-    io.dcache.req.bits_wky.mask <= _io_dcache_req_bits_mask_T_10 @[Datapath.scala 152:27]
-    node _T_11 = asUInt(reset_wky) @[Datapath.scala 157:14]
+    io.dcache.req.bits.mask <= _io_dcache_req_bits_mask_T_10 @[Datapath.scala 152:27]
+    node _T_11 = asUInt(reset) @[Datapath.scala 157:14]
     node _T_12 = eq(stall, UInt<1>("h0")) @[Datapath.scala 157:24]
     node _T_13 = and(_T_12, csr.io.expt) @[Datapath.scala 157:31]
     node _T_14 = or(_T_11, _T_13) @[Datapath.scala 157:21]
@@ -4399,7 +4399,7 @@ circuit CoreSoc :
       when _T_17 : @[Datapath.scala 164:38]
       {
         ew_reg.pc <= fe_reg.pc @[Datapath.scala 165:15]
-        ew_reg.inst_wky <= fe_reg.inst_wky @[Datapath.scala 166:17]
+        ew_reg.inst <= fe_reg.inst @[Datapath.scala 166:17]
         ew_reg.alu <= alu.io.out @[Datapath.scala 167:16]
         node _ew_reg_csr_in_T = eq(io.ctrl.imm_sel, UInt<3>("h6")) @[Datapath.scala 168:42]
         node _ew_reg_csr_in_T_1 = mux(_ew_reg_csr_in_T, immGen.io.out, rs1) @[Datapath.scala 168:25]
@@ -4420,8 +4420,8 @@ circuit CoreSoc :
     node _loffset_T_2 = bits(ew_reg.alu, 0, 0) @[Datapath.scala 179:60]
     node _loffset_T_3 = dshl(_loffset_T_2, UInt<2>("h3")) @[Datapath.scala 179:64]
     node loffset = or(_loffset_T_1, _loffset_T_3) @[Datapath.scala 179:47]
-    node lshift = dshr(io.dcache.resp.bits_wky.data, loffset) @[Datapath.scala 180:41]
-    node _load_T = cvt(io.dcache.resp.bits_wky.data) @[Datapath.scala 181:58]
+    node lshift = dshr(io.dcache.resp.bits.data, loffset) @[Datapath.scala 180:41]
+    node _load_T = cvt(io.dcache.resp.bits.data) @[Datapath.scala 181:58]
     node _load_T_1 = bits(lshift, 15, 0) @[Datapath.scala 183:22]
     node _load_T_2 = asSInt(_load_T_1) @[Datapath.scala 183:30]
     node _load_T_3 = bits(lshift, 7, 0) @[Datapath.scala 184:22]
@@ -4439,7 +4439,7 @@ circuit CoreSoc :
     node _load_T_15 = eq(UInt<3>("h5"), ld_type) @[Mux.scala 81:61]
     node load = mux(_load_T_15, _load_T_8, _load_T_14) @[Mux.scala 81:58]
     reg lw_addr : UInt<32>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 193:24]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 193:24]
     lw_addr <= alu.io.sum @[Datapath.scala 193:24]
     node _load_mask_T = bits(lw_addr, 1, 0) @[Datapath.scala 197:38]
     node _load_mask_T_1 = dshl(UInt<2>("h3"), _load_mask_T) @[Datapath.scala 197:28]
@@ -4460,15 +4460,15 @@ circuit CoreSoc :
     node _load_mask_T_16 = eq(UInt<3>("h5"), ld_type) @[Mux.scala 81:61]
     node load_mask = mux(_load_mask_T_16, _load_mask_T_7, _load_mask_T_15) @[Mux.scala 81:58]
     reg mem_wmask : UInt, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 207:26]
-    mem_wmask <= io.dcache.req.bits_wky.mask @[Datapath.scala 207:26]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 207:26]
+    mem_wmask <= io.dcache.req.bits.mask @[Datapath.scala 207:26]
     reg mem_wdata : UInt, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 208:26]
-    mem_wdata <= io.dcache.req.bits_wky.data @[Datapath.scala 208:26]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 208:26]
+    mem_wdata <= io.dcache.req.bits.data @[Datapath.scala 208:26]
     csr.io.stall <= stall @[Datapath.scala 212:16]
     csr.io.in <= ew_reg.csr_in @[Datapath.scala 213:13]
     csr.io.cmd <= csr_cmd @[Datapath.scala 214:14]
-    csr.io.inst_wky <= ew_reg.inst_wky @[Datapath.scala 215:15]
+    csr.io.inst <= ew_reg.inst @[Datapath.scala 215:15]
     csr.io.pc <= ew_reg.pc @[Datapath.scala 216:13]
     csr.io.addr <= ew_reg.alu @[Datapath.scala 217:15]
     csr.io.illegal <= illegal @[Datapath.scala 218:18]
@@ -4503,20 +4503,20 @@ circuit CoreSoc :
     node _instCommit_predit_T_1 = or(_instCommit_predit_T, brCond.io.taken) @[Datapath.scala 250:71]
     node _instCommit_predit_T_2 = or(_instCommit_predit_T_1, csr.io.expt) @[Datapath.scala 250:90]
     reg instCommit_predit_REG : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h1")) @[Datapath.scala 250:40]
+      reset => (reset, UInt<1>("h1")) @[Datapath.scala 250:40]
     instCommit_predit_REG <= _instCommit_predit_T_2 @[Datapath.scala 250:40]
     node _instCommit_predit_T_3 = or(instCommit_predit_REG, csr.io.expt) @[Datapath.scala 250:115]
     reg instCommit_predit_REG_1 : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h1")) @[Datapath.scala 250:32]
+      reset => (reset, UInt<1>("h1")) @[Datapath.scala 250:32]
     instCommit_predit_REG_1 <= _instCommit_predit_T_3 @[Datapath.scala 250:32]
     node _instCommit_predit_T_4 = or(instCommit_predit_REG_1, stall) @[Datapath.scala 250:139]
-    node _instCommit_predit_T_5 = asUInt(reset_wky) @[Datapath.scala 250:157]
+    node _instCommit_predit_T_5 = asUInt(reset) @[Datapath.scala 250:157]
     node _instCommit_predit_T_6 = or(_instCommit_predit_T_4, _instCommit_predit_T_5) @[Datapath.scala 250:148]
     instCommit_predit <= _instCommit_predit_T_6 @[Datapath.scala 250:21]
     node _instCommit_T = eq(instCommit_predit, UInt<1>("h0")) @[Datapath.scala 251:17]
     instCommit <= _instCommit_T @[Datapath.scala 251:14]
     reg instOrder : UInt<64>, clock with :
-      reset => (reset_wky, UInt<64>("h0")) @[Datapath.scala 273:26]
+      reset => (reset, UInt<64>("h0")) @[Datapath.scala 273:26]
     when instCommit : @[Datapath.scala 275:19]
     {
       node _instOrder_T = add(instOrder, UInt<1>("h1")) @[Datapath.scala 276:28]
@@ -4527,53 +4527,53 @@ circuit CoreSoc :
     wire flywire_rs2_addr : UInt<5> @[Datapath.scala 287:30]
     node _flywire_rs1_addr_T = eq(io.ctrl.A_sel, UInt<1>("h1")) @[Datapath.scala 288:49]
     reg flywire_rs1_addr_REG : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 288:34]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 288:34]
     flywire_rs1_addr_REG <= _flywire_rs1_addr_T @[Datapath.scala 288:34]
     node _flywire_rs1_addr_T_1 = bits(flywire_rs1_addr_REG, 0, 0) @[Datapath.scala 288:65]
     node _flywire_rs1_addr_T_2 = neq(io.ctrl.br_type, UInt<1>("h0")) @[Datapath.scala 288:99]
     reg flywire_rs1_addr_REG_1 : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 288:82]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 288:82]
     flywire_rs1_addr_REG_1 <= _flywire_rs1_addr_T_2 @[Datapath.scala 288:82]
     node _flywire_rs1_addr_T_3 = bits(flywire_rs1_addr_REG_1, 0, 0) @[Datapath.scala 288:113]
     node _flywire_rs1_addr_T_4 = or(_flywire_rs1_addr_T_1, _flywire_rs1_addr_T_3) @[Datapath.scala 288:72]
-    node _flywire_rs1_addr_T_5 = bits(ew_reg.inst_wky, 19, 15) @[Datapath.scala 288:132]
+    node _flywire_rs1_addr_T_5 = bits(ew_reg.inst, 19, 15) @[Datapath.scala 288:132]
     node _flywire_rs1_addr_T_6 = mux(_flywire_rs1_addr_T_4, _flywire_rs1_addr_T_5, UInt<1>("h0")) @[Datapath.scala 288:26]
     flywire_rs1_addr <= _flywire_rs1_addr_T_6 @[Datapath.scala 288:20]
     node _flywire_rs2_addr_T = eq(io.ctrl.B_sel, UInt<1>("h1")) @[Datapath.scala 289:49]
     reg flywire_rs2_addr_REG : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 289:34]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 289:34]
     flywire_rs2_addr_REG <= _flywire_rs2_addr_T @[Datapath.scala 289:34]
     node _flywire_rs2_addr_T_1 = bits(flywire_rs2_addr_REG, 0, 0) @[Datapath.scala 289:65]
     node _flywire_rs2_addr_T_2 = neq(io.ctrl.st_type, UInt<1>("h0")) @[Datapath.scala 289:99]
     reg flywire_rs2_addr_REG_1 : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 289:82]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 289:82]
     flywire_rs2_addr_REG_1 <= _flywire_rs2_addr_T_2 @[Datapath.scala 289:82]
     node _flywire_rs2_addr_T_3 = bits(flywire_rs2_addr_REG_1, 0, 0) @[Datapath.scala 289:113]
     node _flywire_rs2_addr_T_4 = or(_flywire_rs2_addr_T_1, _flywire_rs2_addr_T_3) @[Datapath.scala 289:72]
     node _flywire_rs2_addr_T_5 = neq(io.ctrl.br_type, UInt<1>("h0")) @[Datapath.scala 289:147]
     reg flywire_rs2_addr_REG_2 : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 289:130]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 289:130]
     flywire_rs2_addr_REG_2 <= _flywire_rs2_addr_T_5 @[Datapath.scala 289:130]
     node _flywire_rs2_addr_T_6 = bits(flywire_rs2_addr_REG_2, 0, 0) @[Datapath.scala 289:161]
     node _flywire_rs2_addr_T_7 = or(_flywire_rs2_addr_T_4, _flywire_rs2_addr_T_6) @[Datapath.scala 289:120]
-    node _flywire_rs2_addr_T_8 = bits(ew_reg.inst_wky, 24, 20) @[Datapath.scala 289:180]
+    node _flywire_rs2_addr_T_8 = bits(ew_reg.inst, 24, 20) @[Datapath.scala 289:180]
     node _flywire_rs2_addr_T_9 = mux(_flywire_rs2_addr_T_7, _flywire_rs2_addr_T_8, UInt<1>("h0")) @[Datapath.scala 289:26]
     flywire_rs2_addr <= _flywire_rs2_addr_T_9 @[Datapath.scala 289:20]
     reg REG_2 : UInt, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 294:32]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 294:32]
     REG_2 <= rs1 @[Datapath.scala 294:32]
     reg REG_3 : UInt, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 295:32]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 295:32]
     REG_3 <= rs2 @[Datapath.scala 295:32]
     node _T_18 = mux(regFile.io.wen, wb_rd_addr, UInt<1>("h0")) @[Datapath.scala 296:28]
     reg REG_4 : UInt, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 300:32]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 300:32]
     REG_4 <= daddr @[Datapath.scala 300:32]
     inst checker of CheckerWithResult @[Datapath.scala 311:23]
     checker.clock <= clock
-    checker.reset_wky <= reset_wky
+    checker.reset <= reset
     checker.io.instCommit.valid <= instCommit @[Datapath.scala 312:31]
-    checker.io.instCommit.inst_wky <= ew_reg.inst_wky @[Datapath.scala 313:31]
+    checker.io.instCommit.inst <= ew_reg.inst @[Datapath.scala 313:31]
     checker.io.instCommit.pc <= ew_reg.pc @[Datapath.scala 314:31]
     wire rf : UInt<32>[32] @[ArbitraryGenerater.scala 16:18]
     rf[0] <= UInt<1>("h0") @[ArbitraryGenerater.scala 18:14]
@@ -4643,38 +4643,38 @@ circuit CoreSoc :
     regVec[29] is invalid @[ConnectHelper.scala 78:12]
     regVec[30] is invalid @[ConnectHelper.scala 78:12]
     regVec[31] is invalid @[ConnectHelper.scala 78:12]
-    checker.io.result.reg_wky[0] <= regVec[0] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[1] <= regVec[1] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[2] <= regVec[2] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[3] <= regVec[3] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[4] <= regVec[4] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[5] <= regVec[5] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[6] <= regVec[6] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[7] <= regVec[7] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[8] <= regVec[8] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[9] <= regVec[9] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[10] <= regVec[10] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[11] <= regVec[11] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[12] <= regVec[12] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[13] <= regVec[13] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[14] <= regVec[14] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[15] <= regVec[15] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[16] <= regVec[16] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[17] <= regVec[17] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[18] <= regVec[18] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[19] <= regVec[19] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[20] <= regVec[20] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[21] <= regVec[21] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[22] <= regVec[22] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[23] <= regVec[23] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[24] <= regVec[24] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[25] <= regVec[25] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[26] <= regVec[26] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[27] <= regVec[27] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[28] <= regVec[28] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[29] <= regVec[29] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[30] <= regVec[30] @[ConnectHelper.scala 81:27]
-    checker.io.result.reg_wky[31] <= regVec[31] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[0] <= regVec[0] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[1] <= regVec[1] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[2] <= regVec[2] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[3] <= regVec[3] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[4] <= regVec[4] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[5] <= regVec[5] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[6] <= regVec[6] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[7] <= regVec[7] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[8] <= regVec[8] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[9] <= regVec[9] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[10] <= regVec[10] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[11] <= regVec[11] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[12] <= regVec[12] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[13] <= regVec[13] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[14] <= regVec[14] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[15] <= regVec[15] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[16] <= regVec[16] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[17] <= regVec[17] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[18] <= regVec[18] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[19] <= regVec[19] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[20] <= regVec[20] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[21] <= regVec[21] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[22] <= regVec[22] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[23] <= regVec[23] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[24] <= regVec[24] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[25] <= regVec[25] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[26] <= regVec[26] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[27] <= regVec[27] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[28] <= regVec[28] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[29] <= regVec[29] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[30] <= regVec[30] @[ConnectHelper.scala 81:27]
+    checker.io.result.reg[31] <= regVec[31] @[ConnectHelper.scala 81:27]
     checker.io.result.pc is invalid @[ConnectHelper.scala 82:27]
     checker.io.result.internal.privilegeMode is invalid @[ConnectHelper.scala 84:32]
     wire mem : { read : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}, write : { valid : UInt<1>, addr : UInt<32>, memWidth : UInt<6>, data : UInt<32>}} @[ConnectHelper.scala 87:25]
@@ -4808,33 +4808,33 @@ circuit CoreSoc :
     node store_width = mux(_store_width_T_5, UInt<6>("h20"), _store_width_T_4) @[Mux.scala 81:58]
     node _req_addr_T = mux(stall, ew_reg.alu, alu.io.sum) @[Datapath.scala 337:29]
     reg req_addr : UInt, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 337:25]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 337:25]
     req_addr <= _req_addr_T @[Datapath.scala 337:25]
     node _mem_read_valid_T = gt(load_width, UInt<1>("h0")) @[Datapath.scala 338:33]
     node _mem_read_valid_T_1 = eq(csr.io.expt, UInt<1>("h0")) @[Datapath.scala 338:43]
     node _mem_read_valid_T_2 = and(_mem_read_valid_T, _mem_read_valid_T_1) @[Datapath.scala 338:40]
     mem_1.read.valid <= _mem_read_valid_T_2 @[Datapath.scala 338:18]
     mem_1.read.addr <= req_addr @[Datapath.scala 339:18]
-    mem_1.read.data <= io.dcache.resp.bits_wky.data @[Datapath.scala 340:18]
+    mem_1.read.data <= io.dcache.resp.bits.data @[Datapath.scala 340:18]
     mem_1.read.memWidth <= load_width @[Datapath.scala 341:21]
     node _T_19 = gt(store_width, UInt<1>("h0")) @[Datapath.scala 343:120]
     reg REG_5 : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 343:107]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 343:107]
     REG_5 <= _T_19 @[Datapath.scala 343:107]
     node _T_20 = eq(csr.io.expt, UInt<1>("h0")) @[Datapath.scala 343:139]
     node _T_21 = and(REG_5, _T_20) @[Datapath.scala 343:136]
     node _T_22 = gt(store_width, UInt<1>("h0")) @[Datapath.scala 343:178]
     reg REG_6 : UInt, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 343:213]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 343:213]
     REG_6 <= store_width @[Datapath.scala 343:213]
-    node _T_23 = asUInt(reset_wky) @[Datapath.scala 343:9]
+    node _T_23 = asUInt(reset) @[Datapath.scala 343:9]
     node _T_24 = eq(_T_23, UInt<1>("h0")) @[Datapath.scala 343:9]
     when _T_24 : @[Datapath.scala 343:9]
     {
     }
     node _mem_write_valid_T = gt(store_width, UInt<1>("h0")) @[Datapath.scala 345:42]
     reg mem_write_valid_REG : UInt<1>, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 345:29]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 345:29]
     mem_write_valid_REG <= _mem_write_valid_T @[Datapath.scala 345:29]
     node _mem_write_valid_T_1 = eq(csr.io.expt, UInt<1>("h0")) @[Datapath.scala 345:61]
     node _mem_write_valid_T_2 = and(mem_write_valid_REG, _mem_write_valid_T_1) @[Datapath.scala 345:58]
@@ -4842,112 +4842,112 @@ circuit CoreSoc :
     mem_1.write.addr <= req_addr @[Datapath.scala 346:19]
     mem_1.write.data <= mem_wdata @[Datapath.scala 347:19]
     reg mem_write_memWidth_REG : UInt, clock with :
-      reset => (reset_wky, UInt<1>("h0")) @[Datapath.scala 348:32]
+      reset => (reset, UInt<1>("h0")) @[Datapath.scala 348:32]
     mem_write_memWidth_REG <= store_width @[Datapath.scala 348:32]
     mem_1.write.memWidth <= mem_write_memWidth_REG @[Datapath.scala 348:22]
 
   module Control :
     input clock : Clock
-    input reset_wky: Reset
-    output io : { flip inst_wky : UInt<32>, pc_sel : UInt<2>, inst_kill : UInt<1>, A_sel : UInt<1>, B_sel : UInt<1>, imm_sel : UInt<3>, alu_op : UInt<4>, br_type : UInt<3>, st_type : UInt<2>, ld_type : UInt<3>, wb_sel : UInt<2>, wb_en : UInt<1>, csr_cmd : UInt<3>, illegal : UInt<1>}
+    input reset: Reset
+    output io : { flip inst : UInt<32>, pc_sel : UInt<2>, inst_kill : UInt<1>, A_sel : UInt<1>, B_sel : UInt<1>, imm_sel : UInt<3>, alu_op : UInt<4>, br_type : UInt<3>, st_type : UInt<2>, ld_type : UInt<3>, wb_sel : UInt<2>, wb_en : UInt<1>, csr_cmd : UInt<3>, illegal : UInt<1>}
 
-    node _ctrlSignals_T = and(io.inst_wky, UInt<7>("h7f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T = and(io.inst, UInt<7>("h7f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_1 = eq(UInt<6>("h37"), _ctrlSignals_T) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_2 = and(io.inst_wky, UInt<7>("h7f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_2 = and(io.inst, UInt<7>("h7f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_3 = eq(UInt<5>("h17"), _ctrlSignals_T_2) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_4 = and(io.inst_wky, UInt<7>("h7f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_4 = and(io.inst, UInt<7>("h7f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_5 = eq(UInt<7>("h6f"), _ctrlSignals_T_4) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_6 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_6 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_7 = eq(UInt<7>("h67"), _ctrlSignals_T_6) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_8 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_8 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_9 = eq(UInt<7>("h63"), _ctrlSignals_T_8) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_10 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_10 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_11 = eq(UInt<13>("h1063"), _ctrlSignals_T_10) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_12 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_12 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_13 = eq(UInt<15>("h4063"), _ctrlSignals_T_12) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_14 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_14 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_15 = eq(UInt<15>("h5063"), _ctrlSignals_T_14) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_16 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_16 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_17 = eq(UInt<15>("h6063"), _ctrlSignals_T_16) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_18 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_18 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_19 = eq(UInt<15>("h7063"), _ctrlSignals_T_18) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_20 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_20 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_21 = eq(UInt<2>("h3"), _ctrlSignals_T_20) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_22 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_22 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_23 = eq(UInt<13>("h1003"), _ctrlSignals_T_22) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_24 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_24 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_25 = eq(UInt<14>("h2003"), _ctrlSignals_T_24) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_26 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_26 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_27 = eq(UInt<15>("h4003"), _ctrlSignals_T_26) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_28 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_28 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_29 = eq(UInt<15>("h5003"), _ctrlSignals_T_28) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_30 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_30 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_31 = eq(UInt<6>("h23"), _ctrlSignals_T_30) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_32 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_32 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_33 = eq(UInt<13>("h1023"), _ctrlSignals_T_32) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_34 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_34 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_35 = eq(UInt<14>("h2023"), _ctrlSignals_T_34) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_36 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_36 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_37 = eq(UInt<5>("h13"), _ctrlSignals_T_36) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_38 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_38 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_39 = eq(UInt<14>("h2013"), _ctrlSignals_T_38) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_40 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_40 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_41 = eq(UInt<14>("h3013"), _ctrlSignals_T_40) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_42 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_42 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_43 = eq(UInt<15>("h4013"), _ctrlSignals_T_42) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_44 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_44 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_45 = eq(UInt<15>("h6013"), _ctrlSignals_T_44) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_46 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_46 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_47 = eq(UInt<15>("h7013"), _ctrlSignals_T_46) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_48 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_48 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_49 = eq(UInt<13>("h1013"), _ctrlSignals_T_48) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_50 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_50 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_51 = eq(UInt<15>("h5013"), _ctrlSignals_T_50) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_52 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_52 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_53 = eq(UInt<31>("h40005013"), _ctrlSignals_T_52) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_54 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_54 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_55 = eq(UInt<6>("h33"), _ctrlSignals_T_54) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_56 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_56 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_57 = eq(UInt<31>("h40000033"), _ctrlSignals_T_56) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_58 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_58 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_59 = eq(UInt<13>("h1033"), _ctrlSignals_T_58) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_60 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_60 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_61 = eq(UInt<14>("h2033"), _ctrlSignals_T_60) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_62 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_62 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_63 = eq(UInt<14>("h3033"), _ctrlSignals_T_62) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_64 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_64 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_65 = eq(UInt<15>("h4033"), _ctrlSignals_T_64) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_66 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_66 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_67 = eq(UInt<15>("h5033"), _ctrlSignals_T_66) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_68 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_68 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_69 = eq(UInt<31>("h40005033"), _ctrlSignals_T_68) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_70 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_70 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_71 = eq(UInt<15>("h6033"), _ctrlSignals_T_70) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_72 = and(io.inst_wky, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_72 = and(io.inst, UInt<32>("hfe00707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_73 = eq(UInt<15>("h7033"), _ctrlSignals_T_72) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_74 = and(io.inst_wky, UInt<32>("hf00fffff")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_74 = and(io.inst, UInt<32>("hf00fffff")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_75 = eq(UInt<4>("hf"), _ctrlSignals_T_74) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_76 = and(io.inst_wky, UInt<32>("hffffffff")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_76 = and(io.inst, UInt<32>("hffffffff")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_77 = eq(UInt<13>("h100f"), _ctrlSignals_T_76) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_78 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_78 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_79 = eq(UInt<13>("h1073"), _ctrlSignals_T_78) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_80 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_80 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_81 = eq(UInt<14>("h2073"), _ctrlSignals_T_80) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_82 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_82 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_83 = eq(UInt<14>("h3073"), _ctrlSignals_T_82) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_84 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_84 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_85 = eq(UInt<15>("h5073"), _ctrlSignals_T_84) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_86 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_86 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_87 = eq(UInt<15>("h6073"), _ctrlSignals_T_86) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_88 = and(io.inst_wky, UInt<15>("h707f")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_88 = and(io.inst, UInt<15>("h707f")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_89 = eq(UInt<15>("h7073"), _ctrlSignals_T_88) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_90 = and(io.inst_wky, UInt<32>("hffffffff")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_90 = and(io.inst, UInt<32>("hffffffff")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_91 = eq(UInt<7>("h73"), _ctrlSignals_T_90) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_92 = and(io.inst_wky, UInt<32>("hffffffff")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_92 = and(io.inst, UInt<32>("hffffffff")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_93 = eq(UInt<21>("h100073"), _ctrlSignals_T_92) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_94 = and(io.inst_wky, UInt<32>("hffffffff")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_94 = and(io.inst, UInt<32>("hffffffff")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_95 = eq(UInt<29>("h10000073"), _ctrlSignals_T_94) @[Lookup.scala 31:38]
-    node _ctrlSignals_T_96 = and(io.inst_wky, UInt<32>("hffffffff")) @[Lookup.scala 31:38]
+    node _ctrlSignals_T_96 = and(io.inst, UInt<32>("hffffffff")) @[Lookup.scala 31:38]
     node _ctrlSignals_T_97 = eq(UInt<29>("h10200073"), _ctrlSignals_T_96) @[Lookup.scala 31:38]
     node _ctrlSignals_T_98 = mux(_ctrlSignals_T_97, UInt<2>("h0"), UInt<2>("h0")) @[Lookup.scala 34:39]
     node _ctrlSignals_T_99 = mux(_ctrlSignals_T_95, UInt<2>("h3"), _ctrlSignals_T_98) @[Lookup.scala 34:39]
@@ -5604,16 +5604,16 @@ circuit CoreSoc :
 
   module Core :
     input clock : Clock
-    input reset_wky: Reset
-    output io : { host : { flip fromhost : { valid : UInt<1>, bits_wky : UInt<32>}, tohost : UInt<32>}, flip icache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits_wky : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits_wky : { data : UInt<32>}}}, flip dcache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits_wky : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits_wky : { data : UInt<32>}}}}
+    input reset: Reset
+    output io : { host : { flip fromhost : { valid : UInt<1>, bits : UInt<32>}, tohost : UInt<32>}, flip icache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits : { data : UInt<32>}}}, flip dcache : { flip abort : UInt<1>, flip req : { valid : UInt<1>, bits : { addr : UInt<32>, data : UInt<32>, mask : UInt<4>}}, resp : { valid : UInt<1>, bits : { data : UInt<32>}}}}
     output rvfi : { valid : UInt<1>, order : UInt<64>, insn : UInt<32>, trap : UInt<1>, halt : UInt<1>, intr : UInt<1>, mode : UInt<2>, ixl : UInt<2>, rs1_addr : UInt<5>, rs2_addr : UInt<5>, rs1_rdata : UInt<32>, rs2_rdata : UInt<32>, rd_addr : UInt<5>, rd_wdata : UInt<32>, pc_rdata : UInt<32>, pc_wdata : UInt<32>, mem_addr : UInt<32>, mem_rmask : UInt<4>, mem_wmask : UInt<4>, mem_rdata : UInt<32>, mem_wdata : UInt<32>}
 
     inst dpath of Datapath @[Core.scala 98:21]
     dpath.clock <= clock
-    dpath.reset_wky <= reset_wky
+    dpath.reset <= reset
     inst ctrl of Control @[Core.scala 99:20]
     ctrl.clock <= clock
-    ctrl.reset_wky <= reset_wky
+    ctrl.reset <= reset
     io.host.tohost <= dpath.io.host.tohost @[Core.scala 102:11]
     dpath.io.host.fromhost <= io.host.fromhost @[Core.scala 102:11]
     dpath.io.icache <= io.icache @[Core.scala 103:19]
@@ -5831,9 +5831,9 @@ circuit CoreSoc :
     when rvfi.valid : @[Core.scala 214:19]
     {
       reg REG : UInt<1>, clock with :
-        reset => (reset_wky, UInt<1>("h0")) @[Core.scala 223:14]
+        reset => (reset, UInt<1>("h0")) @[Core.scala 223:14]
       REG <= rvfi.trap @[Core.scala 223:14]
-      node _T_5 = asUInt(reset_wky) @[Core.scala 218:11]
+      node _T_5 = asUInt(reset) @[Core.scala 218:11]
       node _T_6 = eq(_T_5, UInt<1>("h0")) @[Core.scala 218:11]
       when _T_6 : @[Core.scala 218:11]
       {
@@ -5843,61 +5843,61 @@ circuit CoreSoc :
 
   module CoreSoc :
     input clock : Clock
-    input reset_wky: UInt<1>
+    input reset: UInt<1>
     output rvfi : { valid : UInt<1>, order : UInt<64>, insn : UInt<32>, trap : UInt<1>, halt : UInt<1>, intr : UInt<1>, mode : UInt<2>, ixl : UInt<2>, rs1_addr : UInt<5>, rs2_addr : UInt<5>, rs1_rdata : UInt<32>, rs2_rdata : UInt<32>, rd_addr : UInt<5>, rd_wdata : UInt<32>, pc_rdata : UInt<32>, pc_wdata : UInt<32>, mem_addr : UInt<32>, mem_rmask : UInt<4>, mem_wmask : UInt<4>, mem_rdata : UInt<32>, mem_wdata : UInt<32>}
 
     inst dut of Core @[Core.scala 46:19]
     dut.clock <= clock
-    dut.reset_wky <= reset_wky
-    dut.io.host.fromhost.bits_wky is invalid @[Core.scala 48:29]
+    dut.reset <= reset
+    dut.io.host.fromhost.bits is invalid @[Core.scala 48:29]
     dut.io.host.fromhost.valid <= UInt<1>("h0") @[Core.scala 49:30]
     rvfi <= dut.rvfi @[Core.scala 50:8]
     cmem imem : UInt<32> [16] @[Core.scala 51:17]
     cmem dmem : UInt<32> [16] @[Core.scala 52:17]
     reg cycle : UInt<32>, clock with :
-      reset => (reset_wky, UInt<32>("h0")) @[Core.scala 53:22]
-    node iaddr = div(dut.io.icache.req.bits_wky.addr, UInt<3>("h4")) @[Core.scala 54:43]
-    node daddr = div(dut.io.dcache.req.bits_wky.addr, UInt<3>("h4")) @[Core.scala 55:43]
-    node _write_T = bits(dut.io.dcache.req.bits_wky.mask, 0, 0) @[Core.scala 59:64]
+      reset => (reset, UInt<32>("h0")) @[Core.scala 53:22]
+    node iaddr = div(dut.io.icache.req.bits.addr, UInt<3>("h4")) @[Core.scala 54:43]
+    node daddr = div(dut.io.dcache.req.bits.addr, UInt<3>("h4")) @[Core.scala 55:43]
+    node _write_T = bits(dut.io.dcache.req.bits.mask, 0, 0) @[Core.scala 59:64]
     node _write_T_1 = and(dut.io.dcache.req.valid, _write_T) @[Core.scala 59:34]
     node _write_T_2 = bits(_write_T_1, 0, 0) @[Core.scala 59:69]
     node _write_T_3 = bits(daddr, 3, 0) @[Core.scala 61:13]
     infer mport write_MPORT = dmem[_write_T_3], clock @[Core.scala 61:13]
-    node _write_T_4 = mux(_write_T_2, dut.io.dcache.req.bits_wky.data, write_MPORT) @[Core.scala 58:11]
+    node _write_T_4 = mux(_write_T_2, dut.io.dcache.req.bits.data, write_MPORT) @[Core.scala 58:11]
     node _write_T_5 = bits(_write_T_4, 7, 0) @[Core.scala 62:8]
     node _write_T_6 = dshl(_write_T_5, UInt<1>("h0")) @[Core.scala 62:33]
     node _write_T_7 = or(UInt<32>("h0"), _write_T_6) @[Core.scala 57:11]
-    node _write_T_8 = bits(dut.io.dcache.req.bits_wky.mask, 1, 1) @[Core.scala 59:64]
+    node _write_T_8 = bits(dut.io.dcache.req.bits.mask, 1, 1) @[Core.scala 59:64]
     node _write_T_9 = and(dut.io.dcache.req.valid, _write_T_8) @[Core.scala 59:34]
     node _write_T_10 = bits(_write_T_9, 0, 0) @[Core.scala 59:69]
     node _write_T_11 = bits(daddr, 3, 0) @[Core.scala 61:13]
     infer mport write_MPORT_1 = dmem[_write_T_11], clock @[Core.scala 61:13]
-    node _write_T_12 = mux(_write_T_10, dut.io.dcache.req.bits_wky.data, write_MPORT_1) @[Core.scala 58:11]
+    node _write_T_12 = mux(_write_T_10, dut.io.dcache.req.bits.data, write_MPORT_1) @[Core.scala 58:11]
     node _write_T_13 = bits(_write_T_12, 15, 8) @[Core.scala 62:8]
     node _write_T_14 = dshl(_write_T_13, UInt<4>("h8")) @[Core.scala 62:33]
     node _write_T_15 = or(_write_T_7, _write_T_14) @[Core.scala 57:11]
-    node _write_T_16 = bits(dut.io.dcache.req.bits_wky.mask, 2, 2) @[Core.scala 59:64]
+    node _write_T_16 = bits(dut.io.dcache.req.bits.mask, 2, 2) @[Core.scala 59:64]
     node _write_T_17 = and(dut.io.dcache.req.valid, _write_T_16) @[Core.scala 59:34]
     node _write_T_18 = bits(_write_T_17, 0, 0) @[Core.scala 59:69]
     node _write_T_19 = bits(daddr, 3, 0) @[Core.scala 61:13]
     infer mport write_MPORT_2 = dmem[_write_T_19], clock @[Core.scala 61:13]
-    node _write_T_20 = mux(_write_T_18, dut.io.dcache.req.bits_wky.data, write_MPORT_2) @[Core.scala 58:11]
+    node _write_T_20 = mux(_write_T_18, dut.io.dcache.req.bits.data, write_MPORT_2) @[Core.scala 58:11]
     node _write_T_21 = bits(_write_T_20, 23, 16) @[Core.scala 62:8]
     node _write_T_22 = dshl(_write_T_21, UInt<5>("h10")) @[Core.scala 62:33]
     node _write_T_23 = or(_write_T_15, _write_T_22) @[Core.scala 57:11]
-    node _write_T_24 = bits(dut.io.dcache.req.bits_wky.mask, 3, 3) @[Core.scala 59:64]
+    node _write_T_24 = bits(dut.io.dcache.req.bits.mask, 3, 3) @[Core.scala 59:64]
     node _write_T_25 = and(dut.io.dcache.req.valid, _write_T_24) @[Core.scala 59:34]
     node _write_T_26 = bits(_write_T_25, 0, 0) @[Core.scala 59:69]
     node _write_T_27 = bits(daddr, 3, 0) @[Core.scala 61:13]
     infer mport write_MPORT_3 = dmem[_write_T_27], clock @[Core.scala 61:13]
-    node _write_T_28 = mux(_write_T_26, dut.io.dcache.req.bits_wky.data, write_MPORT_3) @[Core.scala 58:11]
+    node _write_T_28 = mux(_write_T_26, dut.io.dcache.req.bits.data, write_MPORT_3) @[Core.scala 58:11]
     node _write_T_29 = bits(_write_T_28, 31, 24) @[Core.scala 62:8]
     node _write_T_30 = dshl(_write_T_29, UInt<5>("h18")) @[Core.scala 62:33]
     node write = or(_write_T_23, _write_T_30) @[Core.scala 57:11]
-    node _dut_io_icache_resp_valid_T = bits(reset_wky, 0, 0) @[Core.scala 64:38]
+    node _dut_io_icache_resp_valid_T = bits(reset, 0, 0) @[Core.scala 64:38]
     node _dut_io_icache_resp_valid_T_1 = eq(_dut_io_icache_resp_valid_T, UInt<1>("h0")) @[Core.scala 64:31]
     dut.io.icache.resp.valid <= _dut_io_icache_resp_valid_T_1 @[Core.scala 64:28]
-    node _dut_io_dcache_resp_valid_T = bits(reset_wky, 0, 0) @[Core.scala 65:38]
+    node _dut_io_dcache_resp_valid_T = bits(reset, 0, 0) @[Core.scala 65:38]
     node _dut_io_dcache_resp_valid_T_1 = eq(_dut_io_dcache_resp_valid_T, UInt<1>("h0")) @[Core.scala 65:31]
     dut.io.dcache.resp.valid <= _dut_io_dcache_resp_valid_T_1 @[Core.scala 65:28]
     node _dut_io_icache_resp_bits_data_T = bits(iaddr, 3, 0) @[Core.scala 66:47]
@@ -5905,16 +5905,16 @@ circuit CoreSoc :
     reg dut_io_icache_resp_bits_data_REG : UInt, clock with :
       reset => (UInt<1>("h0"), dut_io_icache_resp_bits_data_REG) @[Core.scala 66:42]
     dut_io_icache_resp_bits_data_REG <= dut_io_icache_resp_bits_data_MPORT @[Core.scala 66:42]
-    dut.io.icache.resp.bits_wky.data <= dut_io_icache_resp_bits_data_REG @[Core.scala 66:32]
+    dut.io.icache.resp.bits.data <= dut_io_icache_resp_bits_data_REG @[Core.scala 66:32]
     node _dut_io_dcache_resp_bits_data_T = bits(daddr, 3, 0) @[Core.scala 67:47]
     infer mport dut_io_dcache_resp_bits_data_MPORT = dmem[_dut_io_dcache_resp_bits_data_T], clock @[Core.scala 67:47]
     reg dut_io_dcache_resp_bits_data_REG : UInt, clock with :
       reset => (UInt<1>("h0"), dut_io_dcache_resp_bits_data_REG) @[Core.scala 67:42]
     dut_io_dcache_resp_bits_data_REG <= dut_io_dcache_resp_bits_data_MPORT @[Core.scala 67:42]
-    dut.io.dcache.resp.bits_wky.data <= dut_io_dcache_resp_bits_data_REG @[Core.scala 67:32]
+    dut.io.dcache.resp.bits.data <= dut_io_dcache_resp_bits_data_REG @[Core.scala 67:32]
     when dut.io.dcache.req.valid : @[Core.scala 68:33]
     {
-      node _T = orr(dut.io.dcache.req.bits_wky.mask) @[Core.scala 69:38]
+      node _T = orr(dut.io.dcache.req.bits.mask) @[Core.scala 69:38]
       when _T : @[Core.scala 69:43]
       {
         node _T_1 = bits(daddr, 3, 0) @[Core.scala 70:11]
@@ -5927,7 +5927,7 @@ circuit CoreSoc :
     cycle <= _cycle_T_1 @[Core.scala 73:9]
     wire someAssume : UInt<1> @[Core.scala 74:24]
     someAssume is invalid @[Core.scala 75:14]
-    node _T_2 = bits(reset_wky, 0, 0) @[Core.scala 77:9]
+    node _T_2 = bits(reset, 0, 0) @[Core.scala 77:9]
     node _T_3 = eq(_T_2, UInt<1>("h0")) @[Core.scala 77:9]
     when _T_3 : @[Core.scala 77:9]
     {

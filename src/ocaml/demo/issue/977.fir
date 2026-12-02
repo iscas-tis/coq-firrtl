@@ -1,7 +1,7 @@
 circuit top_mod :
   module top_mod :
     input clock: Clock
-    input reset_wky: UInt<1>
+    input reset: UInt<1>
     input arst: AsyncReset
     input inp_ab: SInt<7>[3]
     output fsm_22_next: UInt<2>

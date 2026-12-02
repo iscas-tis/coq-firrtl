@@ -1,13 +1,13 @@
 circuit RocketCore : 
   module RocketCore : 
     input clock : Clock
-    input reset_wky : UInt<1>
-    output io : { flip interrupts : {debug : UInt<1>, mtip : UInt<1>, msip : UInt<1>, meip : UInt<1>, seip : UInt<1>},  flip hartid : UInt<64>, imem : {req : {valid : UInt<1>, bits_wky : {pc : UInt<40>, speculative : UInt<1>}},  flip resp : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {btb : {valid : UInt<1>, bits_wky : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}, pc : UInt<40>, data : UInt<32>, mask : UInt<2>, xcpt_if : UInt<1>, replay : UInt<1>}}, btb_update : {valid : UInt<1>, bits_wky : {prediction : {valid : UInt<1>, bits_wky : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}, pc : UInt<39>, target : UInt<39>, taken : UInt<1>, isValid : UInt<1>, isJump : UInt<1>, isReturn : UInt<1>, br_pc : UInt<39>}}, bht_update : {valid : UInt<1>, bits_wky : {prediction : {valid : UInt<1>, bits_wky : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}, pc : UInt<39>, taken : UInt<1>, mispredict : UInt<1>}}, ras_update : {valid : UInt<1>, bits_wky : {isCall : UInt<1>, isReturn : UInt<1>, returnAddr : UInt<39>, prediction : {valid : UInt<1>, bits_wky : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}}}, flush_icache : UInt<1>, flush_tlb : UInt<1>,  flip npc : UInt<40>,  flip acquire : UInt<1>}, dmem : {req : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {addr : UInt<40>, tag : UInt<7>, cmd : UInt<5>, typ : UInt<3>, phys : UInt<1>, data : UInt<64>}}, s1_kill : UInt<1>, s1_data : UInt<64>,  flip s2_nack : UInt<1>,  flip acquire : UInt<1>,  flip release : UInt<1>,  flip resp : {valid : UInt<1>, bits_wky : {addr : UInt<40>, tag : UInt<7>, cmd : UInt<5>, typ : UInt<3>, data : UInt<64>, replay : UInt<1>, has_data : UInt<1>, data_word_bypass : UInt<64>, store_data : UInt<64>}},  flip replay_next : UInt<1>,  flip xcpt : {ma : {ld : UInt<1>, st : UInt<1>}, pf : {ld : UInt<1>, st : UInt<1>}}, invalidate_lr : UInt<1>,  flip ordered : UInt<1>},  flip ptw : { flip ptbr : {mode : UInt<4>, asid : UInt<16>, ppn : UInt<44>},  flip invalidate_wky : UInt<1>,  flip status : {debug : UInt<1>, isa : UInt<32>, prv : UInt<2>, sd : UInt<1>, zero2 : UInt<27>, sxl : UInt<2>, uxl : UInt<2>, sd_rv32 : UInt<1>, zero1 : UInt<8>, tsr : UInt<1>, tw : UInt<1>, tvm : UInt<1>, mxr : UInt<1>, pum : UInt<1>, mprv : UInt<1>, xs : UInt<2>, fs : UInt<2>, mpp : UInt<2>, hpp : UInt<2>, spp : UInt<1>, mpie : UInt<1>, hpie : UInt<1>, spie : UInt<1>, upie : UInt<1>, mie : UInt<1>, hie : UInt<1>, sie : UInt<1>, uie : UInt<1>}},  flip fpu : { flip inst_wky : UInt<32>,  flip fromint_data : UInt<64>,  flip fcsr_rm : UInt<3>, fcsr_flags : {valid : UInt<1>, bits_wky : UInt<5>}, store_data : UInt<64>, toint_data : UInt<64>,  flip dmem_resp_val : UInt<1>,  flip dmem_resp_type : UInt<3>,  flip dmem_resp_tag : UInt<5>,  flip dmem_resp_data : UInt<64>,  flip valid : UInt<1>, fcsr_rdy : UInt<1>, nack_mem : UInt<1>, illegal_rm : UInt<1>,  flip killx : UInt<1>,  flip killm : UInt<1>, dec : {cmd : UInt<5>, ldst : UInt<1>, wen : UInt<1>, ren1 : UInt<1>, ren2 : UInt<1>, ren3 : UInt<1>, swap12 : UInt<1>, swap23 : UInt<1>, single : UInt<1>, fromint : UInt<1>, toint : UInt<1>, fastpipe : UInt<1>, fma : UInt<1>, div_wky : UInt<1>, sqrt : UInt<1>, wflags : UInt<1>}, sboard_set : UInt<1>, sboard_clr : UInt<1>, sboard_clra : UInt<5>},  flip rocc : { flip cmd : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {inst_wky : {funct : UInt<7>, rs2 : UInt<5>, rs1 : UInt<5>, xd : UInt<1>, xs1 : UInt<1>, xs2 : UInt<1>, rd : UInt<5>, opcode : UInt<7>}, rs1 : UInt<64>, rs2 : UInt<64>, status : {debug : UInt<1>, isa : UInt<32>, prv : UInt<2>, sd : UInt<1>, zero2 : UInt<27>, sxl : UInt<2>, uxl : UInt<2>, sd_rv32 : UInt<1>, zero1 : UInt<8>, tsr : UInt<1>, tw : UInt<1>, tvm : UInt<1>, mxr : UInt<1>, pum : UInt<1>, mprv : UInt<1>, xs : UInt<2>, fs : UInt<2>, mpp : UInt<2>, hpp : UInt<2>, spp : UInt<1>, mpie : UInt<1>, hpie : UInt<1>, spie : UInt<1>, upie : UInt<1>, mie : UInt<1>, hie : UInt<1>, sie : UInt<1>, uie : UInt<1>}}}, resp : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {rd : UInt<5>, data : UInt<64>}}, mem : {req : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {addr : UInt<40>, tag : UInt<7>, cmd : UInt<5>, typ : UInt<3>, phys : UInt<1>, data : UInt<64>}}, s1_kill : UInt<1>, s1_data : UInt<64>,  flip s2_nack : UInt<1>,  flip acquire : UInt<1>,  flip release : UInt<1>,  flip resp : {valid : UInt<1>, bits_wky : {addr : UInt<40>, tag : UInt<7>, cmd : UInt<5>, typ : UInt<3>, data : UInt<64>, replay : UInt<1>, has_data : UInt<1>, data_word_bypass : UInt<64>, store_data : UInt<64>}},  flip replay_next : UInt<1>,  flip xcpt : {ma : {ld : UInt<1>, st : UInt<1>}, pf : {ld : UInt<1>, st : UInt<1>}}, invalidate_lr : UInt<1>,  flip ordered : UInt<1>}, busy : UInt<1>, interrupt : UInt<1>,  flip exception : UInt<1>}}
+    input reset : UInt<1>
+    output io : { flip interrupts : {debug : UInt<1>, mtip : UInt<1>, msip : UInt<1>, meip : UInt<1>, seip : UInt<1>},  flip hartid : UInt<64>, imem : {req : {valid : UInt<1>, bits : {pc : UInt<40>, speculative : UInt<1>}},  flip resp : { flip ready : UInt<1>, valid : UInt<1>, bits : {btb : {valid : UInt<1>, bits : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}, pc : UInt<40>, data : UInt<32>, mask : UInt<2>, xcpt_if : UInt<1>, replay : UInt<1>}}, btb_update : {valid : UInt<1>, bits : {prediction : {valid : UInt<1>, bits : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}, pc : UInt<39>, target : UInt<39>, taken : UInt<1>, isValid : UInt<1>, isJump : UInt<1>, isReturn : UInt<1>, br_pc : UInt<39>}}, bht_update : {valid : UInt<1>, bits : {prediction : {valid : UInt<1>, bits : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}, pc : UInt<39>, taken : UInt<1>, mispredict : UInt<1>}}, ras_update : {valid : UInt<1>, bits : {isCall : UInt<1>, isReturn : UInt<1>, returnAddr : UInt<39>, prediction : {valid : UInt<1>, bits : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}}}, flush_icache : UInt<1>, flush_tlb : UInt<1>,  flip npc : UInt<40>,  flip acquire : UInt<1>}, dmem : {req : { flip ready : UInt<1>, valid : UInt<1>, bits : {addr : UInt<40>, tag : UInt<7>, cmd : UInt<5>, typ : UInt<3>, phys : UInt<1>, data : UInt<64>}}, s1_kill : UInt<1>, s1_data : UInt<64>,  flip s2_nack : UInt<1>,  flip acquire : UInt<1>,  flip release : UInt<1>,  flip resp : {valid : UInt<1>, bits : {addr : UInt<40>, tag : UInt<7>, cmd : UInt<5>, typ : UInt<3>, data : UInt<64>, replay : UInt<1>, has_data : UInt<1>, data_word_bypass : UInt<64>, store_data : UInt<64>}},  flip replay_next : UInt<1>,  flip xcpt : {ma : {ld : UInt<1>, st : UInt<1>}, pf : {ld : UInt<1>, st : UInt<1>}}, invalidate_lr : UInt<1>,  flip ordered : UInt<1>},  flip ptw : { flip ptbr : {mode : UInt<4>, asid : UInt<16>, ppn : UInt<44>},  flip invalidate : UInt<1>,  flip status : {debug : UInt<1>, isa : UInt<32>, prv : UInt<2>, sd : UInt<1>, zero2 : UInt<27>, sxl : UInt<2>, uxl : UInt<2>, sd_rv32 : UInt<1>, zero1 : UInt<8>, tsr : UInt<1>, tw : UInt<1>, tvm : UInt<1>, mxr : UInt<1>, pum : UInt<1>, mprv : UInt<1>, xs : UInt<2>, fs : UInt<2>, mpp : UInt<2>, hpp : UInt<2>, spp : UInt<1>, mpie : UInt<1>, hpie : UInt<1>, spie : UInt<1>, upie : UInt<1>, mie : UInt<1>, hie : UInt<1>, sie : UInt<1>, uie : UInt<1>}},  flip fpu : { flip inst : UInt<32>,  flip fromint_data : UInt<64>,  flip fcsr_rm : UInt<3>, fcsr_flags : {valid : UInt<1>, bits : UInt<5>}, store_data : UInt<64>, toint_data : UInt<64>,  flip dmem_resp_val : UInt<1>,  flip dmem_resp_type : UInt<3>,  flip dmem_resp_tag : UInt<5>,  flip dmem_resp_data : UInt<64>,  flip valid : UInt<1>, fcsr_rdy : UInt<1>, nack_mem : UInt<1>, illegal_rm : UInt<1>,  flip killx : UInt<1>,  flip killm : UInt<1>, dec : {cmd : UInt<5>, ldst : UInt<1>, wen : UInt<1>, ren1 : UInt<1>, ren2 : UInt<1>, ren3 : UInt<1>, swap12 : UInt<1>, swap23 : UInt<1>, single : UInt<1>, fromint : UInt<1>, toint : UInt<1>, fastpipe : UInt<1>, fma : UInt<1>, div : UInt<1>, sqrt : UInt<1>, wflags : UInt<1>}, sboard_set : UInt<1>, sboard_clr : UInt<1>, sboard_clra : UInt<5>},  flip rocc : { flip cmd : { flip ready : UInt<1>, valid : UInt<1>, bits : {inst : {funct : UInt<7>, rs2 : UInt<5>, rs1 : UInt<5>, xd : UInt<1>, xs1 : UInt<1>, xs2 : UInt<1>, rd : UInt<5>, opcode : UInt<7>}, rs1 : UInt<64>, rs2 : UInt<64>, status : {debug : UInt<1>, isa : UInt<32>, prv : UInt<2>, sd : UInt<1>, zero2 : UInt<27>, sxl : UInt<2>, uxl : UInt<2>, sd_rv32 : UInt<1>, zero1 : UInt<8>, tsr : UInt<1>, tw : UInt<1>, tvm : UInt<1>, mxr : UInt<1>, pum : UInt<1>, mprv : UInt<1>, xs : UInt<2>, fs : UInt<2>, mpp : UInt<2>, hpp : UInt<2>, spp : UInt<1>, mpie : UInt<1>, hpie : UInt<1>, spie : UInt<1>, upie : UInt<1>, mie : UInt<1>, hie : UInt<1>, sie : UInt<1>, uie : UInt<1>}}}, resp : { flip ready : UInt<1>, valid : UInt<1>, bits : {rd : UInt<5>, data : UInt<64>}}, mem : {req : { flip ready : UInt<1>, valid : UInt<1>, bits : {addr : UInt<40>, tag : UInt<7>, cmd : UInt<5>, typ : UInt<3>, phys : UInt<1>, data : UInt<64>}}, s1_kill : UInt<1>, s1_data : UInt<64>,  flip s2_nack : UInt<1>,  flip acquire : UInt<1>,  flip release : UInt<1>,  flip resp : {valid : UInt<1>, bits : {addr : UInt<40>, tag : UInt<7>, cmd : UInt<5>, typ : UInt<3>, data : UInt<64>, replay : UInt<1>, has_data : UInt<1>, data_word_bypass : UInt<64>, store_data : UInt<64>}},  flip replay_next : UInt<1>,  flip xcpt : {ma : {ld : UInt<1>, st : UInt<1>}, pf : {ld : UInt<1>, st : UInt<1>}}, invalidate_lr : UInt<1>,  flip ordered : UInt<1>}, busy : UInt<1>, interrupt : UInt<1>,  flip exception : UInt<1>}}
     io is invalid
     io is invalid
-    reg ex_ctrl : {legal : UInt<1>, fp : UInt<1>, rocc : UInt<1>, branch : UInt<1>, jal : UInt<1>, jalr : UInt<1>, rxs2 : UInt<1>, rxs1 : UInt<1>, sel_alu2 : UInt<2>, sel_alu1 : UInt<2>, sel_imm : UInt<3>, alu_dw : UInt<1>, alu_fn : UInt<4>, mem : UInt<1>, mem_cmd : UInt<5>, mem_type : UInt<3>, rfs1 : UInt<1>, rfs2 : UInt<1>, rfs3 : UInt<1>, wfd : UInt<1>, div_wky : UInt<1>, wxd : UInt<1>, csr : UInt<3>, fence_i : UInt<1>, fence : UInt<1>, amo : UInt<1>, dp : UInt<1>}, clock 
-    reg mem_ctrl : {legal : UInt<1>, fp : UInt<1>, rocc : UInt<1>, branch : UInt<1>, jal : UInt<1>, jalr : UInt<1>, rxs2 : UInt<1>, rxs1 : UInt<1>, sel_alu2 : UInt<2>, sel_alu1 : UInt<2>, sel_imm : UInt<3>, alu_dw : UInt<1>, alu_fn : UInt<4>, mem : UInt<1>, mem_cmd : UInt<5>, mem_type : UInt<3>, rfs1 : UInt<1>, rfs2 : UInt<1>, rfs3 : UInt<1>, wfd : UInt<1>, div_wky : UInt<1>, wxd : UInt<1>, csr : UInt<3>, fence_i : UInt<1>, fence : UInt<1>, amo : UInt<1>, dp : UInt<1>}, clock 
-    reg wb_ctrl : {legal : UInt<1>, fp : UInt<1>, rocc : UInt<1>, branch : UInt<1>, jal : UInt<1>, jalr : UInt<1>, rxs2 : UInt<1>, rxs1 : UInt<1>, sel_alu2 : UInt<2>, sel_alu1 : UInt<2>, sel_imm : UInt<3>, alu_dw : UInt<1>, alu_fn : UInt<4>, mem : UInt<1>, mem_cmd : UInt<5>, mem_type : UInt<3>, rfs1 : UInt<1>, rfs2 : UInt<1>, rfs3 : UInt<1>, wfd : UInt<1>, div_wky : UInt<1>, wxd : UInt<1>, csr : UInt<3>, fence_i : UInt<1>, fence : UInt<1>, amo : UInt<1>, dp : UInt<1>}, clock 
+    reg ex_ctrl : {legal : UInt<1>, fp : UInt<1>, rocc : UInt<1>, branch : UInt<1>, jal : UInt<1>, jalr : UInt<1>, rxs2 : UInt<1>, rxs1 : UInt<1>, sel_alu2 : UInt<2>, sel_alu1 : UInt<2>, sel_imm : UInt<3>, alu_dw : UInt<1>, alu_fn : UInt<4>, mem : UInt<1>, mem_cmd : UInt<5>, mem_type : UInt<3>, rfs1 : UInt<1>, rfs2 : UInt<1>, rfs3 : UInt<1>, wfd : UInt<1>, div : UInt<1>, wxd : UInt<1>, csr : UInt<3>, fence_i : UInt<1>, fence : UInt<1>, amo : UInt<1>, dp : UInt<1>}, clock 
+    reg mem_ctrl : {legal : UInt<1>, fp : UInt<1>, rocc : UInt<1>, branch : UInt<1>, jal : UInt<1>, jalr : UInt<1>, rxs2 : UInt<1>, rxs1 : UInt<1>, sel_alu2 : UInt<2>, sel_alu1 : UInt<2>, sel_imm : UInt<3>, alu_dw : UInt<1>, alu_fn : UInt<4>, mem : UInt<1>, mem_cmd : UInt<5>, mem_type : UInt<3>, rfs1 : UInt<1>, rfs2 : UInt<1>, rfs3 : UInt<1>, wfd : UInt<1>, div : UInt<1>, wxd : UInt<1>, csr : UInt<3>, fence_i : UInt<1>, fence : UInt<1>, amo : UInt<1>, dp : UInt<1>}, clock 
+    reg wb_ctrl : {legal : UInt<1>, fp : UInt<1>, rocc : UInt<1>, branch : UInt<1>, jal : UInt<1>, jalr : UInt<1>, rxs2 : UInt<1>, rxs1 : UInt<1>, sel_alu2 : UInt<2>, sel_alu1 : UInt<2>, sel_imm : UInt<3>, alu_dw : UInt<1>, alu_fn : UInt<4>, mem : UInt<1>, mem_cmd : UInt<5>, mem_type : UInt<3>, rfs1 : UInt<1>, rfs2 : UInt<1>, rfs3 : UInt<1>, wfd : UInt<1>, div : UInt<1>, wxd : UInt<1>, csr : UInt<3>, fence_i : UInt<1>, fence : UInt<1>, amo : UInt<1>, dp : UInt<1>}, clock 
     reg ex_reg_xcpt_interrupt : UInt<1>, clock 
     reg ex_reg_valid : UInt<1>, clock 
     reg ex_reg_rvc : UInt<1>, clock 
@@ -55,90 +55,90 @@ circuit RocketCore :
     inst ibuf of IBuf
     ibuf.io is invalid
     ibuf.clock <= clock
-    ibuf.reset_wky <= reset_wky
+    ibuf.reset <= reset
     ibuf.io.imem <= io.imem.resp
     ibuf.io.kill <= take_pc
-    wire id_ctrl : {legal : UInt<1>, fp : UInt<1>, rocc : UInt<1>, branch : UInt<1>, jal : UInt<1>, jalr : UInt<1>, rxs2 : UInt<1>, rxs1 : UInt<1>, sel_alu2 : UInt<2>, sel_alu1 : UInt<2>, sel_imm : UInt<3>, alu_dw : UInt<1>, alu_fn : UInt<4>, mem : UInt<1>, mem_cmd : UInt<5>, mem_type : UInt<3>, rfs1 : UInt<1>, rfs2 : UInt<1>, rfs3 : UInt<1>, wfd : UInt<1>, div_wky : UInt<1>, wxd : UInt<1>, csr : UInt<3>, fence_i : UInt<1>, fence : UInt<1>, amo : UInt<1>, dp : UInt<1>}
+    wire id_ctrl : {legal : UInt<1>, fp : UInt<1>, rocc : UInt<1>, branch : UInt<1>, jal : UInt<1>, jalr : UInt<1>, rxs2 : UInt<1>, rxs1 : UInt<1>, sel_alu2 : UInt<2>, sel_alu1 : UInt<2>, sel_imm : UInt<3>, alu_dw : UInt<1>, alu_fn : UInt<4>, mem : UInt<1>, mem_cmd : UInt<5>, mem_type : UInt<3>, rfs1 : UInt<1>, rfs2 : UInt<1>, rfs3 : UInt<1>, wfd : UInt<1>, div : UInt<1>, wxd : UInt<1>, csr : UInt<3>, fence_i : UInt<1>, fence : UInt<1>, amo : UInt<1>, dp : UInt<1>}
     id_ctrl is invalid
-    node _T_2603 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8319))
+    node _T_2603 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8319))
     node _T_2605 = eq(_T_2603, UInt<32>(3))
-    node _T_2607 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4207))
+    node _T_2607 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4207))
     node _T_2609 = eq(_T_2607, UInt<32>(3))
-    node _T_2611 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(24703))
+    node _T_2611 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(24703))
     node _T_2613 = eq(_T_2611, UInt<32>(15))
-    node _T_2615 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(28791))
+    node _T_2615 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(28791))
     node _T_2617 = eq(_T_2615, UInt<32>(19))
-    node _T_2619 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(95))
+    node _T_2619 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(95))
     node _T_2621 = eq(_T_2619, UInt<32>(23))
-    node _T_2623 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4227858559))
+    node _T_2623 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4227858559))
     node _T_2625 = eq(_T_2623, UInt<32>(51))
-    node _T_2627 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(3187699831))
+    node _T_2627 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(3187699831))
     node _T_2629 = eq(_T_2627, UInt<32>(51))
-    node _T_2631 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(67108979))
+    node _T_2631 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(67108979))
     node _T_2633 = eq(_T_2631, UInt<32>(67))
-    node _T_2635 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(3825205375))
+    node _T_2635 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(3825205375))
     node _T_2637 = eq(_T_2635, UInt<32>(83))
-    node _T_2639 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(28795))
+    node _T_2639 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(28795))
     node _T_2641 = eq(_T_2639, UInt<32>(99))
-    node _T_2643 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(127))
+    node _T_2643 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(127))
     node _T_2645 = eq(_T_2643, UInt<32>(111))
-    node _T_2647 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4293918719))
+    node _T_2647 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4293918719))
     node _T_2649 = eq(_T_2647, UInt<32>(115))
-    node _T_2651 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4227870815))
+    node _T_2651 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4227870815))
     node _T_2653 = eq(_T_2651, UInt<32>(4115))
-    node _T_2655 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4261425247))
+    node _T_2655 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4261425247))
     node _T_2657 = eq(_T_2655, UInt<32>(4123))
-    node _T_2659 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(24667))
+    node _T_2659 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(24667))
     node _T_2661 = eq(_T_2659, UInt<32>(8195))
-    node _T_2663 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8319))
+    node _T_2663 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8319))
     node _T_2665 = eq(_T_2663, UInt<32>(8211))
-    node _T_2667 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(402677887))
+    node _T_2667 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(402677887))
     node _T_2669 = eq(_T_2667, UInt<32>(8239))
-    node _T_2671 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8319))
+    node _T_2671 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8319))
     node _T_2673 = eq(_T_2671, UInt<32>(8307))
-    node _T_2675 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(3154145407))
+    node _T_2675 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(3154145407))
     node _T_2677 = eq(_T_2675, UInt<32>(20499))
-    node _T_2679 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(3187699807))
+    node _T_2679 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(3187699807))
     node _T_2681 = eq(_T_2679, UInt<32>(20507))
-    node _T_2683 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(3187699831))
+    node _T_2683 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(3187699831))
     node _T_2685 = eq(_T_2683, UInt<32>(20531))
-    node _T_2687 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4261429367))
+    node _T_2687 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4261429367))
     node _T_2689 = eq(_T_2687, UInt<32>(33570867))
-    node _T_2691 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(3892338815))
+    node _T_2691 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(3892338815))
     node _T_2693 = eq(_T_2691, UInt<32>(134225967))
-    node _T_2695 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4193280127))
+    node _T_2695 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4193280127))
     node _T_2697 = eq(_T_2695, UInt<32>(268443695))
-    node _T_2699 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(3758096383))
+    node _T_2699 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(3758096383))
     node _T_2701 = eq(_T_2699, UInt<32>(270532723))
-    node _T_2703 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(273678451))
-    node _T_2705 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4261445631))
+    node _T_2703 = eq(ibuf.io.inst[0].bits.inst.bits, UInt<32>(273678451))
+    node _T_2705 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4261445631))
     node _T_2707 = eq(_T_2705, UInt<32>(301990003))
-    node _T_2709 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4093665407))
+    node _T_2709 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4093665407))
     node _T_2711 = eq(_T_2709, UInt<32>(536870995))
-    node _T_2713 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(2080399487))
+    node _T_2713 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(2080399487))
     node _T_2715 = eq(_T_2713, UInt<32>(536870995))
-    node _T_2717 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(2080395391))
+    node _T_2717 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(2080395391))
     node _T_2719 = eq(_T_2717, UInt<32>(536870995))
-    node _T_2721 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(2146435199))
+    node _T_2721 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(2146435199))
     node _T_2723 = eq(_T_2721, UInt<32>(1074790483))
-    node _T_2725 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(2146435199))
+    node _T_2725 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(2146435199))
     node _T_2727 = eq(_T_2725, UInt<32>(1107296339))
-    node _T_2729 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4260364415))
+    node _T_2729 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4260364415))
     node _T_2731 = eq(_T_2729, UInt<32>(1476395091))
-    node _T_2733 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(2065694835))
-    node _T_2735 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(3988783231))
+    node _T_2733 = eq(ibuf.io.inst[0].bits.inst.bits, UInt<32>(2065694835))
+    node _T_2735 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(3988783231))
     node _T_2737 = eq(_T_2735, UInt<32>(3221225555))
-    node _T_2739 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4260388991))
+    node _T_2739 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4260388991))
     node _T_2741 = eq(_T_2739, UInt<32>(3758096467))
-    node _T_2743 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(3991957631))
+    node _T_2743 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(3991957631))
     node _T_2745 = eq(_T_2743, UInt<32>(3758096467))
-    node _T_2747 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(24639))
+    node _T_2747 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(24639))
     node _T_2749 = eq(_T_2747, UInt<32>(35))
-    node _T_2751 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(12399))
+    node _T_2751 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(12399))
     node _T_2753 = eq(_T_2751, UInt<32>(4195))
-    node _T_2755 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(16511))
+    node _T_2755 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(16511))
     node _T_2757 = eq(_T_2755, UInt<32>(16483))
-    node _T_2759 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4227887223))
+    node _T_2759 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4227887223))
     node _T_2761 = eq(_T_2759, UInt<32>(51))
     node _T_2763 = or(UInt<1>(0), _T_2605)
     node _T_2764 = or(_T_2763, _T_2609)
@@ -181,137 +181,137 @@ circuit RocketCore :
     node _T_2801 = or(_T_2800, _T_2753)
     node _T_2802 = or(_T_2801, _T_2757)
     node _T_2803 = or(_T_2802, _T_2761)
-    node _T_2805 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(92))
+    node _T_2805 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(92))
     node _T_2807 = eq(_T_2805, UInt<32>(4))
-    node _T_2809 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(96))
+    node _T_2809 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(96))
     node _T_2811 = eq(_T_2809, UInt<32>(64))
     node _T_2813 = or(UInt<1>(0), _T_2807)
     node _T_2814 = or(_T_2813, _T_2811)
-    node _T_2817 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(116))
+    node _T_2817 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(116))
     node _T_2819 = eq(_T_2817, UInt<32>(96))
     node _T_2821 = or(UInt<1>(0), _T_2819)
-    node _T_2823 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(104))
+    node _T_2823 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(104))
     node _T_2825 = eq(_T_2823, UInt<32>(104))
     node _T_2827 = or(UInt<1>(0), _T_2825)
-    node _T_2829 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8252))
+    node _T_2829 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8252))
     node _T_2831 = eq(_T_2829, UInt<32>(36))
     node _T_2833 = or(UInt<1>(0), _T_2831)
-    node _T_2835 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(100))
+    node _T_2835 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(100))
     node _T_2837 = eq(_T_2835, UInt<32>(32))
-    node _T_2839 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(52))
+    node _T_2839 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(52))
     node _T_2841 = eq(_T_2839, UInt<32>(32))
-    node _T_2843 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8264))
+    node _T_2843 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8264))
     node _T_2845 = eq(_T_2843, UInt<32>(8200))
-    node _T_2847 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(1107308580))
+    node _T_2847 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(1107308580))
     node _T_2849 = eq(_T_2847, UInt<32>(33554464))
     node _T_2851 = or(UInt<1>(0), _T_2837)
     node _T_2852 = or(_T_2851, _T_2841)
     node _T_2853 = or(_T_2852, _T_2845)
     node _T_2854 = or(_T_2853, _T_2849)
-    node _T_2856 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(68))
+    node _T_2856 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(68))
     node _T_2858 = eq(_T_2856, UInt<32>(0))
-    node _T_2860 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(16420))
+    node _T_2860 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(16420))
     node _T_2862 = eq(_T_2860, UInt<32>(32))
-    node _T_2864 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(56))
+    node _T_2864 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(56))
     node _T_2866 = eq(_T_2864, UInt<32>(32))
-    node _T_2868 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8272))
+    node _T_2868 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8272))
     node _T_2870 = eq(_T_2868, UInt<32>(8192))
-    node _T_2872 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(2415919156))
+    node _T_2872 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(2415919156))
     node _T_2874 = eq(_T_2872, UInt<32>(2415919120))
     node _T_2876 = or(UInt<1>(0), _T_2858)
     node _T_2877 = or(_T_2876, _T_2862)
     node _T_2878 = or(_T_2877, _T_2866)
     node _T_2879 = or(_T_2878, _T_2870)
     node _T_2880 = or(_T_2879, _T_2874)
-    node _T_2882 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(88))
+    node _T_2882 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(88))
     node _T_2884 = eq(_T_2882, UInt<32>(0))
-    node _T_2886 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(32))
+    node _T_2886 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(32))
     node _T_2888 = eq(_T_2886, UInt<32>(0))
-    node _T_2890 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(12))
+    node _T_2890 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(12))
     node _T_2892 = eq(_T_2890, UInt<32>(4))
-    node _T_2894 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(72))
+    node _T_2894 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(72))
     node _T_2896 = eq(_T_2894, UInt<32>(72))
-    node _T_2898 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(16464))
+    node _T_2898 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(16464))
     node _T_2900 = eq(_T_2898, UInt<32>(16464))
     node _T_2902 = or(UInt<1>(0), _T_2884)
     node _T_2903 = or(_T_2902, _T_2888)
     node _T_2904 = or(_T_2903, _T_2892)
     node _T_2905 = or(_T_2904, _T_2896)
     node _T_2906 = or(_T_2905, _T_2900)
-    node _T_2908 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(72))
+    node _T_2908 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(72))
     node _T_2910 = eq(_T_2908, UInt<32>(0))
-    node _T_2912 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(24))
+    node _T_2912 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(24))
     node _T_2914 = eq(_T_2912, UInt<32>(0))
-    node _T_2916 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(16392))
+    node _T_2916 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(16392))
     node _T_2918 = eq(_T_2916, UInt<32>(16384))
     node _T_2920 = or(UInt<1>(0), _T_2910)
     node _T_2921 = or(_T_2920, _T_2858)
     node _T_2922 = or(_T_2921, _T_2914)
     node _T_2923 = or(_T_2922, _T_2918)
     node _T_2924 = cat(_T_2923, _T_2906)
-    node _T_2926 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(16388))
+    node _T_2926 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(16388))
     node _T_2928 = eq(_T_2926, UInt<32>(0))
-    node _T_2930 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(80))
+    node _T_2930 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(80))
     node _T_2932 = eq(_T_2930, UInt<32>(0))
-    node _T_2934 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(36))
+    node _T_2934 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(36))
     node _T_2936 = eq(_T_2934, UInt<32>(0))
     node _T_2938 = or(UInt<1>(0), _T_2928)
     node _T_2939 = or(_T_2938, _T_2932)
     node _T_2940 = or(_T_2939, _T_2858)
     node _T_2941 = or(_T_2940, _T_2936)
     node _T_2942 = or(_T_2941, _T_2914)
-    node _T_2944 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(52))
+    node _T_2944 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(52))
     node _T_2946 = eq(_T_2944, UInt<32>(20))
     node _T_2948 = or(UInt<1>(0), _T_2946)
     node _T_2949 = or(_T_2948, _T_2896)
     node _T_2950 = cat(_T_2949, _T_2942)
-    node _T_2952 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(24))
+    node _T_2952 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(24))
     node _T_2954 = eq(_T_2952, UInt<32>(8))
-    node _T_2956 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(68))
+    node _T_2956 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(68))
     node _T_2958 = eq(_T_2956, UInt<32>(64))
     node _T_2960 = or(UInt<1>(0), _T_2954)
     node _T_2961 = or(_T_2960, _T_2958)
-    node _T_2963 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(20))
+    node _T_2963 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(20))
     node _T_2965 = eq(_T_2963, UInt<32>(20))
     node _T_2967 = or(UInt<1>(0), _T_2954)
     node _T_2968 = or(_T_2967, _T_2965)
-    node _T_2970 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(48))
+    node _T_2970 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(48))
     node _T_2972 = eq(_T_2970, UInt<32>(0))
-    node _T_2974 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8220))
+    node _T_2974 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8220))
     node _T_2976 = eq(_T_2974, UInt<32>(4))
-    node _T_2978 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(20))
+    node _T_2978 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(20))
     node _T_2980 = eq(_T_2978, UInt<32>(16))
     node _T_2982 = or(UInt<1>(0), _T_2972)
     node _T_2983 = or(_T_2982, _T_2976)
     node _T_2984 = or(_T_2983, _T_2980)
     node _T_2985 = cat(_T_2984, _T_2968)
     node _T_2986 = cat(_T_2985, _T_2961)
-    node _T_2988 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(16))
+    node _T_2988 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(16))
     node _T_2990 = eq(_T_2988, UInt<32>(0))
-    node _T_2992 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8))
+    node _T_2992 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8))
     node _T_2994 = eq(_T_2992, UInt<32>(0))
     node _T_2996 = or(UInt<1>(0), _T_2990)
     node _T_2997 = or(_T_2996, _T_2994)
-    node _T_2999 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(12372))
+    node _T_2999 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(12372))
     node _T_3001 = eq(_T_2999, UInt<32>(4112))
-    node _T_3003 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4184))
+    node _T_3003 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4184))
     node _T_3005 = eq(_T_3003, UInt<32>(4160))
-    node _T_3007 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(28740))
+    node _T_3007 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(28740))
     node _T_3009 = eq(_T_3007, UInt<32>(28672))
     node _T_3011 = or(UInt<1>(0), _T_3001)
     node _T_3012 = or(_T_3011, _T_3005)
     node _T_3013 = or(_T_3012, _T_3009)
-    node _T_3015 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(16468))
+    node _T_3015 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(16468))
     node _T_3017 = eq(_T_3015, UInt<32>(64))
-    node _T_3019 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8280))
+    node _T_3019 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8280))
     node _T_3021 = eq(_T_3019, UInt<32>(8256))
-    node _T_3023 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(12372))
+    node _T_3023 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(12372))
     node _T_3025 = eq(_T_3023, UInt<32>(12304))
-    node _T_3027 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(24660))
+    node _T_3027 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(24660))
     node _T_3029 = eq(_T_3027, UInt<32>(24592))
-    node _T_3031 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(1073754164))
+    node _T_3031 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(1073754164))
     node _T_3033 = eq(_T_3031, UInt<32>(1073741872))
-    node _T_3035 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(1073746004))
+    node _T_3035 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(1073746004))
     node _T_3037 = eq(_T_3035, UInt<32>(1073745936))
     node _T_3039 = or(UInt<1>(0), _T_3017)
     node _T_3040 = or(_T_3039, _T_3021)
@@ -319,21 +319,21 @@ circuit RocketCore :
     node _T_3042 = or(_T_3041, _T_3029)
     node _T_3043 = or(_T_3042, _T_3033)
     node _T_3044 = or(_T_3043, _T_3037)
-    node _T_3046 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8276))
+    node _T_3046 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8276))
     node _T_3048 = eq(_T_3046, UInt<32>(8208))
-    node _T_3050 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(1073758292))
+    node _T_3050 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(1073758292))
     node _T_3052 = eq(_T_3050, UInt<32>(16400))
-    node _T_3054 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(20564))
+    node _T_3054 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(20564))
     node _T_3056 = eq(_T_3054, UInt<32>(16400))
-    node _T_3058 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(16472))
+    node _T_3058 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(16472))
     node _T_3060 = eq(_T_3058, UInt<32>(16448))
     node _T_3062 = or(UInt<1>(0), _T_3048)
     node _T_3063 = or(_T_3062, _T_3052)
     node _T_3064 = or(_T_3063, _T_3056)
     node _T_3065 = or(_T_3064, _T_3060)
-    node _T_3067 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(24660))
+    node _T_3067 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(24660))
     node _T_3069 = eq(_T_3067, UInt<32>(8208))
-    node _T_3071 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(1073754196))
+    node _T_3071 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(1073754196))
     node _T_3073 = eq(_T_3071, UInt<32>(1073745936))
     node _T_3075 = or(UInt<1>(0), _T_3069)
     node _T_3076 = or(_T_3075, _T_3060)
@@ -342,11 +342,11 @@ circuit RocketCore :
     node _T_3079 = cat(_T_3044, _T_3013)
     node _T_3080 = cat(_T_3078, _T_3065)
     node _T_3081 = cat(_T_3080, _T_3079)
-    node _T_3083 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(16479))
+    node _T_3083 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(16479))
     node _T_3085 = eq(_T_3083, UInt<32>(3))
-    node _T_3087 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4223))
+    node _T_3087 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4223))
     node _T_3089 = eq(_T_3087, UInt<32>(3))
-    node _T_3091 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(28799))
+    node _T_3091 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(28799))
     node _T_3093 = eq(_T_3091, UInt<32>(4111))
     node _T_3095 = or(UInt<1>(0), _T_3085)
     node _T_3096 = or(_T_3095, _T_2605)
@@ -356,96 +356,96 @@ circuit RocketCore :
     node _T_3100 = or(_T_3099, _T_2669)
     node _T_3101 = or(_T_3100, _T_2693)
     node _T_3102 = or(_T_3101, _T_2697)
-    node _T_3104 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8200))
+    node _T_3104 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8200))
     node _T_3106 = eq(_T_3104, UInt<32>(8))
-    node _T_3108 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(40))
+    node _T_3108 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(40))
     node _T_3110 = eq(_T_3108, UInt<32>(32))
-    node _T_3112 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(402653216))
+    node _T_3112 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(402653216))
     node _T_3114 = eq(_T_3112, UInt<32>(402653216))
-    node _T_3116 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(536870944))
+    node _T_3116 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(536870944))
     node _T_3118 = eq(_T_3116, UInt<32>(536870944))
     node _T_3120 = or(UInt<1>(0), _T_3106)
     node _T_3121 = or(_T_3120, _T_3110)
     node _T_3122 = or(_T_3121, _T_3114)
     node _T_3123 = or(_T_3122, _T_3118)
-    node _T_3125 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(268443656))
+    node _T_3125 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(268443656))
     node _T_3127 = eq(_T_3125, UInt<32>(268443656))
-    node _T_3129 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(1073750024))
+    node _T_3129 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(1073750024))
     node _T_3131 = eq(_T_3129, UInt<32>(1073750024))
     node _T_3133 = or(UInt<1>(0), _T_3127)
     node _T_3134 = or(_T_3133, _T_3131)
-    node _T_3136 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(134217736))
+    node _T_3136 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(134217736))
     node _T_3138 = eq(_T_3136, UInt<32>(134217736))
-    node _T_3140 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(268435464))
+    node _T_3140 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(268435464))
     node _T_3142 = eq(_T_3140, UInt<32>(268435464))
-    node _T_3144 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(2147483656))
+    node _T_3144 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(2147483656))
     node _T_3146 = eq(_T_3144, UInt<32>(2147483656))
     node _T_3148 = or(UInt<1>(0), _T_3106)
     node _T_3149 = or(_T_3148, _T_3138)
     node _T_3150 = or(_T_3149, _T_3142)
     node _T_3151 = or(_T_3150, _T_3146)
-    node _T_3153 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(402661384))
+    node _T_3153 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(402661384))
     node _T_3155 = eq(_T_3153, UInt<32>(8200))
     node _T_3157 = or(UInt<1>(0), _T_3155)
     node _T_3159 = cat(_T_3134, _T_3123)
     node _T_3160 = cat(UInt<1>(0), _T_3157)
     node _T_3161 = cat(_T_3160, _T_3151)
     node _T_3162 = cat(_T_3161, _T_3159)
-    node _T_3164 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4096))
+    node _T_3164 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4096))
     node _T_3166 = eq(_T_3164, UInt<32>(4096))
     node _T_3168 = or(UInt<1>(0), _T_3166)
-    node _T_3170 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8192))
+    node _T_3170 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8192))
     node _T_3172 = eq(_T_3170, UInt<32>(8192))
     node _T_3174 = or(UInt<1>(0), _T_3172)
-    node _T_3176 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(16384))
+    node _T_3176 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(16384))
     node _T_3178 = eq(_T_3176, UInt<32>(16384))
     node _T_3180 = or(UInt<1>(0), _T_3178)
     node _T_3181 = cat(_T_3180, _T_3174)
     node _T_3182 = cat(_T_3181, _T_3168)
-    node _T_3184 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(2147483744))
+    node _T_3184 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(2147483744))
     node _T_3186 = eq(_T_3184, UInt<32>(64))
-    node _T_3188 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(268435552))
+    node _T_3188 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(268435552))
     node _T_3190 = eq(_T_3188, UInt<32>(64))
-    node _T_3192 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(112))
+    node _T_3192 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(112))
     node _T_3194 = eq(_T_3192, UInt<32>(64))
     node _T_3196 = or(UInt<1>(0), _T_3186)
     node _T_3197 = or(_T_3196, _T_3190)
     node _T_3198 = or(_T_3197, _T_3194)
-    node _T_3200 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(124))
+    node _T_3200 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(124))
     node _T_3202 = eq(_T_3200, UInt<32>(36))
-    node _T_3204 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(1073741920))
+    node _T_3204 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(1073741920))
     node _T_3206 = eq(_T_3204, UInt<32>(64))
-    node _T_3208 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(2415919200))
+    node _T_3208 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(2415919200))
     node _T_3210 = eq(_T_3208, UInt<32>(268435520))
     node _T_3212 = or(UInt<1>(0), _T_3202)
     node _T_3213 = or(_T_3212, _T_3206)
     node _T_3214 = or(_T_3213, _T_3194)
     node _T_3215 = or(_T_3214, _T_3210)
     node _T_3217 = or(UInt<1>(0), _T_3194)
-    node _T_3219 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(60))
+    node _T_3219 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(60))
     node _T_3221 = eq(_T_3219, UInt<32>(4))
-    node _T_3223 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(268435552))
+    node _T_3223 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(268435552))
     node _T_3225 = eq(_T_3223, UInt<32>(268435520))
     node _T_3227 = or(UInt<1>(0), _T_3221)
     node _T_3228 = or(_T_3227, _T_3186)
     node _T_3229 = or(_T_3228, _T_3194)
     node _T_3230 = or(_T_3229, _T_3225)
-    node _T_3232 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(33554548))
+    node _T_3232 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(33554548))
     node _T_3234 = eq(_T_3232, UInt<32>(33554480))
     node _T_3236 = or(UInt<1>(0), _T_3234)
-    node _T_3238 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(100))
+    node _T_3238 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(100))
     node _T_3240 = eq(_T_3238, UInt<32>(0))
-    node _T_3242 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(80))
+    node _T_3242 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(80))
     node _T_3244 = eq(_T_3242, UInt<32>(16))
-    node _T_3246 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8228))
+    node _T_3246 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8228))
     node _T_3248 = eq(_T_3246, UInt<32>(36))
-    node _T_3250 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(40))
+    node _T_3250 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(40))
     node _T_3252 = eq(_T_3250, UInt<32>(40))
-    node _T_3254 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4144))
+    node _T_3254 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4144))
     node _T_3256 = eq(_T_3254, UInt<32>(4144))
-    node _T_3258 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8240))
+    node _T_3258 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8240))
     node _T_3260 = eq(_T_3258, UInt<32>(8240))
-    node _T_3262 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(2415919120))
+    node _T_3262 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(2415919120))
     node _T_3264 = eq(_T_3262, UInt<32>(2147483664))
     node _T_3266 = or(UInt<1>(0), _T_3240)
     node _T_3267 = or(_T_3266, _T_3244)
@@ -454,31 +454,31 @@ circuit RocketCore :
     node _T_3270 = or(_T_3269, _T_3256)
     node _T_3271 = or(_T_3270, _T_3260)
     node _T_3272 = or(_T_3271, _T_3264)
-    node _T_3274 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4208))
+    node _T_3274 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4208))
     node _T_3276 = eq(_T_3274, UInt<32>(4208))
     node _T_3278 = or(UInt<1>(0), _T_3276)
-    node _T_3280 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(8304))
+    node _T_3280 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(8304))
     node _T_3282 = eq(_T_3280, UInt<32>(8304))
     node _T_3284 = or(UInt<1>(0), _T_3282)
-    node _T_3286 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(12400))
+    node _T_3286 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(12400))
     node _T_3288 = eq(_T_3286, UInt<32>(112))
     node _T_3290 = or(UInt<1>(0), _T_3288)
     node _T_3291 = cat(_T_3290, _T_3284)
     node _T_3292 = cat(_T_3291, _T_3278)
-    node _T_3294 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(12376))
+    node _T_3294 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(12376))
     node _T_3296 = eq(_T_3294, UInt<32>(4104))
     node _T_3298 = or(UInt<1>(0), _T_3296)
-    node _T_3300 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(12376))
+    node _T_3300 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(12376))
     node _T_3302 = eq(_T_3300, UInt<32>(8))
     node _T_3304 = or(UInt<1>(0), _T_3302)
-    node _T_3306 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(24648))
+    node _T_3306 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(24648))
     node _T_3308 = eq(_T_3306, UInt<32>(8200))
     node _T_3310 = or(UInt<1>(0), _T_3308)
-    node _T_3312 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(4188))
+    node _T_3312 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(4188))
     node _T_3314 = eq(_T_3312, UInt<32>(4100))
-    node _T_3316 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(33554528))
+    node _T_3316 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(33554528))
     node _T_3318 = eq(_T_3316, UInt<32>(33554496))
-    node _T_3320 = and(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, UInt<32>(3489661040))
+    node _T_3320 = and(ibuf.io.inst[0].bits.inst.bits, UInt<32>(3489661040))
     node _T_3322 = eq(_T_3320, UInt<32>(1073741904))
     node _T_3324 = or(UInt<1>(0), _T_3314)
     node _T_3325 = or(_T_3324, _T_3318)
@@ -503,7 +503,7 @@ circuit RocketCore :
     id_ctrl.rfs2 <= _T_3215
     id_ctrl.rfs3 <= _T_3217
     id_ctrl.wfd <= _T_3230
-    id_ctrl.div_wky <= _T_3236
+    id_ctrl.div <= _T_3236
     id_ctrl.wxd <= _T_3272
     id_ctrl.csr <= _T_3292
     id_ctrl.fence_i <= _T_3298
@@ -512,22 +512,22 @@ circuit RocketCore :
     id_ctrl.dp <= _T_3326
     wire id_load_use : UInt<1>
     id_load_use is invalid
-    regreset id_reg_fence : UInt<1>, clock, reset_wky, UInt<1>(0)
+    regreset id_reg_fence : UInt<1>, clock, reset, UInt<1>(0)
     wire _T_3331 : UInt<64>[31]
     wire id_rs_0 : UInt<64>
     id_rs_0 is invalid
-    node _T_3335 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1, UInt<1>(0))
+    node _T_3335 = eq(ibuf.io.inst[0].bits.inst.rs1, UInt<1>(0))
     node _T_3336 = and(UInt<1>(0), _T_3335)
-    node _T_3338 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1, 4, 0)
+    node _T_3338 = bits(ibuf.io.inst[0].bits.inst.rs1, 4, 0)
     node _T_3339 = not(_T_3338)
     node _T_3340 = _T_3331[_T_3339]
     node _T_3341 = mux(_T_3336, UInt<1>(0), _T_3340)
     id_rs_0 <= _T_3341
     wire id_rs_1 : UInt<64>
     id_rs_1 is invalid
-    node _T_3345 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2, UInt<1>(0))
+    node _T_3345 = eq(ibuf.io.inst[0].bits.inst.rs2, UInt<1>(0))
     node _T_3346 = and(UInt<1>(0), _T_3345)
-    node _T_3348 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2, 4, 0)
+    node _T_3348 = bits(ibuf.io.inst[0].bits.inst.rs2, 4, 0)
     node _T_3349 = not(_T_3348)
     node _T_3350 = _T_3331[_T_3349]
     node _T_3351 = mux(_T_3346, UInt<1>(0), _T_3350)
@@ -536,27 +536,27 @@ circuit RocketCore :
     ctrl_killd is invalid
     node _T_3353 = asSInt(ibuf.io.pc)
     node _T_3356 = eq(UInt<3>(3), UInt<3>(5))
-    node _T_3358 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 31, 31)
+    node _T_3358 = bits(ibuf.io.inst[0].bits.inst.bits, 31, 31)
     node _T_3359 = asSInt(_T_3358)
     node _T_3360 = mux(_T_3356, asSInt(UInt<1>(0)), _T_3359)
     node _T_3362 = eq(UInt<3>(3), UInt<3>(2))
-    node _T_3363 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 30, 20)
+    node _T_3363 = bits(ibuf.io.inst[0].bits.inst.bits, 30, 20)
     node _T_3364 = asSInt(_T_3363)
     node _T_3365 = mux(_T_3362, _T_3364, _T_3360)
     node _T_3367 = neq(UInt<3>(3), UInt<3>(2))
     node _T_3369 = neq(UInt<3>(3), UInt<3>(3))
     node _T_3370 = and(_T_3367, _T_3369)
-    node _T_3371 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 19, 12)
+    node _T_3371 = bits(ibuf.io.inst[0].bits.inst.bits, 19, 12)
     node _T_3372 = asSInt(_T_3371)
     node _T_3373 = mux(_T_3370, _T_3360, _T_3372)
     node _T_3375 = eq(UInt<3>(3), UInt<3>(2))
     node _T_3377 = eq(UInt<3>(3), UInt<3>(5))
     node _T_3378 = or(_T_3375, _T_3377)
     node _T_3381 = eq(UInt<3>(3), UInt<3>(3))
-    node _T_3382 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 20, 20)
+    node _T_3382 = bits(ibuf.io.inst[0].bits.inst.bits, 20, 20)
     node _T_3383 = asSInt(_T_3382)
     node _T_3385 = eq(UInt<3>(3), UInt<3>(1))
-    node _T_3386 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 7, 7)
+    node _T_3386 = bits(ibuf.io.inst[0].bits.inst.bits, 7, 7)
     node _T_3387 = asSInt(_T_3386)
     node _T_3388 = mux(_T_3385, _T_3387, _T_3360)
     node _T_3389 = mux(_T_3381, _T_3383, _T_3388)
@@ -564,25 +564,25 @@ circuit RocketCore :
     node _T_3392 = eq(UInt<3>(3), UInt<3>(2))
     node _T_3394 = eq(UInt<3>(3), UInt<3>(5))
     node _T_3395 = or(_T_3392, _T_3394)
-    node _T_3397 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 30, 25)
+    node _T_3397 = bits(ibuf.io.inst[0].bits.inst.bits, 30, 25)
     node _T_3398 = mux(_T_3395, UInt<1>(0), _T_3397)
     node _T_3400 = eq(UInt<3>(3), UInt<3>(2))
     node _T_3403 = eq(UInt<3>(3), UInt<3>(0))
     node _T_3405 = eq(UInt<3>(3), UInt<3>(1))
     node _T_3406 = or(_T_3403, _T_3405)
-    node _T_3407 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 11, 8)
+    node _T_3407 = bits(ibuf.io.inst[0].bits.inst.bits, 11, 8)
     node _T_3409 = eq(UInt<3>(3), UInt<3>(5))
-    node _T_3410 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 19, 16)
-    node _T_3411 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 24, 21)
+    node _T_3410 = bits(ibuf.io.inst[0].bits.inst.bits, 19, 16)
+    node _T_3411 = bits(ibuf.io.inst[0].bits.inst.bits, 24, 21)
     node _T_3412 = mux(_T_3409, _T_3410, _T_3411)
     node _T_3413 = mux(_T_3406, _T_3407, _T_3412)
     node _T_3414 = mux(_T_3400, UInt<1>(0), _T_3413)
     node _T_3416 = eq(UInt<3>(3), UInt<3>(0))
-    node _T_3417 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 7, 7)
+    node _T_3417 = bits(ibuf.io.inst[0].bits.inst.bits, 7, 7)
     node _T_3419 = eq(UInt<3>(3), UInt<3>(4))
-    node _T_3420 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 20, 20)
+    node _T_3420 = bits(ibuf.io.inst[0].bits.inst.bits, 20, 20)
     node _T_3422 = eq(UInt<3>(3), UInt<3>(5))
-    node _T_3423 = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 15, 15)
+    node _T_3423 = bits(ibuf.io.inst[0].bits.inst.bits, 15, 15)
     node _T_3425 = mux(_T_3422, _T_3423, UInt<1>(0))
     node _T_3426 = mux(_T_3419, _T_3420, _T_3425)
     node _T_3427 = mux(_T_3416, _T_3417, _T_3426)
@@ -608,7 +608,7 @@ circuit RocketCore :
     inst csr of CSRFile
     csr.io is invalid
     csr.clock <= clock
-    csr.reset_wky <= reset_wky
+    csr.reset <= reset
     node _T_3450 = eq(id_ctrl.csr, UInt<3>(2))
     node _T_3451 = eq(id_ctrl.csr, UInt<3>(3))
     node _T_3452 = eq(id_ctrl.csr, UInt<3>(1))
@@ -618,7 +618,7 @@ circuit RocketCore :
     node _T_3457 = eq(id_ctrl.csr, UInt<3>(2))
     node _T_3458 = eq(id_ctrl.csr, UInt<3>(3))
     node _T_3459 = or(_T_3457, _T_3458)
-    node _T_3461 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1, UInt<1>(0))
+    node _T_3461 = eq(ibuf.io.inst[0].bits.inst.rs1, UInt<1>(0))
     node id_csr_ren = and(_T_3459, _T_3461)
     node id_csr = mux(id_csr_ren, UInt<3>(5), id_ctrl.csr)
     node _T_3464 = eq(id_csr_ren, UInt<1>(0))
@@ -628,7 +628,7 @@ circuit RocketCore :
     node _T_3468 = eq(id_ctrl.legal, UInt<1>(0))
     node _T_3469 = bits(csr.io.status.isa, 12, 12)
     node _T_3471 = eq(_T_3469, UInt<1>(0))
-    node _T_3472 = and(id_ctrl.div_wky, _T_3471)
+    node _T_3472 = and(id_ctrl.div, _T_3471)
     node _T_3473 = or(_T_3468, _T_3472)
     node _T_3474 = bits(csr.io.status.isa, 0, 0)
     node _T_3476 = eq(_T_3474, UInt<1>(0))
@@ -643,7 +643,7 @@ circuit RocketCore :
     node _T_3486 = or(_T_3481, _T_3485)
     node _T_3487 = bits(csr.io.status.isa, 2, 2)
     node _T_3489 = eq(_T_3487, UInt<1>(0))
-    node _T_3490 = and(ibuf.io.inst_wky[0].bits_wky.rvc, _T_3489)
+    node _T_3490 = and(ibuf.io.inst[0].bits.rvc, _T_3489)
     node _T_3491 = or(_T_3486, _T_3490)
     node _T_3492 = and(id_ctrl.rocc, csr.io.decode.rocc_illegal)
     node _T_3493 = or(_T_3491, _T_3492)
@@ -654,8 +654,8 @@ circuit RocketCore :
     node _T_3499 = or(_T_3493, _T_3498)
     node _T_3500 = and(id_system_insn, csr.io.decode.system_illegal)
     node id_illegal_insn = or(_T_3499, _T_3500)
-    node id_amo_aq = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 26, 26)
-    node id_amo_rl = bits(ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky, 25, 25)
+    node id_amo_aq = bits(ibuf.io.inst[0].bits.inst.bits, 26, 26)
+    node id_amo_rl = bits(ibuf.io.inst[0].bits.inst.bits, 25, 25)
     node _T_3501 = and(id_ctrl.amo, id_amo_rl)
     node id_fence_next = or(id_ctrl.fence, _T_3501)
     node _T_3503 = eq(io.dmem.ordered, UInt<1>(0))
@@ -681,12 +681,12 @@ circuit RocketCore :
     inst bpu of BreakpointUnit
     bpu.io is invalid
     bpu.clock <= clock
-    bpu.reset_wky <= reset_wky
+    bpu.reset <= reset
     bpu.io.status <= csr.io.status
     bpu.io.bp <= csr.io.bp
     bpu.io.pc <= ibuf.io.pc
     bpu.io.ea <= mem_reg_wdata
-    node id_xcpt_if = or(ibuf.io.inst_wky[0].bits_wky.pf0, ibuf.io.inst_wky[0].bits_wky.pf1)
+    node id_xcpt_if = or(ibuf.io.inst[0].bits.pf0, ibuf.io.inst[0].bits.pf1)
     node _T_3552 = or(csr.io.interrupt, bpu.io.debug_if)
     node _T_3553 = or(_T_3552, bpu.io.xcpt_if)
     node _T_3554 = or(_T_3553, id_xcpt_if)
@@ -703,28 +703,28 @@ circuit RocketCore :
     node _T_3564 = eq(mem_ctrl.mem, UInt<1>(0))
     node _T_3565 = and(_T_3562, _T_3564)
     node _T_3566 = and(mem_reg_valid, mem_ctrl.wxd)
-    node _T_3567 = eq(UInt<1>(0), ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1)
+    node _T_3567 = eq(UInt<1>(0), ibuf.io.inst[0].bits.inst.rs1)
     node id_bypass_src_0_0 = and(UInt<1>(1), _T_3567)
-    node _T_3568 = eq(ex_waddr, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1)
+    node _T_3568 = eq(ex_waddr, ibuf.io.inst[0].bits.inst.rs1)
     node id_bypass_src_0_1 = and(_T_3561, _T_3568)
-    node _T_3569 = eq(mem_waddr, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1)
+    node _T_3569 = eq(mem_waddr, ibuf.io.inst[0].bits.inst.rs1)
     node id_bypass_src_0_2 = and(_T_3565, _T_3569)
-    node _T_3570 = eq(mem_waddr, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1)
+    node _T_3570 = eq(mem_waddr, ibuf.io.inst[0].bits.inst.rs1)
     node id_bypass_src_0_3 = and(_T_3566, _T_3570)
-    node _T_3571 = eq(UInt<1>(0), ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2)
+    node _T_3571 = eq(UInt<1>(0), ibuf.io.inst[0].bits.inst.rs2)
     node id_bypass_src_1_0 = and(UInt<1>(1), _T_3571)
-    node _T_3572 = eq(ex_waddr, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2)
+    node _T_3572 = eq(ex_waddr, ibuf.io.inst[0].bits.inst.rs2)
     node id_bypass_src_1_1 = and(_T_3561, _T_3572)
-    node _T_3573 = eq(mem_waddr, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2)
+    node _T_3573 = eq(mem_waddr, ibuf.io.inst[0].bits.inst.rs2)
     node id_bypass_src_1_2 = and(_T_3565, _T_3573)
-    node _T_3574 = eq(mem_waddr, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2)
+    node _T_3574 = eq(mem_waddr, ibuf.io.inst[0].bits.inst.rs2)
     node id_bypass_src_1_3 = and(_T_3566, _T_3574)
     wire bypass_mux : UInt<64>[4]
     bypass_mux is invalid
     bypass_mux[0] <= UInt<1>(0)
     bypass_mux[1] <= mem_reg_wdata
     bypass_mux[2] <= wb_reg_wdata
-    bypass_mux[3] <= io.dmem.resp.bits_wky.data_word_bypass
+    bypass_mux[3] <= io.dmem.resp.bits.data_word_bypass
     reg ex_reg_rs_bypass : UInt<1>[2], clock 
     reg ex_reg_rs_lsb : UInt<2>[2], clock 
     reg ex_reg_rs_msb : UInt<62>[2], clock 
@@ -811,35 +811,35 @@ circuit RocketCore :
     inst alu of ALU
     alu.io is invalid
     alu.clock <= clock
-    alu.reset_wky <= reset_wky
+    alu.reset <= reset
     alu.io.dw <= ex_ctrl.alu_dw
     alu.io.fn <= ex_ctrl.alu_fn
     node _T_3712 = asUInt(ex_op2)
     alu.io.in2 <= _T_3712
     node _T_3713 = asUInt(ex_op1)
     alu.io.in1 <= _T_3713
-    inst div_wky of MulDiv
-    div_wky.io is invalid
-    div_wky.clock <= clock
-    div_wky.reset_wky <= reset_wky
-    node _T_3714 = and(ex_reg_valid, ex_ctrl.div_wky)
-    div_wky.io.req.valid <= _T_3714
-    div_wky.io.req.bits_wky.dw <= ex_ctrl.alu_dw
-    div_wky.io.req.bits_wky.fn <= ex_ctrl.alu_fn
-    div_wky.io.req.bits_wky.in1 <= ex_rs_0
-    div_wky.io.req.bits_wky.in2 <= ex_rs_1
-    div_wky.io.req.bits_wky.tag <= ex_waddr
+    inst div of MulDiv
+    div.io is invalid
+    div.clock <= clock
+    div.reset <= reset
+    node _T_3714 = and(ex_reg_valid, ex_ctrl.div)
+    div.io.req.valid <= _T_3714
+    div.io.req.bits.dw <= ex_ctrl.alu_dw
+    div.io.req.bits.fn <= ex_ctrl.alu_fn
+    div.io.req.bits.in1 <= ex_rs_0
+    div.io.req.bits.in2 <= ex_rs_1
+    div.io.req.bits.tag <= ex_waddr
     node _T_3716 = eq(ctrl_killd, UInt<1>(0))
     ex_reg_valid <= _T_3716
     node _T_3718 = eq(take_pc, UInt<1>(0))
-    node _T_3719 = and(_T_3718, ibuf.io.inst_wky[0].valid)
-    node _T_3720 = and(_T_3719, ibuf.io.inst_wky[0].bits_wky.replay)
+    node _T_3719 = and(_T_3718, ibuf.io.inst[0].valid)
+    node _T_3720 = and(_T_3719, ibuf.io.inst[0].bits.replay)
     ex_reg_replay <= _T_3720
     node _T_3722 = eq(ctrl_killd, UInt<1>(0))
     node _T_3723 = and(_T_3722, id_xcpt)
     ex_reg_xcpt <= _T_3723
     node _T_3725 = eq(take_pc, UInt<1>(0))
-    node _T_3726 = and(_T_3725, ibuf.io.inst_wky[0].valid)
+    node _T_3726 = and(_T_3725, ibuf.io.inst[0].valid)
     node _T_3727 = and(_T_3726, csr.io.interrupt)
     ex_reg_xcpt_interrupt <= _T_3727
     when id_xcpt : 
@@ -847,8 +847,8 @@ circuit RocketCore :
       ex_cause <= id_cause
       skip
 }
-    ex_reg_btb_hit <= ibuf.io.inst_wky[0].bits_wky.btb_hit
-    when ibuf.io.inst_wky[0].bits_wky.btb_hit : 
+    ex_reg_btb_hit <= ibuf.io.inst[0].bits.btb_hit
+    when ibuf.io.inst[0].bits.btb_hit : 
 {
       ex_reg_btb_resp <= ibuf.io.btb_resp
       skip
@@ -857,7 +857,7 @@ circuit RocketCore :
     when _T_3729 : 
 {
       ex_ctrl <= id_ctrl
-      ex_reg_rvc <= ibuf.io.inst_wky[0].bits_wky.rvc
+      ex_reg_rvc <= ibuf.io.inst[0].bits.rvc
       ex_ctrl.csr <= id_csr
       when id_xcpt : 
 {
@@ -866,9 +866,9 @@ circuit RocketCore :
         ex_ctrl.sel_alu1 <= UInt<2>(2)
         ex_ctrl.sel_alu2 <= UInt<2>(0)
         node _T_3735 = eq(bpu.io.xcpt_if, UInt<1>(0))
-        node _T_3737 = eq(ibuf.io.inst_wky[0].bits_wky.pf0, UInt<1>(0))
+        node _T_3737 = eq(ibuf.io.inst[0].bits.pf0, UInt<1>(0))
         node _T_3738 = and(_T_3735, _T_3737)
-        node _T_3739 = and(_T_3738, ibuf.io.inst_wky[0].bits_wky.pf1)
+        node _T_3739 = and(_T_3738, ibuf.io.inst[0].bits.pf1)
         when _T_3739 : 
 {
           ex_ctrl.sel_alu2 <= UInt<2>(1)
@@ -928,10 +928,10 @@ circuit RocketCore :
 }
     node _T_3778 = eq(ctrl_killd, UInt<1>(0))
     node _T_3779 = or(_T_3778, csr.io.interrupt)
-    node _T_3780 = or(_T_3779, ibuf.io.inst_wky[0].bits_wky.replay)
+    node _T_3780 = or(_T_3779, ibuf.io.inst[0].bits.replay)
     when _T_3780 : 
 {
-      ex_reg_inst <= ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky
+      ex_reg_inst <= ibuf.io.inst[0].bits.inst.bits
       ex_reg_pc <= ibuf.io.pc
       skip
 }
@@ -941,8 +941,8 @@ circuit RocketCore :
     node wb_dcache_miss = and(wb_ctrl.mem, _T_3783)
     node _T_3785 = eq(io.dmem.req.ready, UInt<1>(0))
     node _T_3786 = and(ex_ctrl.mem, _T_3785)
-    node _T_3788 = eq(div_wky.io.req.ready, UInt<1>(0))
-    node _T_3789 = and(ex_ctrl.div_wky, _T_3788)
+    node _T_3788 = eq(div.io.req.ready, UInt<1>(0))
+    node _T_3789 = and(ex_ctrl.div, _T_3788)
     node replay_ex_structural = or(_T_3786, _T_3789)
     node replay_ex_load_use = and(wb_dcache_miss, ex_reg_load_use)
     node _T_3790 = or(replay_ex_structural, replay_ex_load_use)
@@ -1129,7 +1129,7 @@ circuit RocketCore :
     node mem_npc = asUInt(_T_4029)
     node _T_4030 = neq(mem_npc, ex_reg_pc)
     node _T_4031 = neq(mem_npc, ibuf.io.pc)
-    node _T_4033 = mux(ibuf.io.inst_wky[0].valid, _T_4031, UInt<1>(1))
+    node _T_4033 = mux(ibuf.io.inst[0].valid, _T_4031, UInt<1>(1))
     node mem_misprediction = mux(ex_pc_valid, _T_4030, _T_4033)
     node _T_4034 = bits(csr.io.status.isa, 2, 2)
     node _T_4036 = eq(_T_4034, UInt<1>(0))
@@ -1249,11 +1249,11 @@ circuit RocketCore :
     node _T_4150 = or(_T_4149, mem_reg_xcpt)
     node _T_4152 = eq(mem_reg_valid, UInt<1>(0))
     node killm_common = or(_T_4150, _T_4152)
-    node _T_4153 = and(div_wky.io.req.ready, div_wky.io.req.valid)
+    node _T_4153 = and(div.io.req.ready, div.io.req.valid)
     reg _T_4154 : UInt<1>, clock 
     _T_4154 <= _T_4153
     node _T_4155 = and(killm_common, _T_4154)
-    div_wky.io.kill <= _T_4155
+    div.io.kill <= _T_4155
     node _T_4156 = or(killm_common, mem_xcpt)
     node ctrl_killm = or(_T_4156, fpu_kill_mem)
     node _T_4158 = eq(ctrl_killm, UInt<1>(0))
@@ -1287,7 +1287,7 @@ circuit RocketCore :
       skip
 }
     node wb_wxd = and(wb_reg_valid, wb_ctrl.wxd)
-    node _T_4170 = or(wb_ctrl.div_wky, wb_dcache_miss)
+    node _T_4170 = or(wb_ctrl.div, wb_dcache_miss)
     node wb_set_sboard = or(_T_4170, wb_ctrl.rocc)
     node replay_wb_common = or(io.dmem.s2_nack, wb_reg_replay)
     node _T_4171 = and(wb_reg_valid, wb_ctrl.rocc)
@@ -1297,30 +1297,30 @@ circuit RocketCore :
     node _T_4174 = or(replay_wb, wb_reg_xcpt)
     node _T_4175 = or(_T_4174, csr.io.eret)
     take_pc_wb <= _T_4175
-    node _T_4176 = bits(io.dmem.resp.bits_wky.tag, 0, 0)
+    node _T_4176 = bits(io.dmem.resp.bits.tag, 0, 0)
     node _T_4177 = bits(_T_4176, 0, 0)
     node dmem_resp_xpu = eq(_T_4177, UInt<1>(0))
-    node _T_4179 = bits(io.dmem.resp.bits_wky.tag, 0, 0)
+    node _T_4179 = bits(io.dmem.resp.bits.tag, 0, 0)
     node dmem_resp_fpu = bits(_T_4179, 0, 0)
-    node dmem_resp_waddr = bits(io.dmem.resp.bits_wky.tag, 5, 1)
-    node dmem_resp_valid = and(io.dmem.resp.valid, io.dmem.resp.bits_wky.has_data)
-    node dmem_resp_replay = and(dmem_resp_valid, io.dmem.resp.bits_wky.replay)
+    node dmem_resp_waddr = bits(io.dmem.resp.bits.tag, 5, 1)
+    node dmem_resp_valid = and(io.dmem.resp.valid, io.dmem.resp.bits.has_data)
+    node dmem_resp_replay = and(dmem_resp_valid, io.dmem.resp.bits.replay)
     node _T_4181 = eq(wb_wxd, UInt<1>(0))
-    div_wky.io.resp.ready <= _T_4181
+    div.io.resp.ready <= _T_4181
     wire ll_wdata : UInt<64>
     ll_wdata is invalid
-    ll_wdata <= div_wky.io.resp.bits_wky.data
+    ll_wdata <= div.io.resp.bits.data
     wire ll_waddr : UInt<5>
     ll_waddr is invalid
-    ll_waddr <= div_wky.io.resp.bits_wky.tag
-    node _T_4182 = and(div_wky.io.resp.ready, div_wky.io.resp.valid)
+    ll_waddr <= div.io.resp.bits.tag
+    node _T_4182 = and(div.io.resp.ready, div.io.resp.valid)
     wire ll_wen : UInt<1>
     ll_wen is invalid
     ll_wen <= _T_4182
     node _T_4183 = and(dmem_resp_replay, dmem_resp_xpu)
     when _T_4183 : 
 {
-      div_wky.io.resp.ready <= UInt<1>(0)
+      div.io.resp.ready <= UInt<1>(0)
       ll_waddr <= dmem_resp_waddr
       ll_wen <= UInt<1>(1)
       skip
@@ -1336,7 +1336,7 @@ circuit RocketCore :
     node _T_4193 = neq(wb_ctrl.csr, UInt<3>(0))
     node _T_4194 = mux(_T_4193, csr.io.rw.rdata, wb_reg_wdata)
     node _T_4195 = mux(ll_wen, ll_wdata, _T_4194)
-    node rf_wdata = mux(_T_4191, io.dmem.resp.bits_wky.data, _T_4195)
+    node rf_wdata = mux(_T_4191, io.dmem.resp.bits.data, _T_4195)
     when rf_wen : 
 {
       node _T_4197 = neq(rf_waddr, UInt<1>(0))
@@ -1346,13 +1346,13 @@ circuit RocketCore :
         node _T_4199 = not(_T_4198)
         node _T_4200 = _T_3331[_T_4199]
         _T_4200 <= rf_wdata
-        node _T_4201 = eq(rf_waddr, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1)
+        node _T_4201 = eq(rf_waddr, ibuf.io.inst[0].bits.inst.rs1)
         when _T_4201 : 
 {
           id_rs_0 <= rf_wdata
           skip
 }
-        node _T_4202 = eq(rf_waddr, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2)
+        node _T_4202 = eq(rf_waddr, ibuf.io.inst[0].bits.inst.rs2)
         when _T_4202 : 
 {
           id_rs_1 <= rf_wdata
@@ -1362,7 +1362,7 @@ circuit RocketCore :
 }
       skip
 }
-    node _T_4203 = bits(ibuf.io.inst_wky[0].bits_wky.raw, 31, 20)
+    node _T_4203 = bits(ibuf.io.inst[0].bits.raw, 31, 20)
     csr.io.decode.csr <= _T_4203
     csr.io.exception <= wb_reg_xcpt
     csr.io.cause <= wb_reg_cause
@@ -1393,20 +1393,20 @@ circuit RocketCore :
     node _T_4227 = cat(_T_4225, _T_4226)
     csr.io.badaddr <= _T_4227
     io.ptw.ptbr <= csr.io.ptbr
-    io.ptw.invalidate_wky <= csr.io.fatc
+    io.ptw.invalidate <= csr.io.fatc
     io.ptw.status <= csr.io.status
     node _T_4228 = bits(wb_reg_inst, 31, 20)
     csr.io.rw.addr <= _T_4228
     node _T_4230 = mux(wb_reg_valid, wb_ctrl.csr, UInt<3>(0))
     csr.io.rw.cmd <= _T_4230
     csr.io.rw.wdata <= wb_reg_wdata
-    node _T_4232 = neq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1, UInt<1>(0))
+    node _T_4232 = neq(ibuf.io.inst[0].bits.inst.rs1, UInt<1>(0))
     node _T_4233 = and(id_ctrl.rxs1, _T_4232)
-    node _T_4235 = neq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2, UInt<1>(0))
+    node _T_4235 = neq(ibuf.io.inst[0].bits.inst.rs2, UInt<1>(0))
     node _T_4236 = and(id_ctrl.rxs2, _T_4235)
-    node _T_4238 = neq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rd, UInt<1>(0))
+    node _T_4238 = neq(ibuf.io.inst[0].bits.inst.rd, UInt<1>(0))
     node _T_4239 = and(id_ctrl.wxd, _T_4238)
-    regreset _T_4241 : UInt<32>, clock, reset_wky, UInt<32>(0)
+    regreset _T_4241 : UInt<32>, clock, reset, UInt<32>(0)
     node _T_4242 = shr(_T_4241, 1)
     node _T_4243 = shl(_T_4242, 1)
     node _T_4246 = dshl(UInt<1>(1), ll_waddr)
@@ -1419,13 +1419,13 @@ circuit RocketCore :
       _T_4241 <= _T_4250
       skip
 }
-    node _T_4252 = dshr(_T_4243, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1)
+    node _T_4252 = dshr(_T_4243, ibuf.io.inst[0].bits.inst.rs1)
     node _T_4253 = bits(_T_4252, 0, 0)
     node _T_4254 = and(_T_4233, _T_4253)
-    node _T_4255 = dshr(_T_4243, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2)
+    node _T_4255 = dshr(_T_4243, ibuf.io.inst[0].bits.inst.rs2)
     node _T_4256 = bits(_T_4255, 0, 0)
     node _T_4257 = and(_T_4236, _T_4256)
-    node _T_4258 = dshr(_T_4243, ibuf.io.inst_wky[0].bits_wky.inst_wky.rd)
+    node _T_4258 = dshr(_T_4243, ibuf.io.inst[0].bits.inst.rd)
     node _T_4259 = bits(_T_4258, 0, 0)
     node _T_4260 = and(_T_4239, _T_4259)
     node _T_4261 = or(_T_4254, _T_4257)
@@ -1443,25 +1443,25 @@ circuit RocketCore :
     node _T_4270 = neq(ex_ctrl.csr, UInt<3>(0))
     node _T_4271 = or(_T_4270, ex_ctrl.jalr)
     node _T_4272 = or(_T_4271, ex_ctrl.mem)
-    node _T_4273 = or(_T_4272, ex_ctrl.div_wky)
+    node _T_4273 = or(_T_4272, ex_ctrl.div)
     node _T_4274 = or(_T_4273, ex_ctrl.fp)
     node ex_cannot_bypass = or(_T_4274, ex_ctrl.rocc)
-    node _T_4275 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1, ex_waddr)
+    node _T_4275 = eq(ibuf.io.inst[0].bits.inst.rs1, ex_waddr)
     node _T_4276 = and(_T_4233, _T_4275)
-    node _T_4277 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2, ex_waddr)
+    node _T_4277 = eq(ibuf.io.inst[0].bits.inst.rs2, ex_waddr)
     node _T_4278 = and(_T_4236, _T_4277)
-    node _T_4279 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rd, ex_waddr)
+    node _T_4279 = eq(ibuf.io.inst[0].bits.inst.rd, ex_waddr)
     node _T_4280 = and(_T_4239, _T_4279)
     node _T_4281 = or(_T_4276, _T_4278)
     node _T_4282 = or(_T_4281, _T_4280)
     node data_hazard_ex = and(ex_ctrl.wxd, _T_4282)
-    node _T_4283 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1, ex_waddr)
+    node _T_4283 = eq(ibuf.io.inst[0].bits.inst.rs1, ex_waddr)
     node _T_4284 = and(io.fpu.dec.ren1, _T_4283)
-    node _T_4285 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2, ex_waddr)
+    node _T_4285 = eq(ibuf.io.inst[0].bits.inst.rs2, ex_waddr)
     node _T_4286 = and(io.fpu.dec.ren2, _T_4285)
-    node _T_4287 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs3, ex_waddr)
+    node _T_4287 = eq(ibuf.io.inst[0].bits.inst.rs3, ex_waddr)
     node _T_4288 = and(io.fpu.dec.ren3, _T_4287)
-    node _T_4289 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rd, ex_waddr)
+    node _T_4289 = eq(ibuf.io.inst[0].bits.inst.rd, ex_waddr)
     node _T_4290 = and(io.fpu.dec.wen, _T_4289)
     node _T_4291 = or(_T_4284, _T_4286)
     node _T_4292 = or(_T_4291, _T_4288)
@@ -1474,25 +1474,25 @@ circuit RocketCore :
     node _T_4298 = neq(mem_ctrl.csr, UInt<3>(0))
     node _T_4299 = and(mem_ctrl.mem, mem_mem_cmd_bh)
     node _T_4300 = or(_T_4298, _T_4299)
-    node _T_4301 = or(_T_4300, mem_ctrl.div_wky)
+    node _T_4301 = or(_T_4300, mem_ctrl.div)
     node _T_4302 = or(_T_4301, mem_ctrl.fp)
     node mem_cannot_bypass = or(_T_4302, mem_ctrl.rocc)
-    node _T_4303 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1, mem_waddr)
+    node _T_4303 = eq(ibuf.io.inst[0].bits.inst.rs1, mem_waddr)
     node _T_4304 = and(_T_4233, _T_4303)
-    node _T_4305 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2, mem_waddr)
+    node _T_4305 = eq(ibuf.io.inst[0].bits.inst.rs2, mem_waddr)
     node _T_4306 = and(_T_4236, _T_4305)
-    node _T_4307 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rd, mem_waddr)
+    node _T_4307 = eq(ibuf.io.inst[0].bits.inst.rd, mem_waddr)
     node _T_4308 = and(_T_4239, _T_4307)
     node _T_4309 = or(_T_4304, _T_4306)
     node _T_4310 = or(_T_4309, _T_4308)
     node data_hazard_mem = and(mem_ctrl.wxd, _T_4310)
-    node _T_4311 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1, mem_waddr)
+    node _T_4311 = eq(ibuf.io.inst[0].bits.inst.rs1, mem_waddr)
     node _T_4312 = and(io.fpu.dec.ren1, _T_4311)
-    node _T_4313 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2, mem_waddr)
+    node _T_4313 = eq(ibuf.io.inst[0].bits.inst.rs2, mem_waddr)
     node _T_4314 = and(io.fpu.dec.ren2, _T_4313)
-    node _T_4315 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs3, mem_waddr)
+    node _T_4315 = eq(ibuf.io.inst[0].bits.inst.rs3, mem_waddr)
     node _T_4316 = and(io.fpu.dec.ren3, _T_4315)
-    node _T_4317 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rd, mem_waddr)
+    node _T_4317 = eq(ibuf.io.inst[0].bits.inst.rd, mem_waddr)
     node _T_4318 = and(io.fpu.dec.wen, _T_4317)
     node _T_4319 = or(_T_4312, _T_4314)
     node _T_4320 = or(_T_4319, _T_4316)
@@ -1504,22 +1504,22 @@ circuit RocketCore :
     node _T_4324 = and(mem_reg_valid, data_hazard_mem)
     node _T_4325 = and(_T_4324, mem_ctrl.mem)
     id_load_use <= _T_4325
-    node _T_4326 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1, wb_waddr)
+    node _T_4326 = eq(ibuf.io.inst[0].bits.inst.rs1, wb_waddr)
     node _T_4327 = and(_T_4233, _T_4326)
-    node _T_4328 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2, wb_waddr)
+    node _T_4328 = eq(ibuf.io.inst[0].bits.inst.rs2, wb_waddr)
     node _T_4329 = and(_T_4236, _T_4328)
-    node _T_4330 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rd, wb_waddr)
+    node _T_4330 = eq(ibuf.io.inst[0].bits.inst.rd, wb_waddr)
     node _T_4331 = and(_T_4239, _T_4330)
     node _T_4332 = or(_T_4327, _T_4329)
     node _T_4333 = or(_T_4332, _T_4331)
     node data_hazard_wb = and(wb_ctrl.wxd, _T_4333)
-    node _T_4334 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1, wb_waddr)
+    node _T_4334 = eq(ibuf.io.inst[0].bits.inst.rs1, wb_waddr)
     node _T_4335 = and(io.fpu.dec.ren1, _T_4334)
-    node _T_4336 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2, wb_waddr)
+    node _T_4336 = eq(ibuf.io.inst[0].bits.inst.rs2, wb_waddr)
     node _T_4337 = and(io.fpu.dec.ren2, _T_4336)
-    node _T_4338 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rs3, wb_waddr)
+    node _T_4338 = eq(ibuf.io.inst[0].bits.inst.rs3, wb_waddr)
     node _T_4339 = and(io.fpu.dec.ren3, _T_4338)
-    node _T_4340 = eq(ibuf.io.inst_wky[0].bits_wky.inst_wky.rd, wb_waddr)
+    node _T_4340 = eq(ibuf.io.inst[0].bits.inst.rd, wb_waddr)
     node _T_4341 = and(io.fpu.dec.wen, _T_4340)
     node _T_4342 = or(_T_4335, _T_4337)
     node _T_4343 = or(_T_4342, _T_4339)
@@ -1528,7 +1528,7 @@ circuit RocketCore :
     node _T_4345 = and(data_hazard_wb, wb_set_sboard)
     node _T_4346 = or(_T_4345, fp_data_hazard_wb)
     node id_wb_hazard = and(wb_reg_valid, _T_4346)
-    regreset _T_4348 : UInt<32>, clock, reset_wky, UInt<32>(0)
+    regreset _T_4348 : UInt<32>, clock, reset, UInt<32>(0)
     node _T_4350 = and(wb_dcache_miss, wb_ctrl.wfd)
     node _T_4351 = or(_T_4350, io.fpu.sboard_set)
     node _T_4352 = and(_T_4351, wb_valid)
@@ -1564,16 +1564,16 @@ circuit RocketCore :
 }
     node _T_4375 = eq(io.fpu.fcsr_rdy, UInt<1>(0))
     node _T_4376 = and(id_csr_en, _T_4375)
-    node _T_4377 = dshr(_T_4348, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs1)
+    node _T_4377 = dshr(_T_4348, ibuf.io.inst[0].bits.inst.rs1)
     node _T_4378 = bits(_T_4377, 0, 0)
     node _T_4379 = and(io.fpu.dec.ren1, _T_4378)
-    node _T_4380 = dshr(_T_4348, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs2)
+    node _T_4380 = dshr(_T_4348, ibuf.io.inst[0].bits.inst.rs2)
     node _T_4381 = bits(_T_4380, 0, 0)
     node _T_4382 = and(io.fpu.dec.ren2, _T_4381)
-    node _T_4383 = dshr(_T_4348, ibuf.io.inst_wky[0].bits_wky.inst_wky.rs3)
+    node _T_4383 = dshr(_T_4348, ibuf.io.inst[0].bits.inst.rs3)
     node _T_4384 = bits(_T_4383, 0, 0)
     node _T_4385 = and(io.fpu.dec.ren3, _T_4384)
-    node _T_4386 = dshr(_T_4348, ibuf.io.inst_wky[0].bits_wky.inst_wky.rd)
+    node _T_4386 = dshr(_T_4348, ibuf.io.inst[0].bits.inst.rd)
     node _T_4387 = bits(_T_4386, 0, 0)
     node _T_4388 = and(io.fpu.dec.wen, _T_4387)
     node _T_4389 = or(_T_4379, _T_4382)
@@ -1602,29 +1602,29 @@ circuit RocketCore :
     node _T_4412 = and(id_ctrl.rocc, rocc_blocked)
     node _T_4413 = or(_T_4411, _T_4412)
     node _T_4415 = eq(wb_wxd, UInt<1>(0))
-    node _T_4416 = and(div_wky.io.resp.valid, _T_4415)
-    node _T_4417 = or(div_wky.io.req.ready, _T_4416)
+    node _T_4416 = and(div.io.resp.valid, _T_4415)
+    node _T_4417 = or(div.io.req.ready, _T_4416)
     node _T_4419 = eq(_T_4417, UInt<1>(0))
-    node _T_4420 = or(_T_4419, div_wky.io.req.valid)
-    node _T_4421 = and(id_ctrl.div_wky, _T_4420)
+    node _T_4420 = or(_T_4419, div.io.req.valid)
+    node _T_4421 = and(id_ctrl.div, _T_4420)
     node _T_4422 = or(_T_4413, _T_4421)
     node _T_4423 = or(_T_4422, id_do_fence)
     node ctrl_stalld = or(_T_4423, csr.io.csr_stall)
-    node _T_4425 = eq(ibuf.io.inst_wky[0].valid, UInt<1>(0))
-    node _T_4426 = or(_T_4425, ibuf.io.inst_wky[0].bits_wky.replay)
+    node _T_4425 = eq(ibuf.io.inst[0].valid, UInt<1>(0))
+    node _T_4426 = or(_T_4425, ibuf.io.inst[0].bits.replay)
     node _T_4427 = or(_T_4426, take_pc_mem_wb)
     node _T_4428 = or(_T_4427, ctrl_stalld)
     node _T_4429 = or(_T_4428, csr.io.interrupt)
     ctrl_killd <= _T_4429
     io.imem.req.valid <= take_pc
     node _T_4431 = eq(take_pc_wb, UInt<1>(0))
-    io.imem.req.bits_wky.speculative <= _T_4431
+    io.imem.req.bits.speculative <= _T_4431
     node _T_4432 = or(wb_reg_xcpt, csr.io.eret)
     node _T_4434 = or(take_pc_mem, UInt<1>(1))
     node _T_4435 = mux(_T_4434, mem_npc, id_npc)
     node _T_4436 = mux(replay_wb, wb_reg_pc, _T_4435)
     node _T_4437 = mux(_T_4432, csr.io.evec, _T_4436)
-    io.imem.req.bits_wky.pc <= _T_4437
+    io.imem.req.bits.pc <= _T_4437
     node _T_4438 = and(wb_reg_valid, wb_ctrl.fence_i)
     node _T_4440 = eq(io.dmem.s2_nack, UInt<1>(0))
     node _T_4441 = and(_T_4438, _T_4440)
@@ -1632,7 +1632,7 @@ circuit RocketCore :
     io.imem.flush_tlb <= csr.io.fatc
     node _T_4443 = eq(ctrl_stalld, UInt<1>(0))
     node _T_4444 = or(_T_4443, csr.io.interrupt)
-    ibuf.io.inst_wky[0].ready <= _T_4444
+    ibuf.io.inst[0].ready <= _T_4444
     node _T_4445 = and(mem_reg_replay, mem_reg_btb_hit)
     node _T_4447 = eq(take_pc_wb, UInt<1>(0))
     node _T_4448 = and(mem_reg_valid, _T_4447)
@@ -1648,61 +1648,61 @@ circuit RocketCore :
     io.imem.btb_update.valid <= _T_4460
     node _T_4462 = eq(mem_reg_replay, UInt<1>(0))
     node _T_4463 = and(_T_4462, mem_cfi)
-    io.imem.btb_update.bits_wky.isValid <= _T_4463
+    io.imem.btb_update.bits.isValid <= _T_4463
     node _T_4464 = or(mem_ctrl.jal, mem_ctrl.jalr)
-    io.imem.btb_update.bits_wky.isJump <= _T_4464
+    io.imem.btb_update.bits.isJump <= _T_4464
     node _T_4465 = bits(mem_reg_inst, 19, 15)
     node _T_4468 = and(_T_4465, UInt<5>(27))
     node _T_4469 = eq(UInt<1>(1), _T_4468)
     node _T_4470 = and(mem_ctrl.jalr, _T_4469)
-    io.imem.btb_update.bits_wky.isReturn <= _T_4470
-    io.imem.btb_update.bits_wky.target <= io.imem.req.bits_wky.pc
+    io.imem.btb_update.bits.isReturn <= _T_4470
+    io.imem.btb_update.bits.target <= io.imem.req.bits.pc
     node _T_4473 = mux(mem_reg_rvc, UInt<1>(0), UInt<2>(2))
     node _T_4474 = add(mem_reg_pc, _T_4473)
     node _T_4475 = tail(_T_4474, 1)
-    io.imem.btb_update.bits_wky.br_pc <= _T_4475
-    node _T_4476 = not(io.imem.btb_update.bits_wky.br_pc)
+    io.imem.btb_update.bits.br_pc <= _T_4475
+    node _T_4476 = not(io.imem.btb_update.bits.br_pc)
     node _T_4478 = or(_T_4476, UInt<2>(3))
     node _T_4479 = not(_T_4478)
-    io.imem.btb_update.bits_wky.pc <= _T_4479
-    io.imem.btb_update.bits_wky.prediction.valid <= mem_reg_btb_hit
-    io.imem.btb_update.bits_wky.prediction.bits_wky <= mem_reg_btb_resp
+    io.imem.btb_update.bits.pc <= _T_4479
+    io.imem.btb_update.bits.prediction.valid <= mem_reg_btb_hit
+    io.imem.btb_update.bits.prediction.bits <= mem_reg_btb_resp
     node _T_4481 = eq(take_pc_wb, UInt<1>(0))
     node _T_4482 = and(mem_reg_valid, _T_4481)
     node _T_4483 = and(_T_4482, mem_ctrl.branch)
     io.imem.bht_update.valid <= _T_4483
-    io.imem.bht_update.bits_wky.pc <= io.imem.btb_update.bits_wky.pc
-    io.imem.bht_update.bits_wky.taken <= mem_br_taken
-    io.imem.bht_update.bits_wky.mispredict <= mem_misprediction
-    io.imem.bht_update.bits_wky.prediction <= io.imem.btb_update.bits_wky.prediction
+    io.imem.bht_update.bits.pc <= io.imem.btb_update.bits.pc
+    io.imem.bht_update.bits.taken <= mem_br_taken
+    io.imem.bht_update.bits.mispredict <= mem_misprediction
+    io.imem.bht_update.bits.prediction <= io.imem.btb_update.bits.prediction
     node _T_4485 = eq(take_pc_wb, UInt<1>(0))
     node _T_4486 = and(mem_reg_valid, _T_4485)
     io.imem.ras_update.valid <= _T_4486
-    io.imem.ras_update.bits_wky.returnAddr <= mem_int_wdata
+    io.imem.ras_update.bits.returnAddr <= mem_int_wdata
     node _T_4487 = bits(mem_waddr, 0, 0)
-    node _T_4488 = and(io.imem.btb_update.bits_wky.isJump, _T_4487)
-    io.imem.ras_update.bits_wky.isCall <= _T_4488
-    io.imem.ras_update.bits_wky.isReturn <= io.imem.btb_update.bits_wky.isReturn
-    io.imem.ras_update.bits_wky.prediction <= io.imem.btb_update.bits_wky.prediction
+    node _T_4488 = and(io.imem.btb_update.bits.isJump, _T_4487)
+    io.imem.ras_update.bits.isCall <= _T_4488
+    io.imem.ras_update.bits.isReturn <= io.imem.btb_update.bits.isReturn
+    io.imem.ras_update.bits.prediction <= io.imem.btb_update.bits.prediction
     node _T_4490 = eq(ctrl_killd, UInt<1>(0))
     node _T_4491 = and(_T_4490, id_ctrl.fp)
     io.fpu.valid <= _T_4491
     io.fpu.killx <= ctrl_killx
     io.fpu.killm <= killm_common
-    io.fpu.inst_wky <= ibuf.io.inst_wky[0].bits_wky.inst_wky.bits_wky
+    io.fpu.inst <= ibuf.io.inst[0].bits.inst.bits
     io.fpu.fromint_data <= ex_rs_0
     node _T_4492 = and(dmem_resp_valid, dmem_resp_fpu)
     io.fpu.dmem_resp_val <= _T_4492
-    io.fpu.dmem_resp_data <= io.dmem.resp.bits_wky.data_word_bypass
-    io.fpu.dmem_resp_type <= io.dmem.resp.bits_wky.typ
+    io.fpu.dmem_resp_data <= io.dmem.resp.bits.data_word_bypass
+    io.fpu.dmem_resp_type <= io.dmem.resp.bits.typ
     io.fpu.dmem_resp_tag <= dmem_resp_waddr
     node _T_4493 = and(ex_reg_valid, ex_ctrl.mem)
     io.dmem.req.valid <= _T_4493
     node ex_dcache_tag = cat(ex_waddr, ex_ctrl.fp)
-    io.dmem.req.bits_wky.tag <= ex_dcache_tag
-    io.dmem.req.bits_wky.cmd <= ex_ctrl.mem_cmd
-    io.dmem.req.bits_wky.typ <= ex_ctrl.mem_type
-    io.dmem.req.bits_wky.phys <= UInt<1>(0)
+    io.dmem.req.bits.tag <= ex_dcache_tag
+    io.dmem.req.bits.cmd <= ex_ctrl.mem_cmd
+    io.dmem.req.bits.typ <= ex_ctrl.mem_type
+    io.dmem.req.bits.phys <= UInt<1>(0)
     node _T_4495 = shr(ex_rs_0, 38)
     node _T_4496 = bits(alu.io.adder_out, 39, 38)
     node _T_4497 = asSInt(_T_4496)
@@ -1721,7 +1721,7 @@ circuit RocketCore :
     node _T_4516 = mux(_T_4502, _T_4504, _T_4515)
     node _T_4517 = bits(alu.io.adder_out, 38, 0)
     node _T_4518 = cat(_T_4516, _T_4517)
-    io.dmem.req.bits_wky.addr <= _T_4518
+    io.dmem.req.bits.addr <= _T_4518
     io.dmem.invalidate_lr <= wb_reg_xcpt
     node _T_4519 = mux(mem_ctrl.fp, io.fpu.store_data, mem_reg_rs2)
     io.dmem.s1_data <= _T_4519
@@ -1736,7 +1736,7 @@ circuit RocketCore :
       node _T_4526 = cat(io.dmem.xcpt.ma.ld, io.dmem.xcpt.ma.st)
       node _T_4527 = cat(_T_4526, _T_4525)
       node _T_4529 = neq(_T_4527, UInt<1>(0))
-      node _T_4530 = or(_T_4529, reset_wky)
+      node _T_4530 = or(_T_4529, reset)
       node _T_4532 = eq(_T_4530, UInt<1>(0))
       when _T_4532 : 
 {
@@ -1751,7 +1751,7 @@ circuit RocketCore :
     node _T_4538 = neq(csr.io.status.xs, UInt<1>(0))
     node _T_4539 = and(wb_reg_xcpt, _T_4538)
     io.rocc.exception <= _T_4539
-    io.rocc.cmd.bits_wky.status <= csr.io.status
+    io.rocc.cmd.bits.status <= csr.io.status
     wire _T_4558 : {funct : UInt<7>, rs2 : UInt<5>, rs1 : UInt<5>, xd : UInt<1>, xs1 : UInt<1>, xs2 : UInt<1>, rd : UInt<5>, opcode : UInt<7>}
     _T_4558 is invalid
     wire _T_4568 : UInt<32>
@@ -1773,9 +1773,9 @@ circuit RocketCore :
     _T_4558.rs2 <= _T_4575
     node _T_4576 = bits(_T_4568, 31, 25)
     _T_4558.funct <= _T_4576
-    io.rocc.cmd.bits_wky.inst_wky <= _T_4558
-    io.rocc.cmd.bits_wky.rs1 <= wb_reg_wdata
-    io.rocc.cmd.bits_wky.rs2 <= wb_reg_rs2
+    io.rocc.cmd.bits.inst <= _T_4558
+    io.rocc.cmd.bits.rs1 <= wb_reg_wdata
+    io.rocc.cmd.bits.rs2 <= wb_reg_rs2
     node _T_4577 = bits(csr.io.time, 31, 0)
     node _T_4579 = mux(rf_wen, rf_waddr, UInt<1>(0))
     node _T_4580 = bits(wb_reg_inst, 19, 15)
@@ -1788,27 +1788,27 @@ circuit RocketCore :
     _T_4584 <= ex_rs_1
     reg _T_4585 : UInt<64>, clock 
     _T_4585 <= _T_4584
-    node _T_4587 = eq(reset_wky, UInt<1>(0))
+    node _T_4587 = eq(reset, UInt<1>(0))
     when _T_4587 : 
 {
       skip
 }
   module IBuf : 
     input clock : Clock
-    input reset_wky : UInt<1>
-    output io : { flip imem : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {btb : {valid : UInt<1>, bits_wky : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}, pc : UInt<40>, data : UInt<32>, mask : UInt<2>, xcpt_if : UInt<1>, replay : UInt<1>}},  flip kill : UInt<1>, pc : UInt<40>, btb_resp : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}, inst_wky : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {pf0 : UInt<1>, pf1 : UInt<1>, replay : UInt<1>, btb_hit : UInt<1>, rvc : UInt<1>, inst_wky : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}, raw : UInt<32>}}[1]}
+    input reset : UInt<1>
+    output io : { flip imem : { flip ready : UInt<1>, valid : UInt<1>, bits : {btb : {valid : UInt<1>, bits : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}, pc : UInt<40>, data : UInt<32>, mask : UInt<2>, xcpt_if : UInt<1>, replay : UInt<1>}},  flip kill : UInt<1>, pc : UInt<40>, btb_resp : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}, inst : { flip ready : UInt<1>, valid : UInt<1>, bits : {pf0 : UInt<1>, pf1 : UInt<1>, replay : UInt<1>, btb_hit : UInt<1>, rvc : UInt<1>, inst : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}, raw : UInt<32>}}[1]}
     io is invalid
     io is invalid
-    regreset nBufValid : UInt<1>, clock, reset_wky, UInt<1>(0)
-    reg buf : {btb : {valid : UInt<1>, bits_wky : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}, pc : UInt<40>, data : UInt<32>, mask : UInt<2>, xcpt_if : UInt<1>, replay : UInt<1>}, clock 
+    regreset nBufValid : UInt<1>, clock, reset, UInt<1>(0)
+    reg buf : {btb : {valid : UInt<1>, bits : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}}, pc : UInt<40>, data : UInt<32>, mask : UInt<2>, xcpt_if : UInt<1>, replay : UInt<1>}, clock 
     reg ibufBTBHit : UInt<1>, clock 
     reg ibufBTBResp : {taken : UInt<1>, mask : UInt<2>, bridx : UInt<1>, target : UInt<39>, entry : UInt<6>, bht : {history : UInt<7>, value : UInt<2>}}, clock 
-    node pcWordBits = bits(io.imem.bits_wky.pc, 1, 1)
+    node pcWordBits = bits(io.imem.bits.pc, 1, 1)
     wire nReady : UInt<2>
     nReady is invalid
     nReady <= UInt<2>(0)
-    node _T_375 = and(io.imem.bits_wky.btb.valid, io.imem.bits_wky.btb.bits_wky.taken)
-    node _T_377 = add(io.imem.bits_wky.btb.bits_wky.bridx, UInt<1>(1))
+    node _T_375 = and(io.imem.bits.btb.valid, io.imem.bits.btb.bits.taken)
+    node _T_377 = add(io.imem.bits.btb.bits.bridx, UInt<1>(1))
     node _T_379 = mux(_T_375, _T_377, UInt<2>(2))
     node _T_380 = sub(_T_379, pcWordBits)
     node _T_381 = asUInt(_T_380)
@@ -1851,27 +1851,27 @@ circuit RocketCore :
       node _T_415 = asUInt(_T_414)
       node _T_416 = tail(_T_415, 1)
       nBufValid <= _T_416
-      buf <= io.imem.bits_wky
-      node _T_417 = shr(io.imem.bits_wky.data, 16)
+      buf <= io.imem.bits
+      node _T_417 = shr(io.imem.bits.data, 16)
       node _T_418 = cat(_T_417, _T_417)
-      node _T_419 = cat(_T_418, io.imem.bits_wky.data)
+      node _T_419 = cat(_T_418, io.imem.bits.data)
       node _T_420 = shl(_T_413, 4)
       node _T_421 = dshr(_T_419, _T_420)
       node _T_422 = bits(_T_421, 15, 0)
       buf.data <= _T_422
       node _T_423 = not(UInt<40>(3))
-      node _T_424 = and(io.imem.bits_wky.pc, _T_423)
+      node _T_424 = and(io.imem.bits.pc, _T_423)
       node _T_425 = shl(nICReady, 1)
-      node _T_426 = add(io.imem.bits_wky.pc, _T_425)
+      node _T_426 = add(io.imem.bits.pc, _T_425)
       node _T_427 = tail(_T_426, 1)
       node _T_428 = and(_T_427, UInt<40>(3))
       node _T_429 = or(_T_424, _T_428)
       buf.pc <= _T_429
-      ibufBTBHit <= io.imem.bits_wky.btb.valid
-      when io.imem.bits_wky.btb.valid : 
+      ibufBTBHit <= io.imem.bits.btb.valid
+      when io.imem.bits.btb.valid : 
 {
-        ibufBTBResp <= io.imem.bits_wky.btb.bits_wky
-        node _T_430 = add(io.imem.bits_wky.btb.bits_wky.bridx, nICReady)
+        ibufBTBResp <= io.imem.bits.btb.bits
+        node _T_430 = add(io.imem.bits.btb.bits.bridx, nICReady)
         node _T_431 = tail(_T_430, 1)
         ibufBTBResp.bridx <= _T_431
         skip
@@ -1889,9 +1889,9 @@ circuit RocketCore :
     node _T_437 = asUInt(_T_436)
     node _T_438 = tail(_T_437, 1)
     node icShiftAmt = bits(_T_438, 1, 0)
-    node _T_439 = bits(io.imem.bits_wky.data, 15, 0)
+    node _T_439 = bits(io.imem.bits.data, 15, 0)
     node _T_440 = cat(_T_439, _T_439)
-    node _T_441 = cat(io.imem.bits_wky.data, _T_440)
+    node _T_441 = cat(io.imem.bits.data, _T_440)
     node _T_442 = shr(_T_441, 48)
     node _T_443 = cat(_T_442, _T_442)
     node _T_444 = cat(_T_443, _T_443)
@@ -1906,7 +1906,7 @@ circuit RocketCore :
     node _T_452 = and(icData, icMask)
     node _T_453 = not(icMask)
     node _T_454 = and(buf.data, _T_453)
-    node inst_wky = or(_T_452, _T_454)
+    node inst = or(_T_452, _T_454)
     node _T_456 = dshl(UInt<1>(1), nValid)
     node _T_458 = sub(_T_456, UInt<1>(1))
     node _T_459 = asUInt(_T_458)
@@ -1918,49 +1918,49 @@ circuit RocketCore :
     node bufMask = tail(_T_465, 1)
     node _T_467 = mux(buf.xcpt_if, bufMask, UInt<1>(0))
     node _T_468 = not(bufMask)
-    node _T_470 = mux(io.imem.bits_wky.xcpt_if, _T_468, UInt<1>(0))
+    node _T_470 = mux(io.imem.bits.xcpt_if, _T_468, UInt<1>(0))
     node _T_471 = or(_T_467, _T_470)
     node xcpt_if = and(valid, _T_471)
     node _T_473 = mux(buf.replay, bufMask, UInt<1>(0))
     node _T_474 = not(bufMask)
-    node _T_476 = mux(io.imem.bits_wky.replay, _T_474, UInt<1>(0))
+    node _T_476 = mux(io.imem.bits.replay, _T_474, UInt<1>(0))
     node _T_477 = or(_T_473, _T_476)
     node ic_replay = and(valid, _T_477)
     node _T_479 = dshl(UInt<1>(1), ibufBTBResp.bridx)
     node ibufBTBHitMask = mux(ibufBTBHit, _T_479, UInt<1>(0))
-    node _T_482 = eq(io.imem.bits_wky.btb.valid, UInt<1>(0))
-    node _T_483 = geq(io.imem.bits_wky.btb.bits_wky.bridx, pcWordBits)
+    node _T_482 = eq(io.imem.bits.btb.valid, UInt<1>(0))
+    node _T_483 = geq(io.imem.bits.btb.bits.bridx, pcWordBits)
     node _T_484 = or(_T_482, _T_483)
-    node _T_485 = or(_T_484, reset_wky)
+    node _T_485 = or(_T_484, reset)
     node _T_487 = eq(_T_485, UInt<1>(0))
     when _T_487 : 
 {
       skip
 }
-    node _T_488 = add(io.imem.bits_wky.btb.bits_wky.bridx, nBufValid)
+    node _T_488 = add(io.imem.bits.btb.bits.bridx, nBufValid)
     node _T_489 = sub(_T_488, pcWordBits)
     node _T_490 = asUInt(_T_489)
     node _T_491 = tail(_T_490, 1)
     node _T_493 = dshl(UInt<1>(1), _T_491)
-    node icBTBHitMask = mux(io.imem.bits_wky.btb.valid, _T_493, UInt<1>(0))
+    node icBTBHitMask = mux(io.imem.bits.btb.valid, _T_493, UInt<1>(0))
     node _T_495 = and(ibufBTBHitMask, bufMask)
     node _T_496 = not(bufMask)
     node _T_497 = and(icBTBHitMask, _T_496)
     node btbHitMask = or(_T_495, _T_497)
     node _T_498 = and(ibufBTBHitMask, bufMask)
     node _T_500 = neq(_T_498, UInt<1>(0))
-    node _T_501 = mux(_T_500, ibufBTBResp, io.imem.bits_wky.btb.bits_wky)
+    node _T_501 = mux(_T_500, ibufBTBResp, io.imem.bits.btb.bits)
     io.btb_resp <= _T_501
     node _T_511 = gt(nBufValid, UInt<1>(0))
-    node _T_512 = mux(_T_511, buf.pc, io.imem.bits_wky.pc)
+    node _T_512 = mux(_T_511, buf.pc, io.imem.bits.pc)
     io.pc <= _T_512
     inst RVCExpander of RVCExpander
     RVCExpander.io is invalid
     RVCExpander.clock <= clock
-    RVCExpander.reset_wky <= reset_wky
-    RVCExpander.io.in <= inst_wky
-    io.inst_wky[0].bits_wky.inst_wky <= RVCExpander.io.out
-    io.inst_wky[0].bits_wky.raw <= inst_wky
+    RVCExpander.reset <= reset
+    RVCExpander.io.in <= inst
+    io.inst[0].bits.inst <= RVCExpander.io.out
+    io.inst[0].bits.raw <= inst
     node _T_514 = dshr(ic_replay, UInt<1>(0))
     node _T_515 = bits(_T_514, 0, 0)
     node _T_517 = eq(RVCExpander.io.rvc, UInt<1>(0))
@@ -1987,18 +1987,18 @@ circuit RocketCore :
     node _T_541 = or(_T_535, _T_540)
     node _T_542 = or(_T_541, _T_527)
     node _T_543 = and(_T_529, _T_542)
-    io.inst_wky[0].valid <= _T_543
+    io.inst[0].valid <= _T_543
     node _T_544 = dshr(xcpt_if, UInt<1>(0))
     node _T_545 = bits(_T_544, 0, 0)
-    io.inst_wky[0].bits_wky.pf0 <= _T_545
+    io.inst[0].bits.pf0 <= _T_545
     node _T_547 = eq(RVCExpander.io.rvc, UInt<1>(0))
     node _T_549 = add(UInt<1>(0), UInt<1>(1))
     node _T_550 = tail(_T_549, 1)
     node _T_551 = dshr(xcpt_if, _T_550)
     node _T_552 = bits(_T_551, 0, 0)
     node _T_553 = and(_T_547, _T_552)
-    io.inst_wky[0].bits_wky.pf1 <= _T_553
-    io.inst_wky[0].bits_wky.replay <= _T_527
+    io.inst[0].bits.pf1 <= _T_553
+    io.inst[0].bits.replay <= _T_527
     node _T_554 = dshr(btbHitMask, UInt<1>(0))
     node _T_555 = bits(_T_554, 0, 0)
     node _T_557 = eq(RVCExpander.io.rvc, UInt<1>(0))
@@ -2008,9 +2008,9 @@ circuit RocketCore :
     node _T_562 = bits(_T_561, 0, 0)
     node _T_563 = and(_T_557, _T_562)
     node _T_564 = or(_T_555, _T_563)
-    io.inst_wky[0].bits_wky.btb_hit <= _T_564
-    io.inst_wky[0].bits_wky.rvc <= RVCExpander.io.rvc
-    node _T_565 = and(io.inst_wky[0].ready, io.inst_wky[0].valid)
+    io.inst[0].bits.btb_hit <= _T_564
+    io.inst[0].bits.rvc <= RVCExpander.io.rvc
+    node _T_565 = and(io.inst[0].ready, io.inst[0].valid)
     when _T_565 : 
 {
       node _T_567 = add(UInt<1>(0), UInt<1>(1))
@@ -2026,13 +2026,13 @@ circuit RocketCore :
     node _T_577 = add(UInt<1>(0), UInt<2>(2))
     node _T_578 = tail(_T_577, 1)
     node _T_579 = mux(RVCExpander.io.rvc, _T_575, _T_578)
-    node _T_580 = shr(inst_wky, 16)
-    node _T_581 = shr(inst_wky, 32)
+    node _T_580 = shr(inst, 16)
+    node _T_581 = shr(inst, 32)
     node _T_582 = mux(RVCExpander.io.rvc, _T_580, _T_581)
   module CSRFile : 
     input clock : Clock
-    input reset_wky : UInt<1>
-    output io : { flip interrupts : {debug : UInt<1>, mtip : UInt<1>, msip : UInt<1>, meip : UInt<1>, seip : UInt<1>},  flip hartid : UInt<64>, rw : { flip addr : UInt<12>,  flip cmd : UInt<3>, rdata : UInt<64>,  flip wdata : UInt<64>}, decode : { flip csr : UInt<12>, fp_illegal : UInt<1>, rocc_illegal : UInt<1>, read_illegal : UInt<1>, write_illegal : UInt<1>, write_flush : UInt<1>, system_illegal : UInt<1>}, csr_stall : UInt<1>, eret : UInt<1>, singleStep : UInt<1>, status : {debug : UInt<1>, isa : UInt<32>, prv : UInt<2>, sd : UInt<1>, zero2 : UInt<27>, sxl : UInt<2>, uxl : UInt<2>, sd_rv32 : UInt<1>, zero1 : UInt<8>, tsr : UInt<1>, tw : UInt<1>, tvm : UInt<1>, mxr : UInt<1>, pum : UInt<1>, mprv : UInt<1>, xs : UInt<2>, fs : UInt<2>, mpp : UInt<2>, hpp : UInt<2>, spp : UInt<1>, mpie : UInt<1>, hpie : UInt<1>, spie : UInt<1>, upie : UInt<1>, mie : UInt<1>, hie : UInt<1>, sie : UInt<1>, uie : UInt<1>}, ptbr : {mode : UInt<4>, asid : UInt<16>, ppn : UInt<44>}, evec : UInt<40>,  flip exception : UInt<1>,  flip retire : UInt<1>, custom_mrw_csrs : UInt<64>[0],  flip cause : UInt<64>,  flip pc : UInt<40>,  flip badaddr : UInt<40>, fatc : UInt<1>, time : UInt<64>, fcsr_rm : UInt<3>,  flip fcsr_flags : {valid : UInt<1>, bits_wky : UInt<5>},  flip rocc_interrupt : UInt<1>, interrupt : UInt<1>, interrupt_cause : UInt<64>, bp : {control : {ttype : UInt<4>, dmode : UInt<1>, maskmax : UInt<6>, reserved : UInt<40>, action : UInt<1>, chain : UInt<1>, zero : UInt<2>, tmatch : UInt<2>, m : UInt<1>, h : UInt<1>, s : UInt<1>, u : UInt<1>, x : UInt<1>, w : UInt<1>, r : UInt<1>}, address : UInt<39>}[1], counters : {eventSel : UInt<64>,  flip inc : UInt<1>}[0]}
+    input reset : UInt<1>
+    output io : { flip interrupts : {debug : UInt<1>, mtip : UInt<1>, msip : UInt<1>, meip : UInt<1>, seip : UInt<1>},  flip hartid : UInt<64>, rw : { flip addr : UInt<12>,  flip cmd : UInt<3>, rdata : UInt<64>,  flip wdata : UInt<64>}, decode : { flip csr : UInt<12>, fp_illegal : UInt<1>, rocc_illegal : UInt<1>, read_illegal : UInt<1>, write_illegal : UInt<1>, write_flush : UInt<1>, system_illegal : UInt<1>}, csr_stall : UInt<1>, eret : UInt<1>, singleStep : UInt<1>, status : {debug : UInt<1>, isa : UInt<32>, prv : UInt<2>, sd : UInt<1>, zero2 : UInt<27>, sxl : UInt<2>, uxl : UInt<2>, sd_rv32 : UInt<1>, zero1 : UInt<8>, tsr : UInt<1>, tw : UInt<1>, tvm : UInt<1>, mxr : UInt<1>, pum : UInt<1>, mprv : UInt<1>, xs : UInt<2>, fs : UInt<2>, mpp : UInt<2>, hpp : UInt<2>, spp : UInt<1>, mpie : UInt<1>, hpie : UInt<1>, spie : UInt<1>, upie : UInt<1>, mie : UInt<1>, hie : UInt<1>, sie : UInt<1>, uie : UInt<1>}, ptbr : {mode : UInt<4>, asid : UInt<16>, ppn : UInt<44>}, evec : UInt<40>,  flip exception : UInt<1>,  flip retire : UInt<1>, custom_mrw_csrs : UInt<64>[0],  flip cause : UInt<64>,  flip pc : UInt<40>,  flip badaddr : UInt<40>, fatc : UInt<1>, time : UInt<64>, fcsr_rm : UInt<3>,  flip fcsr_flags : {valid : UInt<1>, bits : UInt<5>},  flip rocc_interrupt : UInt<1>, interrupt : UInt<1>, interrupt_cause : UInt<64>, bp : {control : {ttype : UInt<4>, dmode : UInt<1>, maskmax : UInt<6>, reserved : UInt<40>, action : UInt<1>, chain : UInt<1>, zero : UInt<2>, tmatch : UInt<2>, m : UInt<1>, h : UInt<1>, s : UInt<1>, u : UInt<1>, x : UInt<1>, w : UInt<1>, r : UInt<1>}, address : UInt<39>}[1], counters : {eventSel : UInt<64>,  flip inc : UInt<1>}[0]}
     io is invalid
     io is invalid
     wire _T_347 : {debug : UInt<1>, isa : UInt<32>, prv : UInt<2>, sd : UInt<1>, zero2 : UInt<27>, sxl : UInt<2>, uxl : UInt<2>, sd_rv32 : UInt<1>, zero1 : UInt<8>, tsr : UInt<1>, tw : UInt<1>, tvm : UInt<1>, mxr : UInt<1>, pum : UInt<1>, mprv : UInt<1>, xs : UInt<2>, fs : UInt<2>, mpp : UInt<2>, hpp : UInt<2>, spp : UInt<1>, mpie : UInt<1>, hpie : UInt<1>, spie : UInt<1>, upie : UInt<1>, mie : UInt<1>, hie : UInt<1>, sie : UInt<1>, uie : UInt<1>}
@@ -2101,7 +2101,7 @@ circuit RocketCore :
     reset_mstatus <= _T_347
     reset_mstatus.mpp <= UInt<2>(3)
     reset_mstatus.prv <= UInt<2>(3)
-    regreset reg_mstatus : {debug : UInt<1>, isa : UInt<32>, prv : UInt<2>, sd : UInt<1>, zero2 : UInt<27>, sxl : UInt<2>, uxl : UInt<2>, sd_rv32 : UInt<1>, zero1 : UInt<8>, tsr : UInt<1>, tw : UInt<1>, tvm : UInt<1>, mxr : UInt<1>, pum : UInt<1>, mprv : UInt<1>, xs : UInt<2>, fs : UInt<2>, mpp : UInt<2>, hpp : UInt<2>, spp : UInt<1>, mpie : UInt<1>, hpie : UInt<1>, spie : UInt<1>, upie : UInt<1>, mie : UInt<1>, hie : UInt<1>, sie : UInt<1>, uie : UInt<1>}, clock, reset_wky, reset_mstatus
+    regreset reg_mstatus : {debug : UInt<1>, isa : UInt<32>, prv : UInt<2>, sd : UInt<1>, zero2 : UInt<27>, sxl : UInt<2>, uxl : UInt<2>, sd_rv32 : UInt<1>, zero1 : UInt<8>, tsr : UInt<1>, tw : UInt<1>, tvm : UInt<1>, mxr : UInt<1>, pum : UInt<1>, mprv : UInt<1>, xs : UInt<2>, fs : UInt<2>, mpp : UInt<2>, hpp : UInt<2>, spp : UInt<1>, mpie : UInt<1>, hpie : UInt<1>, spie : UInt<1>, upie : UInt<1>, mie : UInt<1>, hie : UInt<1>, sie : UInt<1>, uie : UInt<1>}, clock, reset, reset_mstatus
     wire new_prv : UInt<2>
     new_prv is invalid
     new_prv <= reg_mstatus.prv
@@ -2152,7 +2152,7 @@ circuit RocketCore :
     reset_dcsr <= _T_505
     reset_dcsr.xdebugver <= UInt<1>(1)
     reset_dcsr.prv <= UInt<2>(3)
-    regreset reg_dcsr : {xdebugver : UInt<2>, ndreset : UInt<1>, fullreset : UInt<1>, zero3 : UInt<12>, ebreakm : UInt<1>, ebreakh : UInt<1>, ebreaks : UInt<1>, ebreaku : UInt<1>, zero2 : UInt<1>, stopcycle : UInt<1>, stoptime : UInt<1>, cause : UInt<3>, debugint : UInt<1>, zero1 : UInt<1>, halt : UInt<1>, step : UInt<1>, prv : UInt<2>}, clock, reset_wky, reset_dcsr
+    regreset reg_dcsr : {xdebugver : UInt<2>, ndreset : UInt<1>, fullreset : UInt<1>, zero3 : UInt<12>, ebreakm : UInt<1>, ebreakh : UInt<1>, ebreaks : UInt<1>, ebreaku : UInt<1>, zero2 : UInt<1>, stopcycle : UInt<1>, stoptime : UInt<1>, cause : UInt<3>, debugint : UInt<1>, zero1 : UInt<1>, halt : UInt<1>, step : UInt<1>, prv : UInt<2>}, clock, reset, reset_dcsr
     wire _T_607 : {rocc : UInt<1>, meip : UInt<1>, heip : UInt<1>, seip : UInt<1>, ueip : UInt<1>, mtip : UInt<1>, htip : UInt<1>, stip : UInt<1>, utip : UInt<1>, msip : UInt<1>, hsip : UInt<1>, ssip : UInt<1>, usip : UInt<1>}
     _T_607 is invalid
     wire _T_622 : UInt<13>
@@ -2224,7 +2224,7 @@ circuit RocketCore :
     node _T_694 = cat(_T_693, _T_692)
     node _T_695 = cat(_T_694, _T_691)
     node delegable_interrupts = cat(_T_695, _T_689)
-    regreset reg_debug : UInt<1>, clock, reset_wky, UInt<1>(0)
+    regreset reg_debug : UInt<1>, clock, reset, UInt<1>(0)
     node effective_prv = cat(reg_debug, reg_mstatus.prv)
     reg reg_dpc : UInt<40>, clock 
     reg reg_dscratch : UInt<64>, clock 
@@ -2239,7 +2239,7 @@ circuit RocketCore :
     reg reg_mcause : UInt<64>, clock 
     reg reg_mbadaddr : UInt<40>, clock 
     reg reg_mscratch : UInt<64>, clock 
-    regreset reg_mtvec : UInt<32>, clock, reset_wky, UInt<32>(0)
+    regreset reg_mtvec : UInt<32>, clock, reset, UInt<32>(0)
     reg reg_mcounteren : UInt<32>, clock 
     reg reg_scounteren : UInt<32>, clock 
     reg reg_sepc : UInt<40>, clock 
@@ -2248,13 +2248,13 @@ circuit RocketCore :
     reg reg_sscratch : UInt<64>, clock 
     reg reg_stvec : UInt<39>, clock 
     reg reg_sptbr : {mode : UInt<4>, asid : UInt<16>, ppn : UInt<44>}, clock 
-    regreset reg_wfi : UInt<1>, clock, reset_wky, UInt<1>(0)
+    regreset reg_wfi : UInt<1>, clock, reset, UInt<1>(0)
     reg reg_fflags : UInt<5>, clock 
     reg reg_frm : UInt<3>, clock 
-    regreset _T_931 : UInt<6>, clock, reset_wky, UInt<6>(0)
+    regreset _T_931 : UInt<6>, clock, reset, UInt<6>(0)
     node _T_932 = add(_T_931, io.retire)
     _T_931 <= _T_932
-    regreset _T_934 : UInt<58>, clock, reset_wky, UInt<58>(0)
+    regreset _T_934 : UInt<58>, clock, reset, UInt<58>(0)
     node _T_935 = bits(_T_932, 6, 6)
     when _T_935 : 
 {
@@ -2264,10 +2264,10 @@ circuit RocketCore :
       skip
 }
     node _T_939 = cat(_T_934, _T_931)
-    regreset _T_942 : UInt<6>, clock, reset_wky, UInt<6>(0)
+    regreset _T_942 : UInt<6>, clock, reset, UInt<6>(0)
     node _T_943 = add(_T_942, UInt<1>(1))
     _T_942 <= _T_943
-    regreset _T_945 : UInt<58>, clock, reset_wky, UInt<58>(0)
+    regreset _T_945 : UInt<58>, clock, reset, UInt<58>(0)
     node _T_946 = bits(_T_943, 6, 6)
     when _T_946 : 
 {
@@ -2464,7 +2464,7 @@ circuit RocketCore :
       io.interrupt_cause <= _T_1227
       skip
 }
-    regreset reg_misa : UInt<64>, clock, reset_wky, UInt<64>(9223372036856090925)
+    regreset reg_misa : UInt<64>, clock, reset, UInt<64>(9223372036856090925)
     node _T_1229 = cat(io.status.hie, io.status.sie)
     node _T_1230 = cat(_T_1229, io.status.uie)
     node _T_1231 = cat(io.status.upie, io.status.mie)
@@ -3153,7 +3153,7 @@ circuit RocketCore :
     node _T_2346 = add(insn_break, io.exception)
     node _T_2347 = add(_T_2345, _T_2346)
     node _T_2349 = leq(_T_2347, UInt<1>(1))
-    node _T_2350 = or(_T_2349, reset_wky)
+    node _T_2350 = or(_T_2349, reset)
     node _T_2352 = eq(_T_2350, UInt<1>(0))
     when _T_2352 : 
 {
@@ -3174,7 +3174,7 @@ circuit RocketCore :
     node _T_2359 = eq(reg_wfi, UInt<1>(0))
     node _T_2361 = eq(io.retire, UInt<1>(0))
     node _T_2362 = or(_T_2359, _T_2361)
-    node _T_2363 = or(_T_2362, reset_wky)
+    node _T_2363 = or(_T_2362, reset)
     node _T_2365 = eq(_T_2363, UInt<1>(0))
     when _T_2365 : 
 {
@@ -3195,7 +3195,7 @@ circuit RocketCore :
     node _T_2372 = eq(io.singleStep, UInt<1>(0))
     node _T_2374 = leq(io.retire, UInt<1>(1))
     node _T_2375 = or(_T_2372, _T_2374)
-    node _T_2376 = or(_T_2375, reset_wky)
+    node _T_2376 = or(_T_2375, reset)
     node _T_2378 = eq(_T_2376, UInt<1>(0))
     when _T_2378 : 
 {
@@ -3204,7 +3204,7 @@ circuit RocketCore :
     node _T_2380 = eq(reg_singleStepped, UInt<1>(0))
     node _T_2382 = eq(io.retire, UInt<1>(0))
     node _T_2383 = or(_T_2380, _T_2382)
-    node _T_2384 = or(_T_2383, reset_wky)
+    node _T_2384 = or(_T_2383, reset)
     node _T_2386 = eq(_T_2384, UInt<1>(0))
     when _T_2386 : 
 {
@@ -3610,7 +3610,7 @@ circuit RocketCore :
     io.fcsr_rm <= reg_frm
     when io.fcsr_flags.valid : 
 {
-      node _T_2862 = or(reg_fflags, io.fcsr_flags.bits_wky)
+      node _T_2862 = or(reg_fflags, io.fcsr_flags.bits)
       reg_fflags <= _T_2862
       skip
 }
@@ -4175,7 +4175,7 @@ circuit RocketCore :
     reg_bp[0].control.reserved <= UInt<1>(0)
     reg_bp[0].control.zero <= UInt<1>(0)
     reg_bp[0].control.h <= UInt<1>(0)
-    when reset_wky : 
+    when reset : 
 {
       reg_bp[0].control.action <= UInt<1>(0)
       reg_bp[0].control.dmode <= UInt<1>(0)
@@ -4189,7 +4189,7 @@ circuit RocketCore :
     reg_bp[1].control.reserved <= UInt<1>(0)
     reg_bp[1].control.zero <= UInt<1>(0)
     reg_bp[1].control.h <= UInt<1>(0)
-    when reset_wky : 
+    when reset : 
 {
       reg_bp[1].control.action <= UInt<1>(0)
       reg_bp[1].control.dmode <= UInt<1>(0)
@@ -4242,7 +4242,7 @@ circuit RocketCore :
     reg_bp[1] <= _T_3556
   module BreakpointUnit : 
     input clock : Clock
-    input reset_wky : UInt<1>
+    input reset : UInt<1>
     output io : { flip status : {debug : UInt<1>, isa : UInt<32>, prv : UInt<2>, sd : UInt<1>, zero2 : UInt<27>, sxl : UInt<2>, uxl : UInt<2>, sd_rv32 : UInt<1>, zero1 : UInt<8>, tsr : UInt<1>, tw : UInt<1>, tvm : UInt<1>, mxr : UInt<1>, pum : UInt<1>, mprv : UInt<1>, xs : UInt<2>, fs : UInt<2>, mpp : UInt<2>, hpp : UInt<2>, spp : UInt<1>, mpie : UInt<1>, hpie : UInt<1>, spie : UInt<1>, upie : UInt<1>, mie : UInt<1>, hie : UInt<1>, sie : UInt<1>, uie : UInt<1>},  flip bp : {control : {ttype : UInt<4>, dmode : UInt<1>, maskmax : UInt<6>, reserved : UInt<40>, action : UInt<1>, chain : UInt<1>, zero : UInt<2>, tmatch : UInt<2>, m : UInt<1>, h : UInt<1>, s : UInt<1>, u : UInt<1>, x : UInt<1>, w : UInt<1>, r : UInt<1>}, address : UInt<39>}[1],  flip pc : UInt<39>,  flip ea : UInt<39>, xcpt_if : UInt<1>, xcpt_ld : UInt<1>, xcpt_st : UInt<1>, debug_if : UInt<1>, debug_ld : UInt<1>, debug_st : UInt<1>}
     io is invalid
     io is invalid
@@ -4388,7 +4388,7 @@ circuit RocketCore :
     node _T_331 = or(_T_319, _T_317)
   module ALU : 
     input clock : Clock
-    input reset_wky : UInt<1>
+    input reset : UInt<1>
     output io : { flip dw : UInt<1>,  flip fn : UInt<4>,  flip in2 : UInt<64>,  flip in1 : UInt<64>, out : UInt<64>, adder_out : UInt<64>, cmp_out : UInt<1>}
     io is invalid
     io is invalid
@@ -4605,11 +4605,11 @@ circuit RocketCore :
 }
   module MulDiv : 
     input clock : Clock
-    input reset_wky : UInt<1>
-    output io : { flip req : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {fn : UInt<4>, dw : UInt<1>, in1 : UInt<64>, in2 : UInt<64>, tag : UInt<5>}},  flip kill : UInt<1>, resp : { flip ready : UInt<1>, valid : UInt<1>, bits_wky : {data : UInt<64>, tag : UInt<5>}}}
+    input reset : UInt<1>
+    output io : { flip req : { flip ready : UInt<1>, valid : UInt<1>, bits : {fn : UInt<4>, dw : UInt<1>, in1 : UInt<64>, in2 : UInt<64>, tag : UInt<5>}},  flip kill : UInt<1>, resp : { flip ready : UInt<1>, valid : UInt<1>, bits : {data : UInt<64>, tag : UInt<5>}}}
     io is invalid
     io is invalid
-    regreset state : UInt<3>, clock, reset_wky, UInt<3>(0)
+    regreset state : UInt<3>, clock, reset, UInt<3>(0)
     reg req : {fn : UInt<4>, dw : UInt<1>, in1 : UInt<64>, in2 : UInt<64>, tag : UInt<5>}, clock 
     reg count : UInt<7>, clock 
     reg neg_out : UInt<1>, clock 
@@ -4617,22 +4617,22 @@ circuit RocketCore :
     reg isHi : UInt<1>, clock 
     reg divisor : UInt<65>, clock 
     reg remainder : UInt<130>, clock 
-    node _T_79 = and(io.req.bits_wky.fn, UInt<4>(4))
+    node _T_79 = and(io.req.bits.fn, UInt<4>(4))
     node _T_81 = eq(_T_79, UInt<4>(0))
-    node _T_83 = and(io.req.bits_wky.fn, UInt<4>(8))
+    node _T_83 = and(io.req.bits.fn, UInt<4>(8))
     node _T_85 = eq(_T_83, UInt<4>(8))
     node _T_87 = or(UInt<1>(0), _T_81)
     node _T_88 = or(_T_87, _T_85)
-    node _T_90 = and(io.req.bits_wky.fn, UInt<4>(5))
+    node _T_90 = and(io.req.bits.fn, UInt<4>(5))
     node _T_92 = eq(_T_90, UInt<4>(1))
-    node _T_94 = and(io.req.bits_wky.fn, UInt<4>(2))
+    node _T_94 = and(io.req.bits.fn, UInt<4>(2))
     node _T_96 = eq(_T_94, UInt<4>(2))
     node _T_98 = or(UInt<1>(0), _T_92)
     node _T_99 = or(_T_98, _T_96)
     node _T_100 = or(_T_99, _T_85)
-    node _T_102 = and(io.req.bits_wky.fn, UInt<4>(9))
+    node _T_102 = and(io.req.bits.fn, UInt<4>(9))
     node _T_104 = eq(_T_102, UInt<4>(0))
-    node _T_106 = and(io.req.bits_wky.fn, UInt<4>(3))
+    node _T_106 = and(io.req.bits.fn, UInt<4>(3))
     node _T_108 = eq(_T_106, UInt<4>(0))
     node _T_110 = or(UInt<1>(0), _T_104)
     node _T_111 = or(_T_110, _T_81)
@@ -4643,29 +4643,29 @@ circuit RocketCore :
     node cmdHi = bits(_T_100, 0, 0)
     node lhsSigned = bits(_T_112, 0, 0)
     node rhsSigned = bits(_T_115, 0, 0)
-    node _T_118 = eq(io.req.bits_wky.dw, UInt<1>(0))
+    node _T_118 = eq(io.req.bits.dw, UInt<1>(0))
     node _T_119 = and(UInt<1>(1), _T_118)
-    node _T_120 = bits(io.req.bits_wky.in1, 31, 31)
-    node _T_121 = bits(io.req.bits_wky.in1, 63, 63)
+    node _T_120 = bits(io.req.bits.in1, 31, 31)
+    node _T_121 = bits(io.req.bits.in1, 63, 63)
     node _T_122 = mux(_T_119, _T_120, _T_121)
     node lhs_sign = and(lhsSigned, _T_122)
     node _T_123 = bits(lhs_sign, 0, 0)
     node _T_126 = mux(_T_123, UInt<32>(4294967295), UInt<32>(0))
-    node _T_127 = bits(io.req.bits_wky.in1, 63, 32)
+    node _T_127 = bits(io.req.bits.in1, 63, 32)
     node _T_128 = mux(_T_119, _T_126, _T_127)
-    node _T_129 = bits(io.req.bits_wky.in1, 31, 0)
+    node _T_129 = bits(io.req.bits.in1, 31, 0)
     node lhs_in = cat(_T_128, _T_129)
-    node _T_132 = eq(io.req.bits_wky.dw, UInt<1>(0))
+    node _T_132 = eq(io.req.bits.dw, UInt<1>(0))
     node _T_133 = and(UInt<1>(1), _T_132)
-    node _T_134 = bits(io.req.bits_wky.in2, 31, 31)
-    node _T_135 = bits(io.req.bits_wky.in2, 63, 63)
+    node _T_134 = bits(io.req.bits.in2, 31, 31)
+    node _T_135 = bits(io.req.bits.in2, 63, 63)
     node _T_136 = mux(_T_133, _T_134, _T_135)
     node rhs_sign = and(rhsSigned, _T_136)
     node _T_137 = bits(rhs_sign, 0, 0)
     node _T_140 = mux(_T_137, UInt<32>(4294967295), UInt<32>(0))
-    node _T_141 = bits(io.req.bits_wky.in2, 63, 32)
+    node _T_141 = bits(io.req.bits.in2, 63, 32)
     node _T_142 = mux(_T_133, _T_140, _T_141)
-    node _T_143 = bits(io.req.bits_wky.in2, 31, 0)
+    node _T_143 = bits(io.req.bits.in2, 31, 0)
     node rhs_in = cat(_T_142, _T_143)
     node _T_144 = bits(remainder, 128, 64)
     node _T_145 = sub(_T_144, divisor)
@@ -5172,10 +5172,10 @@ circuit RocketCore :
       node _T_694 = cat(rhs_sign, rhs_in)
       divisor <= _T_694
       remainder <= lhs_in
-      req <= io.req.bits_wky
+      req <= io.req.bits
       skip
 }
-    io.resp.bits_wky <= req
+    io.resp.bits <= req
     node _T_697 = eq(req.dw, UInt<1>(0))
     node _T_698 = and(UInt<1>(1), _T_697)
     node _T_699 = bits(remainder, 31, 31)
@@ -5185,15 +5185,15 @@ circuit RocketCore :
     node _T_705 = cat(_T_703, _T_704)
     node _T_706 = bits(remainder, 63, 0)
     node _T_707 = mux(_T_698, _T_705, _T_706)
-    io.resp.bits_wky.data <= _T_707
+    io.resp.bits.data <= _T_707
     node _T_708 = eq(state, UInt<3>(5))
     io.resp.valid <= _T_708
     node _T_709 = eq(state, UInt<3>(0))
     io.req.ready <= _T_709
   module RVCExpander : 
     input clock : Clock
-    input reset_wky : UInt<1>
-    output io : { flip in : UInt<32>, out : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}, rvc : UInt<1>}
+    input reset : UInt<1>
+    output io : { flip in : UInt<32>, out : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}, rvc : UInt<1>}
     io is invalid
     io is invalid
     node _T_12 = bits(io.in, 1, 0)
@@ -5221,9 +5221,9 @@ circuit RocketCore :
     node _T_44 = bits(io.in, 4, 2)
     node _T_45 = cat(UInt<2>(1), _T_44)
     node _T_46 = bits(io.in, 31, 27)
-    wire _T_53 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_53 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_53 is invalid
-    _T_53.bits_wky <= _T_38
+    _T_53.bits <= _T_38
     _T_53.rd <= _T_41
     _T_53.rs1 <= UInt<5>(2)
     _T_53.rs2 <= _T_45
@@ -5247,9 +5247,9 @@ circuit RocketCore :
     node _T_83 = bits(io.in, 4, 2)
     node _T_84 = cat(UInt<2>(1), _T_83)
     node _T_85 = bits(io.in, 31, 27)
-    wire _T_92 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_92 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_92 is invalid
-    _T_92.bits_wky <= _T_75
+    _T_92.bits <= _T_75
     _T_92.rd <= _T_78
     _T_92.rs1 <= _T_81
     _T_92.rs2 <= _T_84
@@ -5275,9 +5275,9 @@ circuit RocketCore :
     node _T_124 = bits(io.in, 4, 2)
     node _T_125 = cat(UInt<2>(1), _T_124)
     node _T_126 = bits(io.in, 31, 27)
-    wire _T_133 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_133 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_133 is invalid
-    _T_133.bits_wky <= _T_116
+    _T_133.bits <= _T_116
     _T_133.rd <= _T_119
     _T_133.rs1 <= _T_122
     _T_133.rs2 <= _T_125
@@ -5301,9 +5301,9 @@ circuit RocketCore :
     node _T_163 = bits(io.in, 4, 2)
     node _T_164 = cat(UInt<2>(1), _T_163)
     node _T_165 = bits(io.in, 31, 27)
-    wire _T_172 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_172 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_172 is invalid
-    _T_172.bits_wky <= _T_155
+    _T_172.bits <= _T_155
     _T_172.rd <= _T_158
     _T_172.rs1 <= _T_161
     _T_172.rs2 <= _T_164
@@ -5338,9 +5338,9 @@ circuit RocketCore :
     node _T_214 = bits(io.in, 4, 2)
     node _T_215 = cat(UInt<2>(1), _T_214)
     node _T_216 = bits(io.in, 31, 27)
-    wire _T_223 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_223 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_223 is invalid
-    _T_223.bits_wky <= _T_206
+    _T_223.bits <= _T_206
     _T_223.rd <= _T_209
     _T_223.rs1 <= _T_212
     _T_223.rs2 <= _T_215
@@ -5371,9 +5371,9 @@ circuit RocketCore :
     node _T_261 = bits(io.in, 4, 2)
     node _T_262 = cat(UInt<2>(1), _T_261)
     node _T_263 = bits(io.in, 31, 27)
-    wire _T_270 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_270 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_270 is invalid
-    _T_270.bits_wky <= _T_253
+    _T_270.bits <= _T_253
     _T_270.rd <= _T_256
     _T_270.rs1 <= _T_259
     _T_270.rs2 <= _T_262
@@ -5408,9 +5408,9 @@ circuit RocketCore :
     node _T_312 = bits(io.in, 4, 2)
     node _T_313 = cat(UInt<2>(1), _T_312)
     node _T_314 = bits(io.in, 31, 27)
-    wire _T_321 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_321 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_321 is invalid
-    _T_321.bits_wky <= _T_304
+    _T_321.bits <= _T_304
     _T_321.rd <= _T_307
     _T_321.rs1 <= _T_310
     _T_321.rs2 <= _T_313
@@ -5441,9 +5441,9 @@ circuit RocketCore :
     node _T_359 = bits(io.in, 4, 2)
     node _T_360 = cat(UInt<2>(1), _T_359)
     node _T_361 = bits(io.in, 31, 27)
-    wire _T_368 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_368 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_368 is invalid
-    _T_368.bits_wky <= _T_351
+    _T_368.bits <= _T_351
     _T_368.rd <= _T_354
     _T_368.rs1 <= _T_357
     _T_368.rs2 <= _T_360
@@ -5464,9 +5464,9 @@ circuit RocketCore :
     node _T_392 = bits(io.in, 4, 2)
     node _T_393 = cat(UInt<2>(1), _T_392)
     node _T_394 = bits(io.in, 31, 27)
-    wire _T_401 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_401 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_401 is invalid
-    _T_401.bits_wky <= _T_388
+    _T_401.bits <= _T_388
     _T_401.rd <= _T_389
     _T_401.rs1 <= _T_390
     _T_401.rs2 <= _T_393
@@ -5490,9 +5490,9 @@ circuit RocketCore :
     node _T_430 = bits(io.in, 4, 2)
     node _T_431 = cat(UInt<2>(1), _T_430)
     node _T_432 = bits(io.in, 31, 27)
-    wire _T_439 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_439 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_439 is invalid
-    _T_439.bits_wky <= _T_426
+    _T_439.bits <= _T_426
     _T_439.rd <= _T_427
     _T_439.rs1 <= _T_428
     _T_439.rs2 <= _T_431
@@ -5511,9 +5511,9 @@ circuit RocketCore :
     node _T_463 = bits(io.in, 4, 2)
     node _T_464 = cat(UInt<2>(1), _T_463)
     node _T_465 = bits(io.in, 31, 27)
-    wire _T_472 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_472 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_472 is invalid
-    _T_472.bits_wky <= _T_459
+    _T_472.bits <= _T_459
     _T_472.rd <= _T_460
     _T_472.rs1 <= UInt<5>(0)
     _T_472.rs2 <= _T_464
@@ -5540,9 +5540,9 @@ circuit RocketCore :
     node _T_506 = bits(io.in, 4, 2)
     node _T_507 = cat(UInt<2>(1), _T_506)
     node _T_508 = bits(io.in, 31, 27)
-    wire _T_515 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_515 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_515 is invalid
-    _T_515.bits_wky <= _T_502
+    _T_515.bits <= _T_502
     _T_515.rd <= _T_503
     _T_515.rs1 <= _T_504
     _T_515.rs2 <= _T_507
@@ -5582,9 +5582,9 @@ circuit RocketCore :
     node _T_565 = bits(io.in, 4, 2)
     node _T_566 = cat(UInt<2>(1), _T_565)
     node _T_567 = bits(io.in, 31, 27)
-    wire _T_574 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_574 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_574 is invalid
-    _T_574.bits_wky <= _T_561
+    _T_574.bits <= _T_561
     _T_574.rd <= _T_562
     _T_574.rs1 <= _T_563
     _T_574.rs2 <= _T_566
@@ -5683,9 +5683,9 @@ circuit RocketCore :
     node _T_730 = bits(io.in, 4, 2)
     node _T_731 = cat(UInt<2>(1), _T_730)
     node _T_732 = bits(io.in, 31, 27)
-    wire _T_739 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_739 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_739 is invalid
-    _T_739.bits_wky <= _T_722
+    _T_739.bits <= _T_722
     _T_739.rd <= _T_725
     _T_739.rs1 <= _T_728
     _T_739.rs2 <= _T_731
@@ -5776,9 +5776,9 @@ circuit RocketCore :
     node _T_845 = bits(io.in, 4, 2)
     node _T_846 = cat(UInt<2>(1), _T_845)
     node _T_847 = bits(io.in, 31, 27)
-    wire _T_854 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_854 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_854 is invalid
-    _T_854.bits_wky <= _T_839
+    _T_854.bits <= _T_839
     _T_854.rd <= UInt<5>(0)
     _T_854.rs1 <= _T_843
     _T_854.rs2 <= _T_846
@@ -5849,9 +5849,9 @@ circuit RocketCore :
     node _T_941 = bits(io.in, 9, 7)
     node _T_942 = cat(UInt<2>(1), _T_941)
     node _T_944 = bits(io.in, 31, 27)
-    wire _T_951 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_951 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_951 is invalid
-    _T_951.bits_wky <= _T_936
+    _T_951.bits <= _T_936
     _T_951.rd <= _T_939
     _T_951.rs1 <= _T_942
     _T_951.rs2 <= UInt<5>(0)
@@ -5920,9 +5920,9 @@ circuit RocketCore :
     node _T_1036 = bits(io.in, 9, 7)
     node _T_1037 = cat(UInt<2>(1), _T_1036)
     node _T_1039 = bits(io.in, 31, 27)
-    wire _T_1046 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1046 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1046 is invalid
-    _T_1046.bits_wky <= _T_1033
+    _T_1046.bits <= _T_1033
     _T_1046.rd <= UInt<5>(0)
     _T_1046.rs1 <= _T_1037
     _T_1046.rs2 <= UInt<5>(0)
@@ -5940,9 +5940,9 @@ circuit RocketCore :
     node _T_1064 = bits(io.in, 11, 7)
     node _T_1065 = bits(io.in, 6, 2)
     node _T_1066 = bits(io.in, 31, 27)
-    wire _T_1073 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1073 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1073 is invalid
-    _T_1073.bits_wky <= _T_1062
+    _T_1073.bits <= _T_1062
     _T_1073.rd <= _T_1063
     _T_1073.rs1 <= _T_1064
     _T_1073.rs2 <= _T_1065
@@ -5961,9 +5961,9 @@ circuit RocketCore :
     node _T_1094 = bits(io.in, 11, 7)
     node _T_1096 = bits(io.in, 6, 2)
     node _T_1097 = bits(io.in, 31, 27)
-    wire _T_1104 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1104 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1104 is invalid
-    _T_1104.bits_wky <= _T_1093
+    _T_1104.bits <= _T_1093
     _T_1104.rd <= _T_1094
     _T_1104.rs1 <= UInt<5>(2)
     _T_1104.rs2 <= _T_1096
@@ -5982,9 +5982,9 @@ circuit RocketCore :
     node _T_1125 = bits(io.in, 11, 7)
     node _T_1127 = bits(io.in, 6, 2)
     node _T_1128 = bits(io.in, 31, 27)
-    wire _T_1135 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1135 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1135 is invalid
-    _T_1135.bits_wky <= _T_1124
+    _T_1135.bits <= _T_1124
     _T_1135.rd <= _T_1125
     _T_1135.rs1 <= UInt<5>(2)
     _T_1135.rs2 <= _T_1127
@@ -6003,9 +6003,9 @@ circuit RocketCore :
     node _T_1156 = bits(io.in, 11, 7)
     node _T_1158 = bits(io.in, 6, 2)
     node _T_1159 = bits(io.in, 31, 27)
-    wire _T_1166 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1166 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1166 is invalid
-    _T_1166.bits_wky <= _T_1155
+    _T_1166.bits <= _T_1155
     _T_1166.rd <= _T_1156
     _T_1166.rs1 <= UInt<5>(2)
     _T_1166.rs2 <= _T_1158
@@ -6019,9 +6019,9 @@ circuit RocketCore :
     node _T_1181 = bits(io.in, 11, 7)
     node _T_1183 = bits(io.in, 6, 2)
     node _T_1184 = bits(io.in, 31, 27)
-    wire _T_1191 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1191 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1191 is invalid
-    _T_1191.bits_wky <= _T_1180
+    _T_1191.bits <= _T_1180
     _T_1191.rd <= _T_1181
     _T_1191.rs1 <= UInt<5>(0)
     _T_1191.rs2 <= _T_1183
@@ -6037,9 +6037,9 @@ circuit RocketCore :
     node _T_1207 = bits(io.in, 11, 7)
     node _T_1208 = bits(io.in, 6, 2)
     node _T_1209 = bits(io.in, 31, 27)
-    wire _T_1216 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1216 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1216 is invalid
-    _T_1216.bits_wky <= _T_1205
+    _T_1216.bits <= _T_1205
     _T_1216.rd <= _T_1206
     _T_1216.rs1 <= _T_1207
     _T_1216.rs2 <= _T_1208
@@ -6058,9 +6058,9 @@ circuit RocketCore :
     node _T_1239 = bits(io.in, 11, 7)
     node _T_1240 = bits(io.in, 6, 2)
     node _T_1241 = bits(io.in, 31, 27)
-    wire _T_1248 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1248 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1248 is invalid
-    _T_1248.bits_wky <= _T_1237
+    _T_1248.bits <= _T_1237
     _T_1248.rd <= UInt<5>(0)
     _T_1248.rs1 <= _T_1239
     _T_1248.rs2 <= _T_1240
@@ -6083,9 +6083,9 @@ circuit RocketCore :
     node _T_1282 = bits(io.in, 11, 7)
     node _T_1283 = bits(io.in, 6, 2)
     node _T_1284 = bits(io.in, 31, 27)
-    wire _T_1291 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1291 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1291 is invalid
-    _T_1291.bits_wky <= _T_1280
+    _T_1291.bits <= _T_1280
     _T_1291.rd <= UInt<5>(1)
     _T_1291.rs1 <= _T_1282
     _T_1291.rs2 <= _T_1283
@@ -6114,9 +6114,9 @@ circuit RocketCore :
     node _T_1334 = bits(io.in, 11, 7)
     node _T_1336 = bits(io.in, 6, 2)
     node _T_1337 = bits(io.in, 31, 27)
-    wire _T_1344 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1344 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1344 is invalid
-    _T_1344.bits_wky <= _T_1333
+    _T_1344.bits <= _T_1333
     _T_1344.rd <= _T_1334
     _T_1344.rs1 <= UInt<5>(2)
     _T_1344.rs2 <= _T_1336
@@ -6140,9 +6140,9 @@ circuit RocketCore :
     node _T_1371 = bits(io.in, 11, 7)
     node _T_1373 = bits(io.in, 6, 2)
     node _T_1374 = bits(io.in, 31, 27)
-    wire _T_1381 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1381 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1381 is invalid
-    _T_1381.bits_wky <= _T_1370
+    _T_1381.bits <= _T_1370
     _T_1381.rd <= _T_1371
     _T_1381.rs1 <= UInt<5>(2)
     _T_1381.rs2 <= _T_1373
@@ -6166,9 +6166,9 @@ circuit RocketCore :
     node _T_1408 = bits(io.in, 11, 7)
     node _T_1410 = bits(io.in, 6, 2)
     node _T_1411 = bits(io.in, 31, 27)
-    wire _T_1418 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1418 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1418 is invalid
-    _T_1418.bits_wky <= _T_1407
+    _T_1418.bits <= _T_1407
     _T_1418.rd <= _T_1408
     _T_1418.rs1 <= UInt<5>(2)
     _T_1418.rs2 <= _T_1410
@@ -6177,9 +6177,9 @@ circuit RocketCore :
     node _T_1425 = bits(io.in, 19, 15)
     node _T_1426 = bits(io.in, 24, 20)
     node _T_1427 = bits(io.in, 31, 27)
-    wire _T_1434 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1434 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1434 is invalid
-    _T_1434.bits_wky <= io.in
+    _T_1434.bits <= io.in
     _T_1434.rd <= _T_1424
     _T_1434.rs1 <= _T_1425
     _T_1434.rs2 <= _T_1426
@@ -6188,9 +6188,9 @@ circuit RocketCore :
     node _T_1441 = bits(io.in, 19, 15)
     node _T_1442 = bits(io.in, 24, 20)
     node _T_1443 = bits(io.in, 31, 27)
-    wire _T_1450 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1450 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1450 is invalid
-    _T_1450.bits_wky <= io.in
+    _T_1450.bits <= io.in
     _T_1450.rd <= _T_1440
     _T_1450.rs1 <= _T_1441
     _T_1450.rs2 <= _T_1442
@@ -6199,9 +6199,9 @@ circuit RocketCore :
     node _T_1457 = bits(io.in, 19, 15)
     node _T_1458 = bits(io.in, 24, 20)
     node _T_1459 = bits(io.in, 31, 27)
-    wire _T_1466 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1466 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1466 is invalid
-    _T_1466.bits_wky <= io.in
+    _T_1466.bits <= io.in
     _T_1466.rd <= _T_1456
     _T_1466.rs1 <= _T_1457
     _T_1466.rs2 <= _T_1458
@@ -6210,9 +6210,9 @@ circuit RocketCore :
     node _T_1473 = bits(io.in, 19, 15)
     node _T_1474 = bits(io.in, 24, 20)
     node _T_1475 = bits(io.in, 31, 27)
-    wire _T_1482 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1482 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1482 is invalid
-    _T_1482.bits_wky <= io.in
+    _T_1482.bits <= io.in
     _T_1482.rd <= _T_1472
     _T_1482.rs1 <= _T_1473
     _T_1482.rs2 <= _T_1474
@@ -6221,9 +6221,9 @@ circuit RocketCore :
     node _T_1489 = bits(io.in, 19, 15)
     node _T_1490 = bits(io.in, 24, 20)
     node _T_1491 = bits(io.in, 31, 27)
-    wire _T_1498 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1498 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1498 is invalid
-    _T_1498.bits_wky <= io.in
+    _T_1498.bits <= io.in
     _T_1498.rd <= _T_1488
     _T_1498.rs1 <= _T_1489
     _T_1498.rs2 <= _T_1490
@@ -6232,9 +6232,9 @@ circuit RocketCore :
     node _T_1505 = bits(io.in, 19, 15)
     node _T_1506 = bits(io.in, 24, 20)
     node _T_1507 = bits(io.in, 31, 27)
-    wire _T_1514 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1514 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1514 is invalid
-    _T_1514.bits_wky <= io.in
+    _T_1514.bits <= io.in
     _T_1514.rd <= _T_1504
     _T_1514.rs1 <= _T_1505
     _T_1514.rs2 <= _T_1506
@@ -6243,9 +6243,9 @@ circuit RocketCore :
     node _T_1521 = bits(io.in, 19, 15)
     node _T_1522 = bits(io.in, 24, 20)
     node _T_1523 = bits(io.in, 31, 27)
-    wire _T_1530 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1530 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1530 is invalid
-    _T_1530.bits_wky <= io.in
+    _T_1530.bits <= io.in
     _T_1530.rd <= _T_1520
     _T_1530.rs1 <= _T_1521
     _T_1530.rs2 <= _T_1522
@@ -6254,9 +6254,9 @@ circuit RocketCore :
     node _T_1537 = bits(io.in, 19, 15)
     node _T_1538 = bits(io.in, 24, 20)
     node _T_1539 = bits(io.in, 31, 27)
-    wire _T_1546 : {bits_wky : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
+    wire _T_1546 : {bits : UInt<32>, rd : UInt<5>, rs1 : UInt<5>, rs2 : UInt<5>, rs3 : UInt<5>}
     _T_1546 is invalid
-    _T_1546.bits_wky <= io.in
+    _T_1546.bits <= io.in
     _T_1546.rd <= _T_1536
     _T_1546.rs1 <= _T_1537
     _T_1546.rs2 <= _T_1538

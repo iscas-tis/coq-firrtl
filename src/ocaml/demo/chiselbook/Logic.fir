@@ -1,32 +1,32 @@
 circuit Logic :
   module Logic :
     input clock: Clock
-    input reset_wky: UInt<1>
-    output io : { flip a : UInt<1>, flip b : UInt<1>, flip c : UInt<1>, out : UInt<1>, cat_wky : UInt<16>, ch : UInt<8>, word : UInt<16>, result : UInt<4>}
+    input reset: UInt<1>
+    output io : { flip a : UInt<1>, flip b : UInt<1>, flip c : UInt<1>, out : UInt<1>, cat : UInt<16>, ch : UInt<8>, word : UInt<16>, result : UInt<4>}
 
     io.ch <= UInt<7>("h41") @[Logic.scala 47:9]
     node _logic_T = and(io.a, io.b) @[Logic.scala 59:18]
     node logic = or(_logic_T, io.c) @[Logic.scala 59:23]
     io.out <= logic @[Logic.scala 62:10]
     node bop = and(UInt<1>("h1"), UInt<1>("h0")) @[Logic.scala 67:16]
-    node and_wky= and(io.a, io.b) @[Logic.scala 70:15]
-    node or_wky= or(io.a, io.b) @[Logic.scala 71:14]
-    node xor_wky= xor(io.a, io.b) @[Logic.scala 72:15]
-    node not_wky= not(io.a) @[Logic.scala 73:13]
+    node and= and(io.a, io.b) @[Logic.scala 70:15]
+    node or= or(io.a, io.b) @[Logic.scala 71:14]
+    node xor= xor(io.a, io.b) @[Logic.scala 72:15]
+    node not= not(io.a) @[Logic.scala 73:13]
     node _add_T = add(io.a, io.b) @[Logic.scala 77:15]
-    node add_wky= tail(_add_T, 1) @[Logic.scala 77:15]
+    node add= tail(_add_T, 1) @[Logic.scala 77:15]
     node _sub_T = sub(io.a, io.b) @[Logic.scala 78:15]
-    node sub_wky= tail(_sub_T, 1) @[Logic.scala 78:15]
+    node sub= tail(_sub_T, 1) @[Logic.scala 78:15]
     node _neg_T = sub(UInt<1>("h0"), io.a) @[Logic.scala 79:13]
-    node neg_wky= tail(_neg_T, 1) @[Logic.scala 79:13]
-    node mul_wky= mul(io.a, io.b) @[Logic.scala 80:15]
-    node div_wky= div(io.a, io.b) @[Logic.scala 81:15]
+    node neg= tail(_neg_T, 1) @[Logic.scala 79:13]
+    node mul= mul(io.a, io.b) @[Logic.scala 80:15]
+    node div= div(io.a, io.b) @[Logic.scala 81:15]
     node mod = rem(io.a, io.b) @[Logic.scala 82:15]
     wire w : UInt @[Logic.scala 86:15]
     node _w_T = and(io.a, io.b) @[Logic.scala 88:10]
     w <= _w_T @[Logic.scala 88:5]
     node word = cat(UInt<8>("hff"), UInt<8>("h1")) @[Logic.scala 104:23]
-    io.cat_wky <= word @[Logic.scala 106:10]
+    io.cat <= word @[Logic.scala 106:10]
     node sel = eq(io.b, io.c) @[Logic.scala 108:15]
     node result = mux(sel, io.a, io.b) @[Logic.scala 110:19]
     wire assignWord : UInt<16> @[Logic.scala 123:24]

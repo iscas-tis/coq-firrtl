@@ -5,7 +5,7 @@ FIRRTL version 4.0.0
 circuit ByteEnableMemory:
   public module ByteEnableMemory :
     input clock : Clock
-    input reset_wky: UInt<1>
+    input reset: UInt<1>
     output io : { flip readAddr : UInt<16>, dataOut : UInt<8>[2], flip readEnable : UInt<1>, flip dataIn : UInt<8>[2], flip writeAddr : UInt<16>, flip writeMask : UInt<1>[2]}
 
     smem mem : UInt<8>[2] [2]
