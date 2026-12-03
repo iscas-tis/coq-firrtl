@@ -5,9 +5,9 @@ set -e
 # Step1: generate Makefile
 rocq makefile -f _CoqProject -o Makefile
 
-# Step2: compile Coq project
+# Step2: compile Rocq project
 make -B
-echo -e "✅ Coq formalization compiled successfully"
+echo -e "✅ Rocq formalization compiled successfully"
 
 # Step3: init Dune project if needed
 cd src

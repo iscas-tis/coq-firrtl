@@ -2,8 +2,8 @@
 
 This artifact contains the implementation and formalization accompanying the paper **Fixed-Point Semantics and Verified Lowering Transformations for FIRRTL**. It includes:
 
-- A Coq formalization of **the first fixed-point formal semantics for FIRRTL**.
-- Coq formalizations for two representative lowering transformations, **lowerTypes** and **expandWhens**, and proofs that both preserve the semantics.
+- A Rocq formalization of **the first fixed-point formal semantics for FIRRTL**.
+- Rocq formalizations for two representative lowering transformations, **lowerTypes** and **expandWhens**, and proofs that both preserve the semantics.
 - Parser and LoFIRRTL emitter for the extracted OCaml implementations of **the two verified transformations**.
 
 ## Abstract
@@ -31,9 +31,9 @@ From the root directory of this repository:
 eval "$(opam env --switch=rocq920-ocaml4142)"
 ./build_and_run.sh
 ```
-This script automatically compiles the Coq proofs, extracts the OCaml code, builds the executable, and runs it on a small example (`FormalSimple.fir`).
+This script automatically compiles the Rocq proofs, extracts the OCaml code, builds the executable, and runs it on a small example (`FormalSimple.fir`).
 
-**Expected quick output**: You should see `✅ Coq formalization compiled successfully` ... `🎉 Smoke test completed successfully!` and a generated `FormalSimple.lo.fir` file in `src/ocaml/demo/chiselbook/`. This is the new firrtl circuit obtained through our verified transformations. The output file can be processed by downstream tools like `firtool`.
+**Expected quick output**: You should see `✅ Rocq formalization compiled successfully` ... `🎉 Smoke test completed successfully!` and a generated `FormalSimple.lo.fir` file in `src/ocaml/demo/chiselbook/`. This is the new firrtl circuit obtained through our verified transformations. The output file can be processed by downstream tools like `firtool`.
 
 *(For the full expected log, see `REQUIREMENTS.md`)*
 

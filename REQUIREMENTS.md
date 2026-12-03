@@ -4,7 +4,7 @@ This document specifies the exact hardware and software prerequisites, as well a
 
 ## 1. Hardware Requirements
 - **Minimum RAM**: 8 GB
-- **Disk Space**: **5 GB** free space (required for Coq build intermediates, `opam` switch, and the large FIRRTL benchmark files)
+- **Disk Space**: **5 GB** free space (required for Rocq build intermediates, `opam` switch, and the large FIRRTL benchmark files)
 
 ## 2. Base System Requirements
 - **Linux**: Ubuntu 22.04 LTS (or Debian 11/12)
