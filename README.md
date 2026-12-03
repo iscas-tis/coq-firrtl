@@ -7,7 +7,7 @@ This artifact contains the implementation and formalization accompanying the pap
 - Parser and LoFIRRTL emitter for the extracted OCaml implementations of **the two verified transformations**.
 
 ## Abstract
-FIRRTL is an intermediate representation for the Chisel hardware description language that has been widely adopted in hardware designs. It provides high-level, domain-specific constructs that facilitate the synthesis of Chisel design, during which these constructs must be eliminated through a sequence of lowering transformations before reaching Low FIRRTL (LoFIRRTL), a representation close to Verilog. The complexity of these lowering transformations makes semantic preservation nontrivial: among 659 reported issues in the FIRRTL repository, 104 concern bugs in compiler behavior. This paper presents the first mechanized semantic framework for FIRRTL. At its core is a reusable %part of the framework is a fixed-point semantics that provides an interpretation of FIRRTL programs. We instantiate this semantic framework on two representative lowering transformations, i.e., lowerTypes and expandWhens, and specify their functional correctness with respect to this semantics. Building on these specifications, we mechanically prove in Rocq %proof assistant that both transformations preserve the semantics of well-formed FIRRTL programs at their intended pipeline stages. We also extract an OCaml implementation of these verified lowering transformations from the Rocq implementation and validate their behavior against the official C++ FIRRTL compiler on a benchmark suite of 130 FIRRTL programs.
+FIRRTL is an intermediate representation for the Chisel hardware description language. It provides high-level constructs that are progressively eliminated through lowering transformations to obtain Low FIRRTL (LoFIRRTL), a representation close to Verilog. This paper presents a mechanized semantic framework for verifying FIRRTL lowering transformations. At its core is a reusable fixed-point semantics for interpreting FIRRTL programs across different levels of abstraction. We instantiate this framework for two representative structure-changing transformations, **lowerTypes** and **expandWhens**, and formulate their correctness specifications in terms of this semantics. We mechanically prove in Rocq that both transformations preserve the semantics of well-formed FIRRTL programs at their respective stages of the compilation pipeline. We also extract an OCaml implementation of the verified transformations and validate it against the official C++ FIRRTL compiler on a benchmark suite of 130 FIRRTL programs.
 
 > **📌 For a Quick Start**: 
 > Please refer to **[`REQUIREMENTS.md`](REQUIREMENTS.md)** for the exact dependency versions, hardware specs, and the one-command smoke test (`./build_and_run.sh`). 
@@ -81,9 +81,9 @@ Formalizes the **fixed-point semantics** and provides shared definitions used ac
 
 | Definition / Lemma | Paper Reference | Description |
 | :--- | :--- | :--- |
-| `eval_hfstmt` | Section 3.2.1 | Defines `value_iter` (the semantic evaluator) |
-| `iterate` | Section 3.2.3 | Implements the iteration of the semantic functor |
-| `list_expr`, `list_ref` | Section 4.1 | Defines `listGExp` and `listGTypeRef` (used in type inference) |
+| `eval_hfstmt` | Section 3.2.1 | Evaluates FIRRTL statements in the dynamic semantics |
+| `iterate` | Section 3.2.3 | Iterates circuit rounds to the fixed point and final round |
+| `list_expr`, `list_ref` | Section 4.1 | Ground-field expansion used by `lowerTypes` |
 
 ---
 
@@ -104,17 +104,17 @@ Formalizes the **lowerTypes** transformation (Section 4.1 of the paper).
 ---
 
 #### 📄 `LowerTypes_proof.v`
-**Verifies** the correctness of the **lowerTypes** transformation (Sections 4.2 and 4.3).
+**Verifies** the correctness of the **lowerTypes** transformation (Sections 4.2 and 4.3). The paper’s principal results are static field correspondence, expression expansion, statement expansion, and semantic preservation.
 
 | Lemma / Theorem | Paper Reference | Description |
 | :--- | :--- | :--- |
-| `eval_expand_inv` | Lemma 4.7 | Invalidation case of **Statement Expansion** |
-| `eval_expand_wire` | Lemma 4.7 | Wire declaration case of **Statement Expansion** |
-| `eval_expand_reg` | Lemma 4.7 | Register declaration case of **Statement Expansion** |
-| `eval_expand_node` | Lemma 4.7 | Node case of **Statement Expansion** |
-| `eval_expand_fcnct` | Lemma 4.7 | Connection case of **Statement Expansion** |
-| `eval_expand_stmt` | Lemma 4.7 | **Statement Expansion** |
-| `Sem_preservation_lowerTypes` | Theorem 4.9 | **Correctness of LowerTypes** |
+| `eval_expand_inv` | Lemma 4.3 | Invalidation case of **Statement Expansion** |
+| `eval_expand_wire` | Lemma 4.3 | Wire declaration case of **Statement Expansion** |
+| `eval_expand_reg` | Lemma 4.3 | Register declaration case of **Statement Expansion** |
+| `eval_expand_node` | Lemma 4.3 | Node case of **Statement Expansion** |
+| `eval_expand_fcnct` | Lemma 4.3 | Connection case of **Statement Expansion** |
+| `eval_expand_stmt` | Lemma 4.3 | **Statement Expansion** |
+| `Sem_preservation_lowerTypes` | Theorem 4.4 | **Correctness of lowerTypes** |
 
 ---
 
@@ -136,12 +136,12 @@ Formalizes the **expandWhens** transformation (Section 5.1 of the paper).
 
 | Lemma / Theorem | Paper Reference | Description |
 | :--- | :--- | :--- |
-| `ExpandWhens_fun_tmap_eq` | Lemma 5.1 | **Kind/Type Preservation** |
-| `find_node_qin_with_cond`, `eval_hfstmts_for_unique_node` | Lemma 5.3 | **Node Evaluation** correctness |
+| `ExpandWhens_fun_tmap_eq` | Lemma 5.1 | **Static Preservation** |
+| `find_node_qin_with_cond`, `eval_hfstmts_for_unique_node` | Lemma 5.3 | Expression compatibility / node evaluation |
 | `eval_hfstmts_ExpandBranches_funs_find_for_comb` | Lemma 5.4 | **Soundness of `collectConnects`** |
-| `eval_hfstmts_convert_to_connect_stmts_for_comb` | Lemma 5.5 | **Soundness of `connStmts`** |
-| `func_type_included_eval_hfstmts` | Lemma 5.6 | **Single-step Simulation**  |
-| `Sem_preservation_expandWhens` | Theorem 5.8 | **Correctness of ExpandWhens** |
+| `eval_hfstmts_convert_to_connect_stmts_for_comb` | Lemma 5.4 | Part of **Soundness of `collectConnects`** and emission |
+| `func_type_included_eval_hfstmts` | Lemma 5.5 | **Round Simulation** |
+| `Sem_preservation_expandWhens` | Theorem 5.7 | **Correctness of expandWhens** |
 
 ---
 

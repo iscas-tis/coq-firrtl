@@ -35,6 +35,7 @@ opam repo add coq-released https://coq.inria.fr/opam/released
 opam pin add coq 8.16.0
 opam pin add ocaml 4.14.2
 opam install -y \
+    dune=3.16.0 \
     coq-mathcomp-algebra=1.15.0 \
     coq-mathcomp-fingroup=1.15.0 \
     coq-mathcomp-ssreflect=1.15.0
