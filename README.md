@@ -16,7 +16,7 @@ FIRRTL is an intermediate representation for the Chisel hardware description lan
 ## 🚀 Getting Started 
 
 ### 1. Set up the environment
-Follow the **Step-by-Step Build Instructions** in [`REQUIREMENTS.md`](REQUIREMENTS.md) to install the exact versions of Coq 8.16.0, OCaml 4.14.2, MathComp 1.15.0, and Dune 3.16.0 via OPAM.
+Follow the **Step-by-Step Build Instructions** in [`REQUIREMENTS.md`](REQUIREMENTS.md) to install the tested versions of Coq 8.20.1, OCaml 4.14.2, MathComp 2.2.0, and Dune 3.23.1 via OPAM.
 
 ### 2. Run the automated smoke test
 
@@ -149,4 +149,4 @@ Formalizes the **expandWhens** transformation (Section 5.1 of the paper).
 
 **Common Issues:**
 - **Permission denied**: Try `chmod -R 777 your/file`
-- **Coq compilation errors**: Check Coq version is exactly 8.16.0
+- **Coq compilation errors**: Check Coq version is exactly 8.20.1

@@ -1,6 +1,7 @@
 
 From Coq Require Import OrderedType FMaps FSets ZArith.
 From mathcomp Require Import ssreflect ssrbool ssrnat ssrint eqtype tuple.
+From simplssrlib Require Import MathCompCompat.
 
 Set Implicit Arguments.
 Unset Strict Implicit.
@@ -45,7 +46,7 @@ Module Type EQTYPE.
 End EQTYPE.
 
 Module IntEqtype <: EQTYPE.
-  Definition t := int_eqType.
+  Definition t := [eqType of int].
 End IntEqtype.
 
 

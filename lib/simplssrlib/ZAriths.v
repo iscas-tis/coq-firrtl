@@ -1,6 +1,8 @@
 
 From Coq Require Import Arith ZArith OrderedType Lia.
-From mathcomp Require Import ssreflect ssrbool ssrnat ssralg ssrfun choice eqtype.
+From HB Require Import structures.
+From mathcomp Require Import ssreflect ssrbool ssrnat ssralg ssrfun choice eqtype fintype.
+From simplssrlib Require Import MathCompCompat.
 From simplssrlib Require Import Types SsrOrder Nats.
 
 Set Implicit Arguments.
@@ -50,16 +52,13 @@ Section PositiveEqType.
     reflexivity.
   Qed.
 
-  Definition pos_eqMixin := EqMixin pos_eqP.
-  Definition pos_countMixin := CountMixin pos_count.
-  Definition pos_choiceMixin := CountChoiceMixin pos_countMixin. 
-  Canonical pos_eqType := Eval hnf in EqType positive pos_eqMixin.
-  Canonical pos_choiceType := Eval hnf in ChoiceType positive pos_choiceMixin.
-  Canonical pos_countType := Eval hnf in CountType positive pos_countMixin.
+  HB.instance Definition positive_countable := Countable.copy positive (pcan_type pos_count).
+  Definition pos_eqType : eqType := positive.
+  Definition pos_choiceType : choiceType := positive.
+  Definition pos_countType : countType := positive.
 
 End PositiveEqType.
 
-From mathcomp Require Import fintype.
 Print seq_sub.
 
 
@@ -237,12 +236,10 @@ Section NEqType.
     reflexivity.
   Qed.
 
-  Definition N_eqMixin := EqMixin N_eqP.
-  Definition N_countMixin := CountMixin N_count.
-  Definition N_choiceMixin := CountChoiceMixin N_countMixin.
-  Canonical N_eqType := Eval hnf in EqType N N_eqMixin.
-  Canonical N_choiceType := Eval hnf in ChoiceType N N_choiceMixin.
-  Canonical N_countType := Eval hnf in CountType N N_countMixin.
+  HB.instance Definition N_countable := Countable.copy N (pcan_type N_count).
+  Definition N_eqType : eqType := N.
+  Definition N_choiceType : choiceType := N.
+  Definition N_countType : countType := N.
 
 End NEqType.
 
@@ -497,12 +494,10 @@ Section ZEqType.
       reflexivity.
   Qed.
 
-  Definition Z_eqMixin := EqMixin Z_eqP.
-  Definition Z_countMixin := CanCountMixin natsum_of_ZK.
-  Definition Z_choiceMixin := CountChoiceMixin Z_countMixin.
-  Canonical Z_eqType := Eval hnf in EqType Z Z_eqMixin.
-  Canonical Z_choiceType := Eval hnf in ChoiceType Z Z_choiceMixin.
-  Canonical Z_countType := Eval hnf in CountType Z Z_countMixin.
+  HB.instance Definition Z_countable := Countable.copy Z (can_type natsum_of_ZK).
+  Definition Z_eqType : eqType := Z.
+  Definition Z_choiceType : choiceType := Z.
+  Definition Z_countType : countType := Z.
 
 End ZEqType.
 
@@ -534,11 +529,12 @@ Module ZZmod.
     exact: Z.add_opp_diag_r.
   Qed.
 
-  Definition Mixin := ZmodMixin zaddA zaddC zadd0 zaddN.
+  Definition Mixin := GRing.isZmodule.Build Z zaddA zaddC zadd0 zaddN.
 
 End ZZmod.
 
-Canonical Z_ZmodType := ZmodType Z ZZmod.Mixin.
+HB.instance Definition Z_zmodule := ZZmod.Mixin.
+Definition Z_ZmodType : zmodType := Z.
 
 
 
@@ -552,12 +548,14 @@ Module ZRing.
   Definition zmul_addl : left_distributive Z.mul Z.add := Z.mul_add_distr_r.
   Definition znonzero1 : (1 != 0)%Z := is_true_true.
 
-  Definition comMixin := ComRingMixin zmulA zmulC zmul1 zmul_addl znonzero1.
+  Definition comMixin :=
+    GRing.Zmodule_isComRing.Build Z zmulA zmulC zmul1 zmul_addl znonzero1.
 
 End ZRing.
 
-Canonical Z_Ring := Eval hnf in RingType Z ZRing.comMixin.
-Canonical Z_comRing := Eval hnf in ComRingType Z ZRing.zmulC.
+HB.instance Definition Z_comring := ZRing.comMixin.
+Definition Z_Ring : ringType := Z.
+Definition Z_comRing : comRingType := Z.
 
 
 
@@ -820,7 +818,7 @@ Section ZLemmas.
   Proof.
     move=> Hn1.
     move: (not_eq_sym (Z.lt_neq _ _ Hn1)) => Hn2.
-    move: (Z_div_mod_eq (n * 2 - 1) n (Z.lt_gt _ _ Hn1)).
+    move: (Z_div_mod_eq_full (n * 2 - 1) n).
     rewrite (Zmod_mul2_sub1 Hn1).
     replace (n * 2 - 1) with (n + (n - 1)) by ring.
     move=> H. move: (proj1 (Z.add_cancel_r _ _ _) H) => {H} H.
@@ -1012,9 +1010,8 @@ Section ZLemmas.
         apply: (proj1 (Z.add_move_l (Z.of_nat n mod Z.of_nat m)
                                     (Z.of_nat n / Z.of_nat m * Z.of_nat m)
                                     (Z.of_nat n))).
-        rewrite Z.add_comm Z.mul_comm -Z_div_mod_eq; first reflexivity.
-        change 0 with (Z.of_nat 0). apply: (proj1 (Nat2Z.inj_gt _ _)).
-        apply: gtn_gt. rewrite lt0n. exact: Hm0.
+        rewrite Z.add_comm Z.mul_comm -Z_div_mod_eq_full.
+        reflexivity.
   Qed.
 
   Corollary Nat2Z_inj_div (n m : nat) :

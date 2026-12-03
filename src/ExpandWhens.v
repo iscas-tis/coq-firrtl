@@ -1,5 +1,6 @@
 From Coq Require Import FunInd FMaps FMapAVL OrderedType ZArith Lia.
 From mathcomp Require Import ssreflect ssrbool ssrnat ssrint eqtype seq fintype fingraph.
+From simplssrlib Require Import MathCompCompat.
 From simplssrlib Require Import Types SsrOrder FSets FMaps Tactics Var Store.
 From firrtl Require Import Env HiEnv HiFirrtl Semantics.
 

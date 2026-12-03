@@ -1,6 +1,5 @@
 open Hifirrtl_lang
 open Extraction.Ssrnat
-open Extraction.Eqtype
 
 module StringMap = Map.Make(String)
 
@@ -74,7 +73,7 @@ module StringMap = Map.Make(String)
     | Atyp (tx, nx) ->
       (match y with
        | Atyp (ty, ny) ->
-         if eq_op nat_eqType (Obj.magic nx) (Obj.magic ny)
+         if nx = ny
          then (match ftype_mux tx ty with
                | Some fat -> Some (Atyp (fat, nx))
                | None -> None)

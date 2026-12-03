@@ -24,21 +24,20 @@ This document specifies the exact hardware and software prerequisites, as well a
 opam init --disable-sandboxing
 eval $(opam env)
 
-# 2. Create a dedicated switch with the exact OCaml version
-opam switch create coq-firrtl-artifact ocaml-base-compiler.4.14.2
+# 2. Create a dedicated switch with the tested OCaml version
+opam switch create coq-firrtl-8201 ocaml-base-compiler.4.14.2
 eval $(opam env)
 
 # 3. Add the official Coq opam repository
 opam repo add coq-released https://coq.inria.fr/opam/released
 
-# 4. Install the pinned dependencies (exact versions)
-opam pin add coq 8.16.0
-opam pin add ocaml 4.14.2
+# 4. Install the tested dependencies (exact versions)
 opam install -y \
-    dune=3.16.0 \
-    coq-mathcomp-algebra=1.15.0 \
-    coq-mathcomp-fingroup=1.15.0 \
-    coq-mathcomp-ssreflect=1.15.0
+    coq=8.20.1 \
+    dune=3.23.1 \
+    coq-mathcomp-ssreflect=2.2.0 \
+    coq-mathcomp-algebra=2.2.0 \
+    coq-mathcomp-fingroup=2.2.0
 ```
 
 ## 4. Fetching Large Files (Optional, only for the XiangShan benchmark)

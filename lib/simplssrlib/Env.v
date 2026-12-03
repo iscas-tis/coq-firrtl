@@ -3,6 +3,7 @@
 
 From Coq Require Import Program Program.Tactics ZArith.
 From mathcomp Require Import ssreflect ssrbool eqtype seq.
+From simplssrlib Require Import MathCompCompat.
 From simplssrlib Require Import Types SsrOrder FSets FMaps HList Var ZAriths.
 
 Set Implicit Arguments.

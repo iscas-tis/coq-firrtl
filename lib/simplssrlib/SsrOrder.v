@@ -1,6 +1,7 @@
 
 From Coq Require Import OrderedType.
 From mathcomp Require Import ssreflect ssrbool eqtype.
+From simplssrlib Require Import MathCompCompat.
 From simplssrlib Require Import Types.
 
 Set Implicit Arguments.

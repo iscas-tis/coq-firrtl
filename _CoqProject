@@ -1,4 +1,5 @@
 -Q lib/simplssrlib simplssrlib
+lib/simplssrlib/MathCompCompat.v
 lib/simplssrlib/Types.v
 lib/simplssrlib/Tactics.v
 lib/simplssrlib/Lists.v
