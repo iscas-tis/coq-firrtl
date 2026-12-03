@@ -4,6 +4,7 @@ From mathcomp Require Import ssreflect ssrbool ssrnat div eqtype.
 From simplssrlib Require Import MathCompCompat.
 From simplssrlib Require Import Types SsrOrder.
 
+Set SsrOldRewriteGoalsOrder.
 Set Implicit Arguments.
 Unset Strict Implicit.
 Import Prenex Implicits.
@@ -271,7 +272,8 @@ Section NatLemmas.
     case H: (Nat.odd n).
     - move: (proj1 (Nat.odd_spec n) H) => {H} [m H].
       rewrite {n}H.
-      have: (((2 * m) + 1).+1 = 2 * (1 + m)) by ring.
+      have: (((2 * m) + 1).+1 = 2 * (1 + m)).
+      { by rewrite mulnDr muln1 addn1 addnC !addnS addn0. }
       move=> ->. rewrite Nat.div2_double (Nat.add_comm (2 * m) 1)
                          Nat.div2_succ_double.
       reflexivity.

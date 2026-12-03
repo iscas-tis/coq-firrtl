@@ -5,6 +5,7 @@ From Coq Require Import FSets OrderedType.
 From mathcomp Require Import ssreflect ssrbool eqtype seq.
 From simplssrlib Require Import SsrOrder Lists Seqs.
 
+Set SsrOldRewriteGoalsOrder.
 Set Implicit Arguments.
 Unset Strict Implicit.
 Import Prenex Implicits.

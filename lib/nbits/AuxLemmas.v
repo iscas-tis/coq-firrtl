@@ -2,6 +2,7 @@
 From Coq Require Import ZArith Arith Nat List.
 From mathcomp Require Import ssreflect eqtype ssrbool ssrnat ssrfun seq div.
 
+Set SsrOldRewriteGoalsOrder.
 Set Implicit Arguments.
 Unset Strict Implicit.
 Import Prenex Implicits.

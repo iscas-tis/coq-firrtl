@@ -46,7 +46,7 @@ Module Type EQTYPE.
 End EQTYPE.
 
 Module IntEqtype <: EQTYPE.
-  Definition t := [eqType of int].
+  Definition t := Equality.clone int _.
 End IntEqtype.
 
 

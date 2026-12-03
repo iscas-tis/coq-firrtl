@@ -5,6 +5,7 @@ From mathcomp Require Import ssreflect ssrbool ssrnat ssralg ssrfun choice eqtyp
 From simplssrlib Require Import MathCompCompat.
 From simplssrlib Require Import Types SsrOrder Nats.
 
+Set SsrOldRewriteGoalsOrder.
 Set Implicit Arguments.
 Unset Strict Implicit.
 Import Prenex Implicits.

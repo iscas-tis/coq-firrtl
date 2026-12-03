@@ -5,6 +5,7 @@ From Coq Require Import Program Program.Tactics FMaps ZArith.
 From mathcomp Require Import ssreflect ssrbool eqtype seq.
 From simplssrlib Require Import Types SsrOrder HList FMaps ZAriths Env Tactics.
 
+Set SsrOldRewriteGoalsOrder.
 Set Implicit Arguments.
 Unset Strict Implicit.
 Import Prenex Implicits.

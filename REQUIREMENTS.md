@@ -15,30 +15,38 @@ This document specifies the exact hardware and software prerequisites, as well a
 - `make`, `gcc`, `g++` (build essentials)
 - `opam` (OCaml Package Manager) **version 2.1.0 or higher**
 
-## 3. Setting Up the Exact OCaml/Coq Environment 
+## 3. Setting Up the Rocq / OCaml Environment
 
-**Note**: We strongly recommend you using a clean terminal to create a switch that is isolated from your system's default OCaml.
+The tested environment uses Rocq 9.2.0, MathComp 2.6.0, OCaml 4.14.2, and Dune 3.23.1. Create a dedicated opam switch:
 
 ```bash
 # 1. Initialize opam if not already done
 opam init --disable-sandboxing
 eval $(opam env)
 
-# 2. Create a dedicated switch with the tested OCaml version
-opam switch create coq-firrtl-8201 ocaml-base-compiler.4.14.2
-eval $(opam env)
+# 2. Create and activate the switch
+opam switch create rocq920-ocaml4142 ocaml-base-compiler.4.14.2
+eval "$(opam env --switch=rocq920-ocaml4142)"
 
-# 3. Add the official Coq opam repository
-opam repo add coq-released https://coq.inria.fr/opam/released
+# 3. Add the official Rocq opam repository
+opam repo add rocq-released https://rocq-prover.org/opam/released
+opam update
 
 # 4. Install the tested dependencies (exact versions)
 opam install -y \
-    coq=8.20.1 \
+    rocq-prover \
+    rocq-core=9.2.0 \
     dune=3.23.1 \
-    coq-mathcomp-ssreflect=2.2.0 \
-    coq-mathcomp-algebra=2.2.0 \
-    coq-mathcomp-fingroup=2.2.0
+    rocq-mathcomp-ssreflect=2.6.0 \
+    rocq-mathcomp-algebra=2.6.0 \
+    rocq-mathcomp-finite-group=2.6.0
+
+# 5. Confirm the active version
+rocq -v
 ```
+
+If the switch already exists, skip its creation and activate it with the
+`opam env` command above.
 
 ## 4. Fetching Large Files (Optional, only for the XiangShan benchmark)
 
@@ -60,40 +68,23 @@ git lfs pull
 
 ## 5. Building the Project and Running the Smoke Test (Native)
 
-We provide a **one-command smoke test** script (`build_and_run.sh`) that fully automates:
-- Coq project compilation
-- OCaml code extraction
-- Dune project initialization and build
-- Running the verified transformations on a small sample circuit (`FormalSimple.fir`)
-
-Make the script executable if needed:
-```bash
-chmod +x build_and_run.sh
-```
-
-From the root directory of the repository, execute:
+From the repository root, activate the switch and run the smoke test:
 
 ```bash
-# Run the fully automated smoke test
+eval "$(opam env --switch=rocq920-ocaml4142)"
 ./build_and_run.sh
 ```
 
-**What this script does internally** (for your reference):
-1. Generates the Coq `Makefile` via `coq_makefile`.
-2. Compiles the entire Coq formalization (`make`).
-3. Initializes a fresh Dune project under `src/`.
-4. Copies all necessary OCaml extraction files and parser modules.
-5. Builds the OCaml executable with `dune build`.
-6. Runs the executable on `src/ocaml/demo/chiselbook/FormalSimple.fir`.
+The script regenerates the Makefile, rebuilds the Rocq proofs and extracted
+OCaml code, and runs `FormalSimple.fir`. It uses `src/ocaml_try` for the
+Dune build.
 
 ## 6. Expected Output of the Smoke Test
 
-If successful, the terminal will output :
+If successful, the terminal will output the lowered circuit. For example
+(timings and port order may differ):
 
 ```bash
-✅ Coq formalization compiled successfully
-✅ OCaml implementation built
-🚀 Running demo on sample circuit...
 after lowerTypes :
 circuit 0 : 
   module 0 : 
@@ -129,7 +120,6 @@ circuit FormalSimple :
     output io_y : UInt<10>
     node _io_y_T = and(io_a, io_b)
     io_y <= _io_y_T
-../ocaml/demo/chiselbook/FormalSimple.lo.fir is generated
 🎉 Smoke test completed successfully!
 ```
 
@@ -137,7 +127,8 @@ Also, a new file `FormalSimple.lo.fir` will be generated in the same directory a
 
 ## 7. Testing Other Benchmarks (Optional)
 
-The repository contains **130 FIRRTL programs** under `src/ocaml/demo/`. After running the smoke test, you can manually test any other `.fir` file by running the built binary directly:
+The repository contains **130 FIRRTL programs** under `src/ocaml/demo/`. After
+running the smoke test, use the same executable for other inputs:
 
 ```bash
 cd src/ocaml_try
@@ -148,14 +139,7 @@ cd src/ocaml_try
 
 ## 8. Expected Execution Time
 
-**Smoke Test (./build_and_run.sh)**: **~1–3 minutes** (on a modern 8-core machine).  
-- Coq compilation: ~1–3 min  
-- OCaml extraction & build: ~10 sec  
-- Demo execution: < 1 sec  
-
-## 9. For Detailed Code Navigation
-
-The `README.md` file in the root directory contains:
-- A full mapping between paper definitions and specific Coq files (e.g., `LowerTypes.v`, `Semantics.v`).
-- An exhaustive explanation of the artifact directory structure.
-- Customization instructions for running on different benchmarks.
+**Smoke test**: **~1–3 minutes** (on a modern 8-core machine).
+- Rocq compilation: ~1–3 min
+- OCaml extraction & build: ~10 sec
+- Demo execution: < 1 sec

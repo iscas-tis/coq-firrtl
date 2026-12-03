@@ -3,6 +3,7 @@ From Coq Require Import ZArith Arith List Ascii String Lia.
 From mathcomp Require Import ssreflect eqtype ssrbool ssrnat ssrfun seq div.
 From nbits Require Import AuxLemmas.
 
+Set SsrOldRewriteGoalsOrder.
 Set Implicit Arguments.
 Unset Strict Implicit.
 Import Prenex Implicits.
@@ -1221,7 +1222,8 @@ Section Lemmas.
   Proof.
     elim: lo => /=.
     - rewrite add0n expn0 muln1. reflexivity.
-    - move=> hd tl IH. rewrite IH. rewrite expnS -!muln2. ring.
+    - move=> hd tl IH.
+      by rewrite IH expnS -!muln2 mulnDl addnA -mulnA [2 * 2 ^ _]mulnC.
   Qed.
 
   Lemma to_nat_zero bs : (to_nat bs == 0) = (bs == zeros (size bs)).
@@ -1303,7 +1305,7 @@ Section Lemmas.
   Lemma to_nat_joinmsb a n : to_nat (joinmsb n a) = a * 2^(size n) + to_nat n.
   Proof.
     move : a. elim n=>[|nhd ntl IH]a/=. by rewrite -muln2 mul0n !addn0 expn0 muln1.
-    rewrite (IH a) -!muln2 mulnDl expnS; ring.
+    by rewrite (IH a) -!muln2 mulnDl expnS -mulnA [2 * 2 ^ _]mulnC addnCA.
   Qed.
 
   Lemma to_nat_dropmsb n : to_nat (dropmsb (n)) = div.modn (to_nat n) (2^(size n).-1).

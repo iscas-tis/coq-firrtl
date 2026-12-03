@@ -3,6 +3,7 @@ From Coq Require Import ZArith Arith List Decidable Lia.
 From mathcomp Require Import ssreflect eqtype ssrbool ssrnat ssrfun seq div.
 From nbits Require Import NBitsDef AuxLemmas.
 
+Set SsrOldRewriteGoalsOrder.
 Set Implicit Arguments.
 Unset Strict Implicit.
 Import Prenex Implicits.
@@ -3071,7 +3072,12 @@ Section Lemmas.
       + rewrite!oddD!odd_double/= size_from_nat-divn2 divnDl; last by rewrite dvdn2 odd_double.
         rewrite -2!muln2!(mulnK _ (ltn0Sn 1)) divnDr;[ by rewrite (divn_small (ltnSn 1)) add0n (mulnK _ (ltn0Sn 1)) add1n addSn |by rewrite div.dvdn_mull]. 
       + rewrite add0n oddD!odd_double/=size_from_nat-div.divn2 div.divnDr; last by rewrite div.dvdn2 odd_double. by rewrite-2!muln2!(div.mulnK _ (ltn0Sn 1)) add1n addSn. 
-      + rewrite add0n uphalf_half!oddD!odd_double/=size_from_nat-div.divn2 div.divnDl; last by rewrite div.dvdn2 odd_double. rewrite div.divnDr; last by rewrite div.dvdn2 odd_double. rewrite-!muln2!(div.mulnK _ (ltn0Sn 1))div.divn_small; last done. by rewrite add0n addnA. 
+      + rewrite add0n uphalf_half!oddD!odd_double/=size_from_nat-div.divn2 div.divnDl; last by rewrite div.dvdn2 odd_double. rewrite div.divnDr; last by rewrite div.dvdn2 odd_double. rewrite-!muln2!(div.mulnK _ (ltn0Sn 1))div.divn_small; last done.
+        rewrite add0n addnA.
+        try (rewrite div.divnDr; [| by rewrite div.dvdn2 muln2 odd_double];
+             rewrite div.divn_small; [| done];
+             rewrite (div.mulnK _ (ltn0Sn 1)) add0n).
+        done.
       + rewrite-!muln2!add0n-/joinlsb size_joinlsb addn1-from_nat_dhalf-addnA-mulnDl-div.divn2 div.divnDr; last by rewrite div.dvdn2 muln2 odd_double. rewrite div.divn_small; last done. rewrite (div.mulnK _ (ltn0Sn 1)) add0n oddD muln2 odd_double/=.
         move: (IH1 ptl2 false); rewrite/adcB/full_adder Hfadderzf/=add0n. move=>Hfazf; by rewrite Hfazf/=size_from_nat.
       + rewrite!add0n-/joinlsb size_joinlsb addn1-from_nat_dhalf!oddD!odd_double-div.divn2 addnACA div.divnDl; last by rewrite div.dvdn2. rewrite div.divnn/=div.divnDr; last by rewrite div.dvdn2 odd_double.
@@ -5233,8 +5239,8 @@ Section Lemmas.
       -addSn addnC minnn addn0 !to_nat_from_nat -!muln2 muln_modl.
       rewrite addnS expnS.
       have-> :(2 * 2 ^ (size p2 + size ptl1) = (2 ^ (size ptl1 + size p2) * 2)) by rewrite mulnC addnC. rewrite div.modnDml.
-      have->:(((1 + to_nat ptl1 * 2) * to_nat p2) = to_nat ptl1 * to_nat p2 * 2 + to_nat p2) by rewrite mulnDl mul1n; ring. done.
-    - rewrite size_joinlsb to_nat_joinlsb (IH p2) size_full_mul addn0 add0n-!muln2!to_nat_from_nat_bounded; first ring; try exact. by rewrite addn1 mulnAC.
+      have->:(((1 + to_nat ptl1 * 2) * to_nat p2) = to_nat ptl1 * to_nat p2 * 2 + to_nat p2) by rewrite mulnDl mul1n mulnAC addnC. done.
+    - rewrite size_joinlsb to_nat_joinlsb (IH p2) size_full_mul addn0 add0n-!muln2!to_nat_from_nat_bounded; first (first [ring | rewrite /addn /muln; ring]); try exact. by rewrite addn1 mulnAC.
   Qed.
 
   Lemma to_nat_full_mul' bs1 bs2 :
@@ -6744,9 +6750,9 @@ Section Lemmas.
               by move : (@to_Zpos_ge0 ((splitmsb (splitmsb (-# sext 1 (sext (size bs2) bs1) *# sext 1 (sext ns1.+1 bs2))).1).1)).
         * rewrite to_Zpos_rcons Z.mul_0_l Z.add_0_r.
           move : Hmmsb Hmsb Hd0.
-          rewrite -mulB_negB; [rewrite negB_involutive|rewrite size_negB !size_sext -Hsz1 -Hsz2; ring].
+          rewrite -mulB_negB; [rewrite negB_involutive|rewrite size_negB !size_sext -Hsz1 -Hsz2; first [ring | rewrite /addn /muln; ring]].
           move => Hmmsb.
-          rewrite to_Zpos_rcons mulB_negB; [|rewrite !size_sext -Hsz1 -Hsz2; ring].
+          rewrite to_Zpos_rcons mulB_negB; [|rewrite !size_sext -Hsz1 -Hsz2; first [ring | rewrite /addn /muln; ring]].
           rewrite -!/(dropmsb _) -!/(msb _) => Hmsb Hd0.
           move : (dropmsb_negB_nonzeros (negbT Hd0)).
           rewrite negB_involutive size_negB => Hd0'. 
@@ -6870,11 +6876,11 @@ Section Lemmas.
               by move : (@to_Zpos_ge0 ((splitmsb (splitmsb (sext 1 (sext (size bs2) bs1) *# -#sext 1 (sext ns1.+1 bs2))).1).1)).
         * rewrite to_Zpos_rcons Z.mul_0_l Z.add_0_r.
           move : Hmmsb Hmsb Hd0.
-          rewrite -mulB_negB; [|rewrite size_negB !size_sext -Hsz1 -Hsz2; ring].
+          rewrite -mulB_negB; [|rewrite size_negB !size_sext -Hsz1 -Hsz2; first [ring | rewrite /addn /muln; ring]].
           rewrite (mulB_negB_negB Hszeq).
           move => Hmmsb.
           rewrite to_Zpos_rcons mulBC; last rewrite size_negB //.
-          rewrite mulB_negB; [rewrite mulBC//|rewrite !size_sext -Hsz1 -Hsz2; ring].
+          rewrite mulB_negB; [rewrite mulBC//|rewrite !size_sext -Hsz1 -Hsz2; first [ring | rewrite /addn /muln; ring]].
           rewrite -!/(dropmsb _) -!/(msb _) => Hmsb Hd0.
           move : (dropmsb_negB_nonzeros (negbT Hd0)).
           rewrite negB_involutive size_negB => Hd0'. 
@@ -7225,7 +7231,7 @@ Section Lemmas.
   Lemma to_Zpos_cat_Zdiv :
     forall m n d, to_Zpos d <> 0%Z ->
                   (to_Zpos (m ++ n) / (to_Zpos d)
-                   = (Zmod (to_Zpos m) (to_Zpos d) + (to_Zpos n) * 2 ^ Z.of_nat (size m)) / (to_Zpos d) + (to_Zpos m)/ (to_Zpos d))%Z.
+                   = (Z.modulo (to_Zpos m) (to_Zpos d) + (to_Zpos n) * 2 ^ Z.of_nat (size m)) / (to_Zpos d) + (to_Zpos m)/ (to_Zpos d))%Z.
   Proof.
     intros.
     rewrite to_Zpos_cat (Z.mod_eq _ _ H). symmetry.
@@ -7717,7 +7723,7 @@ Section Lemmas.
                      ~~ (n == zeros (size n)) ->
                      ((to_Zpos (rev m ++ r)) < 2 ^ Z.of_nat (size n))%Z ->
                      (udivB_rec m n q r).2 =
-                     ((from_Zpos (size r) (Zmod (to_Zpos (rev m ++ r)) (to_Zpos n)))).
+                     ((from_Zpos (size r) (Z.modulo (to_Zpos (rev m ++ r)) (to_Zpos n)))).
   Proof.
     elim => [|mhd mtl IH] n q r Hszmn Hszrn Hszqn Hltrn Hnneq0 Hltbd.
     - rewrite /= Z.mod_small. rewrite from_Zpos_to_Zpos//.
@@ -7818,7 +7824,7 @@ Section Lemmas.
   (* Semantics of unsigned remainder *)
   
   Lemma to_Zpos_uremB : forall m n , size n = size m -> ~~(n == zeros (size n)) ->
-                                     to_Zpos (udivB (rev m) n).2 = (Zmod (to_Zpos (rev m)) (to_Zpos n)).
+                                     to_Zpos (udivB (rev m) n).2 = (Z.modulo (to_Zpos (rev m)) (to_Zpos n)).
   Proof.
     intros. rewrite/udivB revK /=.
     move : (neq_zeros_to_Zpos_gt0 H0) => Hgt0.
@@ -7845,7 +7851,7 @@ Section Lemmas.
 
   Lemma to_Zpos_uremB' : forall m n , 
       size n = size m -> ~~ (n == zeros (size n)) ->
-      to_Zpos (uremB m n) = (Zmod (to_Zpos m) (to_Zpos n)).
+      to_Zpos (uremB m n) = (Z.modulo (to_Zpos m) (to_Zpos n)).
   Proof.
     move=> m n Hsz Hn. rewrite -(revK m). rewrite -(size_rev m) in Hsz.
     exact: to_Zpos_uremB.
@@ -7985,7 +7991,7 @@ Section Lemmas.
     case Hm1 : (msb sb1); case Hm2 : (msb sb2); move =>//=_ Hn0.
     - rewrite high1_1_to_Z; last by rewrite high1_msb Hm1.
       rewrite high1_0_to_Z; last by rewrite high1_msb Hm2. 
-      case Hmodz : (Z.eqb (Zmod (Z.succ (to_Zneg sb1)) (to_Zpos sb2)) 0%Z).
+      case Hmodz : (Z.eqb (Z.modulo (Z.succ (to_Zneg sb1)) (to_Zpos sb2)) 0%Z).
       + rewrite Z_div_zero_opp_full; [rewrite Z.opp_nonpos_nonneg| by move/Z.eqb_eq: Hmodz].
         move : (neq_zeros_to_nat_gt0 Hn0).
         move : (neq_zero_size_gt0 Hn0) => Hszn0.
@@ -8005,7 +8011,7 @@ Section Lemmas.
         apply Z.div_pos; [apply Z.le_le_succ_r; exact: to_Zneg_ge0| done].
     - rewrite high1_0_to_Z; last by rewrite high1_msb Hm1.
       rewrite high1_1_to_Z; last by rewrite high1_msb Hm2. 
-      case Hmodz : (Z.eqb (Zmod (to_Zpos sb1) (Z.succ (to_Zneg sb2))) 0%Z).
+      case Hmodz : (Z.eqb (Z.modulo (to_Zpos sb1) (Z.succ (to_Zneg sb2))) 0%Z).
       + rewrite Z_div_zero_opp_r; [rewrite Z.opp_nonpos_nonneg| by move/Z.eqb_eq: Hmodz].
         apply Z.div_pos;
           [apply to_Zpos_ge0| apply Zle_lt_succ; exact: to_Zneg_ge0].

@@ -16,7 +16,8 @@ FIRRTL is an intermediate representation for the Chisel hardware description lan
 ## 🚀 Getting Started 
 
 ### 1. Set up the environment
-Follow the **Step-by-Step Build Instructions** in [`REQUIREMENTS.md`](REQUIREMENTS.md) to install the tested versions of Coq 8.20.1, OCaml 4.14.2, MathComp 2.2.0, and Dune 3.23.1 via OPAM.
+Follow [`REQUIREMENTS.md`](REQUIREMENTS.md) to install Rocq 9.2.0, MathComp 2.6.0,
+OCaml 4.14.2, and Dune 3.23.1 via OPAM.
 
 ### 2. Run the automated smoke test
 
@@ -27,6 +28,7 @@ chmod +x build_and_run.sh
 
 From the root directory of this repository:
 ```bash
+eval "$(opam env --switch=rocq920-ocaml4142)"
 ./build_and_run.sh
 ```
 This script automatically compiles the Coq proofs, extracts the OCaml code, builds the executable, and runs it on a small example (`FormalSimple.fir`).
@@ -149,4 +151,4 @@ Formalizes the **expandWhens** transformation (Section 5.1 of the paper).
 
 **Common Issues:**
 - **Permission denied**: Try `chmod -R 777 your/file`
-- **Coq compilation errors**: Check Coq version is exactly 8.20.1
+- **Rocq compilation errors**: Check the active version is 9.2.0 with `rocq -v`.

@@ -3,10 +3,10 @@
 set -e
 
 # Step1: generate Makefile
-coq_makefile -f _CoqProject -o Makefile
+rocq makefile -f _CoqProject -o Makefile
 
 # Step2: compile Coq project
-make
+make -B
 echo -e "✅ Coq formalization compiled successfully"
 
 # Step3: init Dune project if needed
@@ -21,11 +21,14 @@ cp ./ocaml/{dune,generate_lofir.ml,nodehelper.ml,pair2string.ml,printfir_pair.ml
 
 # Step5: build OCaml project
 cd ocaml_try
-sed -i.bak '18s/.*/[]/' ./extraction/Semantics.ml
 dune build
 echo -e "✅ OCaml implementation built"
 echo -e "🚀 Running demo on sample circuit..."
 
 # Step6: run test
 ./_build/default/generate_lofir.exe ../ocaml/demo/chiselbook/FormalSimple.fir
+if [ ! -s ../ocaml/demo/chiselbook/FormalSimple.lo.fir ]; then
+  echo "Error: smoke test did not generate a non-empty output file." >&2
+  exit 1
+fi
 echo -e "🎉 Smoke test completed successfully!"

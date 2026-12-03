@@ -4,6 +4,7 @@ From mathcomp Require Import ssreflect ssrbool ssrnat seq eqtype ssrfun.
 From simplssrlib Require Import MathCompCompat.
 From simplssrlib Require Import SsrOrder.
 
+Set SsrOldRewriteGoalsOrder.
 Set Implicit Arguments.
 Unset Strict Implicit.
 Import Prenex Implicits.
